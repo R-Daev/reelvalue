@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
 """
-ReelValue — Hollywood Box Office TMDB Data Pipeline
-Fetches top Hollywood films from The Movie Database (TMDB) API, calculates
-inflation-adjusted box office collections in 2026 USD using official U.S. BLS
-CPI-U annual averages (1914–2026), and writes data/movies.json for the website.
+ReelValue — Zero-API-Key Hollywood Box Office Pipeline (Wikidata CC0 + U.S. BLS CPI-U)
+Fetches 1,000+ Hollywood films directly from Wikidata's public SPARQL endpoint
+(CC0 Public Domain, no API key required), calculates inflation-adjusted box office
+collections in 2026 USD using official U.S. BLS CPI-U data (1914–2026), and writes
+data/movies.json for the website.
 
 Usage:
-    export TMDB_API_KEY="your_free_tmdb_api_key"
-    python scripts/fetch_movies.py --limit 1000
+    python scripts/fetch_movies.py --limit 1000 --output data/movies.json
 """
 
 import argparse
 import json
-import os
 import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
-TMDB_BASE_URL = "https://api.themoviedb.org/3"
+WIKIDATA_SPARQL_URL = "https://query.wikidata.org/sparql"
+USER_AGENT = "ReelValueBot/1.0 (https://r-daev.github.io/reelvalue/; educational box office tracker)"
 TARGET_YEAR = 2026
 
 # Official U.S. BLS CPI-U Annual Average Index (1914-2025) & Sept 2026 BLS Index (336.940)
@@ -47,33 +47,22 @@ CPI_BY_YEAR: Dict[int, float] = {
     2022: 292.7, 2023: 304.7, 2024: 313.689, 2025: 321.943, 2026: 336.940,
 }
 
-# Map TMDB primary genre names to ReelValue's clean filter categories
-GENRE_NORMALIZATION = {
-    "Science Fiction": "Sci-Fi",
-    "Action": "Action",
-    "Adventure": "Action",
-    "Drama": "Drama",
-    "History": "Drama",
-    "War": "Drama",
-    "Romance": "Drama",
-    "Animation": "Animation",
-    "Family": "Animation",
-    "Comedy": "Comedy",
-    "Fantasy": "Fantasy",
-    "Music": "Musical",
-    "Thriller": "Thriller",
-    "Horror": "Thriller",
-    "Crime": "Thriller",
-    "Mystery": "Thriller",
-}
+# Era chunks keep each Wikidata SPARQL query fast and well under timeout limits
+ERA_CHUNKS: List[Tuple[int, int, int]] = [
+    (1914, 1979, 250),
+    (1980, 1994, 250),
+    (1995, 2004, 250),
+    (2005, 2014, 300),
+    (2015, 2026, 350),
+]
 
 
-def compute_adjusted_usd(nominal: int, release_year: int, target_year: int = TARGET_YEAR) -> float:
+def compute_adjusted_usd(nominal: float, release_year: int, target_year: int = TARGET_YEAR) -> float:
     cpi_rel = CPI_BY_YEAR.get(release_year)
     cpi_tgt = CPI_BY_YEAR[target_year]
     if not cpi_rel or cpi_rel <= 0:
         return float(nominal)
-    return nominal * (cpi_tgt / cpi_rel)
+    return float(nominal) * (cpi_tgt / cpi_rel)
 
 
 def slugify(title: str, year: int) -> str:
@@ -82,149 +71,160 @@ def slugify(title: str, year: int) -> str:
     return f"{clean}-{year}"
 
 
-def tmdb_get(session: requests.Session, path: str, api_key: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-    req_params = dict(params or {})
-    req_params["api_key"] = api_key
-    url = f"{TMDB_BASE_URL}{path}"
+def normalize_genre(raw_genre: str) -> str:
+    g = (raw_genre or "").lower()
+    if any(k in g for k in ("science fiction", "sci-fi", "cyberpunk", "space")):
+        return "Sci-Fi"
+    if any(k in g for k in ("animat", "family", "children")):
+        return "Animation"
+    if any(k in g for k in ("superhero", "action", "adventure", "martial", "spy")):
+        return "Action"
+    if any(k in g for k in ("comedy", "satire", "parody")):
+        return "Comedy"
+    if any(k in g for k in ("fantasy", "fairy", "magic")):
+        return "Fantasy"
+    if any(k in g for k in ("musical", "music")):
+        return "Musical"
+    if any(k in g for k in ("thriller", "horror", "crime", "mystery", "noir")):
+        return "Thriller"
+    return "Drama"
+
+
+def build_sparql_query(start_year: int, end_year: int, min_revenue: int, chunk_limit: int) -> str:
+    return f"""
+SELECT ?film ?filmLabel (MIN(YEAR(?date)) AS ?year) (MAX(?gross) AS ?boxOffice)
+       (MAX(?cost) AS ?budget) (SAMPLE(?genreLabel) AS ?genre)
+WHERE {{
+  ?film wdt:P31 wd:Q11424 ;
+        wdt:P495 wd:Q30 ;
+        wdt:P577 ?date ;
+        p:P2142/psv:P2142 ?grossNode .
+  ?grossNode wikibase:quantityUnit wd:Q4917 ;
+             wikibase:quantityAmount ?gross .
+  FILTER(YEAR(?date) >= {start_year} && YEAR(?date) <= {end_year})
+  FILTER(?gross >= {min_revenue} && ?gross <= 5000000000)
+  OPTIONAL {{
+    ?film p:P2130/psv:P2130 ?costNode .
+    ?costNode wikibase:quantityUnit wd:Q4917 ;
+              wikibase:quantityAmount ?cost .
+  }}
+  OPTIONAL {{
+    ?film wdt:P136 ?genreItem .
+    ?genreItem rdfs:label ?genreLabel .
+    FILTER(LANG(?genreLabel) = "en")
+  }}
+  SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }}
+}}
+GROUP BY ?film ?filmLabel
+ORDER BY DESC(?boxOffice)
+LIMIT {chunk_limit}
+"""
+
+
+def run_sparql(session: requests.Session, query: str) -> List[Dict[str, Any]]:
+    headers = {
+        "Accept": "application/sparql-results+json",
+        "User-Agent": USER_AGENT,
+    }
     for attempt in range(4):
-        resp = session.get(url, params=req_params, timeout=20)
-        if resp.status_code == 429:
-            retry_after = float(resp.headers.get("Retry-After", 1.5))
-            time.sleep(retry_after)
+        resp = session.get(WIKIDATA_SPARQL_URL, params={"query": query}, headers=headers, timeout=55)
+        if resp.status_code in (429, 502, 503, 504):
+            wait = 2.0 * (attempt + 1)
+            print(f"  [retry] Wikidata returned {resp.status_code}, waiting {wait:.0f}s...", file=sys.stderr)
+            time.sleep(wait)
             continue
         resp.raise_for_status()
-        return resp.json()
-    raise RuntimeError(f"TMDB rate limit exceeded for {path}")
+        return resp.json().get("results", {}).get("bindings", [])
+    raise RuntimeError("Wikidata SPARQL query failed after retries")
 
 
-def fetch_hollywood_movies(api_key: str, limit: int = 1000, min_revenue: int = 10_000_000) -> List[Dict[str, Any]]:
-    session = requests.Session()
-    collected_ids: List[int] = []
-    seen: set = set()
+def parse_binding(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    title = row.get("filmLabel", {}).get("value", "").strip()
+    if not title or (title.startswith("Q") and title[1:].isdigit()):
+        return None
 
-    # Pull top grossing English-language / US-origin movies (20 results per page)
-    # Note: TMDB Discover caps at 500 pages (10,000 results).
-    max_pages = min(500, (limit // 20) + 10)
-    print(f"Discovering top Hollywood movies (target: {limit})...")
+    try:
+        year = int(float(row["year"]["value"]))
+        nominal = int(round(float(row["boxOffice"]["value"])))
+    except (KeyError, ValueError, TypeError):
+        return None
 
-    for page in range(1, max_pages + 1):
-        data = tmdb_get(
-            session,
-            "/discover/movie",
-            api_key,
-            params={
-                "with_original_language": "en",
-                "with_origin_country": "US",
-                "sort_by": "revenue.desc",
-                "include_adult": "false",
-                "include_video": "false",
-                "page": page,
-            },
-        )
-        results = data.get("results", [])
-        if not results:
-            break
-        for item in results:
-            mid = item.get("id")
-            if mid and mid not in seen:
-                seen.add(mid)
-                collected_ids.append(mid)
-        if len(collected_ids) >= int(limit * 1.15):
-            break
-        time.sleep(0.08)
+    if year not in CPI_BY_YEAR or nominal <= 0:
+        return None
 
-    movies: List[Dict[str, Any]] = []
-    print(f"Fetching box office details for {len(collected_ids)} candidate films...")
-
-    for idx, mid in enumerate(collected_ids, start=1):
-        if len(movies) >= limit:
-            break
+    budget: Optional[int] = None
+    if "budget" in row and row["budget"].get("value"):
         try:
-            detail = tmdb_get(session, f"/movie/{mid}", api_key)
-        except Exception as exc:
-            print(f"  [warn] Skipping movie id={mid}: {exc}", file=sys.stderr)
-            continue
-
-        revenue = int(detail.get("revenue") or 0)
-        release_date = detail.get("release_date") or ""
-        if revenue < min_revenue or len(release_date) < 4:
-            continue
-
-        try:
-            year = int(release_date[:4])
+            b_val = int(round(float(row["budget"]["value"])))
+            if 10_000 <= b_val <= 1_000_000_000:
+                budget = b_val
         except ValueError:
+            budget = None
+
+    genre = normalize_genre(row.get("genre", {}).get("value", ""))
+    mult = CPI_BY_YEAR[TARGET_YEAR] / CPI_BY_YEAR[year]
+    adjusted = compute_adjusted_usd(nominal, year, TARGET_YEAR)
+
+    return {
+        "id": slugify(title, year),
+        "title": title,
+        "year": year,
+        "genre": genre,
+        "nominal": nominal,
+        "budget": budget,
+        "wiki2025Benchmark": None,
+        "note": f"Wikidata (CC0) box office record ({year}). BLS CPI-U multiplier: {mult:.2f}x.",
+        "adjusted2026": round(adjusted),
+    }
+
+
+def fetch_hollywood_movies(limit: int = 1000, min_revenue: int = 10_000_000) -> List[Dict[str, Any]]:
+    session = requests.Session()
+    by_id: Dict[str, Dict[str, Any]] = {}
+
+    for start_y, end_y, chunk_lim in ERA_CHUNKS:
+        print(f"Querying Wikidata for {start_y}-{end_y} Hollywood films...")
+        query = build_sparql_query(start_y, end_y, min_revenue, chunk_lim)
+        try:
+            rows = run_sparql(session, query)
+        except Exception as exc:
+            print(f"  [warn] Chunk {start_y}-{end_y} failed: {exc}", file=sys.stderr)
             continue
-        if year not in CPI_BY_YEAR:
-            continue
 
-        raw_genres = [g.get("name", "") for g in detail.get("genres", [])]
-        primary_genre = "Drama"
-        for g in raw_genres:
-            if g in GENRE_NORMALIZATION:
-                primary_genre = GENRE_NORMALIZATION[g]
-                break
+        added = 0
+        for row in rows:
+            movie = parse_binding(row)
+            if not movie:
+                continue
+            mid = movie["id"]
+            if mid not in by_id or movie["nominal"] > by_id[mid]["nominal"]:
+                by_id[mid] = movie
+                added += 1
 
-        budget = int(detail.get("budget") or 0)
-        adjusted = compute_adjusted_usd(revenue, year, TARGET_YEAR)
-        mult = CPI_BY_YEAR[TARGET_YEAR] / CPI_BY_YEAR[year]
+        print(f"  Loaded {added} films from {start_y}-{end_y} (total unique: {len(by_id)})")
+        time.sleep(1.5)
 
-        movies.append({
-            "id": slugify(detail.get("title", f"movie-{mid}"), year),
-            "tmdbId": mid,
-            "title": detail.get("title", "Untitled"),
-            "year": year,
-            "genre": primary_genre,
-            "nominal": revenue,
-            "budget": budget if budget > 0 else None,
-            "poster": detail.get("poster_path"),
-            "wiki2025Benchmark": None,
-            "note": f"TMDB worldwide theatrical revenue ({release_date}). CPI-U multiplier: {mult:.2f}x.",
-            "adjusted2026": round(adjusted),
-        })
-
-        if idx % 100 == 0:
-            print(f"  Processed {idx}/{len(collected_ids)} candidates ({len(movies)} saved)...")
-        time.sleep(0.06)
-
-    movies.sort(key=lambda m: m["adjusted2026"], reverse=True)
-    return movies
-
-
-def write_sitemap(output_path: Path, site_url: str) -> None:
-    base = site_url.rstrip("/")
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>{base}/</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
-"""
-    output_path.write_text(xml, encoding="utf-8")
+    movies = sorted(by_id.values(), key=lambda m: m["adjusted2026"], reverse=True)
+    return movies[:limit]
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Fetch Hollywood box office data from TMDB and adjust for U.S. CPI-U inflation.")
-    parser.add_argument("--api-key", default=os.environ.get("TMDB_API_KEY", ""), help="TMDB v3 API key (or set TMDB_API_KEY env var)")
-    parser.add_argument("--limit", type=int, default=1000, help="Number of Hollywood movies to fetch (default: 1000)")
+    parser = argparse.ArgumentParser(description="Fetch Hollywood box office data from Wikidata (CC0, no API key) and adjust for U.S. CPI-U inflation.")
+    parser.add_argument("--limit", type=int, default=1000, help="Maximum number of Hollywood movies to save (default: 1000)")
     parser.add_argument("--min-revenue", type=int, default=10_000_000, help="Minimum nominal box office USD (default: 10,000,000)")
     parser.add_argument("--output", default="data/movies.json", help="Output JSON file path")
-    parser.add_argument("--site-url", default="", help="Optional live website URL to refresh sitemap.xml")
     args = parser.parse_args()
 
-    if not args.api_key:
-        print("Error: TMDB_API_KEY is not set. Pass --api-key or set the TMDB_API_KEY environment variable.", file=sys.stderr)
+    movies = fetch_hollywood_movies(limit=args.limit, min_revenue=args.min_revenue)
+    if not movies:
+        print("Error: No movies returned from Wikidata.", file=sys.stderr)
         return 1
-
-    movies = fetch_hollywood_movies(args.api_key, limit=args.limit, min_revenue=args.min_revenue)
 
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "Wikidata (CC0 Public Domain) + U.S. BLS CPI-U",
         "target_year": TARGET_YEAR,
         "cpi_baseline": CPI_BY_YEAR[TARGET_YEAR],
         "count": len(movies),
@@ -232,10 +232,6 @@ def main() -> int:
     }
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     print(f"Done! Wrote {len(movies)} Hollywood movies to {out_path}")
-
-    if args.site_url:
-        write_sitemap(Path("sitemap.xml"), args.site_url)
-        print("Updated sitemap.xml")
     return 0
 
 

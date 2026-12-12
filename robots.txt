@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://R-Daev.github.io/reelvalue/sitemap.xml

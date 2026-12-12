@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReelValue — Hollywood Box Office in Today's Dollars</title>
+  <meta name="description" content="Explore classic and modern Hollywood movies with original box office collections converted to 2026 U.S. dollars using official BLS CPI-U inflation data." />
+  <meta property="og:title" content="ReelValue — Hollywood Box Office in Today's Dollars" />
+  <meta property="og:description" content="Compare Hollywood classics against modern blockbusters in 2026 inflation-adjusted U.S. dollars." />
+  <meta property="og:type" content="website" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0D12',
+            surface: '#131722',
+            surfaceHover: '#1A2030',
+            gold: {
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+      background-color: #0B0D12;
+      color: #F3F4F6;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(19, 23, 34, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .hero-overlay {
+      background: linear-gradient(180deg, rgba(11, 13, 18, 0.55) 0%, rgba(11, 13, 18, 0.88) 70%, #0B0D12 100%);
+    }
+    .tab-btn.active {
+      background-color: rgba(234, 179, 8, 0.15);
+      color: #FACC15;
+      border-color: rgba(234, 179, 8, 0.4);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0B0D12; }
+    ::-webkit-scrollbar-thumb { background: #262E42; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3B4664; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold-500/30 selection:text-gold-400">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gold-400 to-amber-600 flex items-center justify-center text-obsidian shadow-lg shadow-amber-500/20">
+          <i data-lucide="clapperboard" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-white group-hover:text-gold-400 transition-colors">ReelValue</span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30">2026 USD</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="Main navigation">
+        <button type="button" data-tab="leaderboard" class="tab-btn active px-3.5 py-2 rounded-lg text-sm font-medium border border-transparent text-gray-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2">
+          <i data-lucide="trophy" class="w-4 h-4"></i> Leaderboard
+        </button>
+        <button type="button" data-tab="compare" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium border border-transparent text-gray-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2">
+          <i data-lucide="scale" class="w-4 h-4"></i> Compare Eras
+        </button>
+        <button type="button" data-tab="charts" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium border border-transparent text-gray-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Charts &amp; CPI
+        </button>
+        <button type="button" data-tab="calculator" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-medium border border-transparent text-gray-300 hover:text-white hover:bg-white/5 transition-all flex items-center gap-2">
+          <i data-lucide="calculator" class="w-4 h-4"></i> Convert Any Film
+        </button>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNav" class="hidden md:hidden border-t border-white/10 bg-surface px-4 py-3 space-y-1.5">
+      <button type="button" data-tab="leaderboard" class="tab-btn active w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium border border-transparent text-gray-300 flex items-center gap-2">
+        <i data-lucide="trophy" class="w-4 h-4"></i> Leaderboard
+      </button>
+      <button type="button" data-tab="compare" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium border border-transparent text-gray-300 flex items-center gap-2">
+        <i data-lucide="scale" class="w-4 h-4"></i> Compare Eras
+      </button>
+      <button type="button" data-tab="charts" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium border border-transparent text-gray-300 flex items-center gap-2">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Charts &amp; CPI
+      </button>
+      <button type="button" data-tab="calculator" class="tab-btn w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium border border-transparent text-gray-300 flex items-center gap-2">
+        <i data-lucide="calculator" class="w-4 h-4"></i> Convert Any Film
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-white/10">
+    <img
+      src="assets/hero-theater.png"
+      alt="Art-deco Hollywood cinema theater"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
+    />
+    <div class="hero-overlay absolute inset-0"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-semibold tracking-wide uppercase mb-4">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+          Powered by U.S. BLS CPI-U (1914–2026)
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Hollywood Box Office,<br />
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-amber-300 to-amber-500">Adjusted to Today's Value</span>
+        </h1>
+        <p class="mt-3.5 text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
+          Compare classic cinema blockbusters against modern mega-hits on an equal footing. Every film's original gross is recalculated into <span id="heroTargetYearLabel" class="text-white font-semibold">2026</span> U.S. dollars using official Bureau of Labor Statistics CPI-U data.
+        </p>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-card rounded-xl p-4">
+          <div class="text-xs font-medium text-gray-400 flex items-center gap-1.5">
+            <i data-lucide="crown" class="w-3.5 h-3.5 text-gold-400"></i> #1 Adjusted Film
+          </div>
+          <div id="kpiTopMovie" class="mt-1.5 text-base sm:text-lg font-bold text-white truncate">—</div>
+          <div id="kpiTopValue" class="text-xs sm:text-sm font-semibold text-gold-400">—</div>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="text-xs font-medium text-gray-400 flex items-center gap-1.5">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-400"></i> Highest Multiplier
+          </div>
+          <div id="kpiMaxMult" class="mt-1.5 text-base sm:text-lg font-bold text-white">—</div>
+          <div id="kpiMaxMultMovie" class="text-xs text-gray-400 truncate">—</div>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="text-xs font-medium text-gray-400 flex items-center gap-1.5">
+            <i data-lucide="film" class="w-3.5 h-3.5 text-sky-400"></i> Films Tracked
+          </div>
+          <div id="kpiFilmCount" class="mt-1.5 text-base sm:text-lg font-bold text-white">—</div>
+          <div class="text-xs text-gray-400">1939 – 2026 Hollywood</div>
+        </div>
+        <div class="glass-card rounded-xl p-4">
+          <div class="text-xs font-medium text-gray-400 flex items-center gap-1.5">
+            <i data-lucide="activity" class="w-3.5 h-3.5 text-emerald-400"></i> Target CPI-U Index
+          </div>
+          <div id="kpiCpiValue" class="mt-1.5 text-base sm:text-lg font-bold text-white">336.94</div>
+          <div id="kpiCpiSub" class="text-xs text-gray-400">Sept 2026 BLS Baseline</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- VIEW 1: LEADERBOARD -->
+    <section id="view-leaderboard" class="space-y-6">
+      <!-- Filter & Control Bar -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Search -->
+          <div class="md:col-span-4 relative">
+            <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search movies (e.g. Titanic, Star Wars)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-500 transition-colors"
+            />
+          </div>
+
+          <!-- Decade Filter -->
+          <div class="md:col-span-2">
+            <select id="decadeFilter" aria-label="Filter by era" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500">
+              <option value="all">All Eras</option>
+              <option value="classic">1930s – 1960s</option>
+              <option value="70s80s">1970s – 1980s</option>
+              <option value="90s00s">1990s – 2000s</option>
+              <option value="2010s">2010s</option>
+              <option value="2020s">2020s</option>
+            </select>
+          </div>
+
+          <!-- Genre Filter -->
+          <div class="md:col-span-2">
+            <select id="genreFilter" aria-label="Filter by genre" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500">
+              <option value="all">All Genres</option>
+              <option value="Action">Action</option>
+              <option value="Sci-Fi">Sci-Fi</option>
+              <option value="Drama">Drama</option>
+              <option value="Animation">Animation</option>
+              <option value="Comedy">Comedy</option>
+              <option value="Fantasy">Fantasy</option>
+              <option value="Musical">Musical</option>
+              <option value="Thriller">Thriller</option>
+            </select>
+          </div>
+
+          <!-- Sort -->
+          <div class="md:col-span-2">
+            <select id="sortSelect" aria-label="Sort movies" class="w-full px-3 py-2.5 rounded-xl bg-obsidian border border-white/10 text-sm text-white focus:outline-none focus:border-gold-500">
+              <option value="adjusted_desc">Highest Adjusted</option>
+              <option value="nominal_desc">Highest Original</option>
+              <option value="mult_desc">Highest Multiplier</option>
+              <option value="year_asc">Oldest First</option>
+              <option value="year_desc">Newest First</option>
+            </select>
+          </div>
+
+          <!-- Export Button -->
+          <div class="md:col-span-2 flex items-center justify-end">
+            <button id="exportJsonBtn" type="button" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-gray-200 transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4 text-gold-400"></i> Export JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Target Year Slider + Method Info -->
+        <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3 flex-1 max-w-md">
+            <label for="targetYearSlider" class="text-xs font-semibold uppercase tracking-wider text-gray-400 whitespace-nowrap">
+              Convert To Year: <span id="targetYearDisplay" class="text-gold-400 text-sm ml-1">2026</span>
+            </label>
+            <input id="targetYearSlider" type="range" min="1939" max="2026" value="2026" class="w-full accent-amber-500 cursor-pointer" />
+            <button id="resetYearBtn" type="button" class="text-xs text-gray-400 hover:text-gold-400 underline whitespace-nowrap">Reset 2026</button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs text-gray-400">
+            <i data-lucide="info" class="w-4 h-4 text-gold-400 shrink-0"></i>
+            <span>Showing <strong id="visibleCount" class="text-white">0</strong> films &middot; Click any row for formula &amp; multi-run benchmark details.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboard Table -->
+      <div class="glass-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 bg-white/[0.02] text-xs font-semibold uppercase tracking-wider text-gray-400">
+                <th class="py-3.5 pl-4 pr-2 w-12">#</th>
+                <th class="py-3.5 px-3">Movie</th>
+                <th class="py-3.5 px-3 hidden sm:table-cell">Genre</th>
+                <th class="py-3.5 px-3 text-right">Original Gross</th>
+                <th class="py-3.5 px-3 text-right hidden md:table-cell">CPI Multiplier</th>
+                <th class="py-3.5 px-3 text-right text-gold-400">Adjusted (<span id="colYearLabel">2026</span> $)</th>
+                <th class="py-3.5 pl-2 pr-4 text-right">Inspect</th>
+              </tr>
+            </thead>
+            <tbody id="movieTableBody" class="divide-y divide-white/5 text-sm">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="hidden py-12 text-center text-gray-400">
+          <i data-lucide="film" class="w-8 h-8 mx-auto mb-2 opacity-50"></i>
+          <p class="font-medium text-white">No movies match your current filters.</p>
+          <button id="clearFiltersBtn" type="button" class="mt-3 px-4 py-2 rounded-lg bg-gold-500/20 text-gold-400 text-xs font-semibold hover:bg-gold-500/30">Clear All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: COMPARE ERAS -->
+    <section id="view-compare" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold text-white">Head-to-Head Era Comparison</h2>
+            <p class="text-sm text-gray-400 mt-0.5">Pit any two Hollywood films from different decades against each other in <span id="compareYearLabel" class="text-gold-400 font-semibold">2026</span> dollars.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-match="gone-with-the-wind|avengers-endgame" class="preset-match px-3 py-1.5 rounded-lg bg-white/5 hover:bg-gold-500/20 border border-white/10 hover:border-gold-500/40 text-xs font-medium text-gray-200 transition-colors">Gone with the Wind vs Endgame</button>
+            <button type="button" data-match="star-wars-1977|avatar-2009" class="preset-match px-3 py-1.5 rounded-lg bg-white/5 hover:bg-gold-500/20 border border-white/10 hover:border-gold-500/40 text-xs font-medium text-gray-200 transition-colors">Star Wars vs Avatar</button>
+            <button type="button" data-match="jaws-1975|oppenheimer-2023" class="preset-match px-3 py-1.5 rounded-lg bg-white/5 hover:bg-gold-500/20 border border-white/10 hover:border-gold-500/40 text-xs font-medium text-gray-200 transition-colors">Jaws vs Oppenheimer</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-obsidian border border-white/10 space-y-3">
+            <label for="compareSelectA" class="block text-xs font-semibold uppercase tracking-wider text-gold-400">Contender A</label>
+            <select id="compareSelectA" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/15 text-sm text-white focus:outline-none focus:border-gold-500"></select>
+            <div id="compareCardA" class="pt-2 space-y-2"></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-obsidian border border-white/10 space-y-3">
+            <label for="compareSelectB" class="block text-xs font-semibold uppercase tracking-wider text-sky-400">Contender B</label>
+            <select id="compareSelectB" class="w-full px-3.5 py-2.5 rounded-xl bg-surface border border-white/15 text-sm text-white focus:outline-none focus:border-sky-500"></select>
+            <div id="compareCardB" class="pt-2 space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Verdict Banner -->
+        <div id="compareVerdict" class="rounded-xl p-4 bg-gradient-to-r from-gold-500/15 via-amber-500/10 to-transparent border border-gold-500/30 flex items-center gap-3 text-sm text-gray-100">
+        </div>
+
+        <!-- Comparison Chart -->
+        <div class="pt-2">
+          <h3 class="text-sm font-semibold text-gray-300 mb-3">Nominal vs. Adjusted Box Office ($ Billions)</h3>
+          <div class="relative h-72 w-full">
+            <canvas id="compareChartCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CHARTS & CPI -->
+    <section id="view-charts" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">Top 10: Original vs. Adjusted Gross</h2>
+          <p class="text-xs text-gray-400 mt-1 mb-4">Comparing nominal theatrical revenue against release-year CPI-U adjusted <span id="chartYearLabel" class="text-gold-400 font-semibold">2026</span> USD ($ Billions).</p>
+          <div class="relative h-80 w-full">
+            <canvas id="top10ChartCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <h2 class="text-lg font-bold text-white">U.S. Historical CPI-U Curve (1939–2026)</h2>
+          <p class="text-xs text-gray-400 mt-1 mb-4">Official BLS Consumer Price Index (1982–84 = 100). Higher index means lower purchasing power per nominal dollar.</p>
+          <div class="relative h-80 w-full">
+            <canvas id="cpiTrendCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Methodology Card -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4 text-gold-400"></i> How ReelValue Calculates Today's Box Office Value
+        </h3>
+        <div class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-300 leading-relaxed">
+          <div class="p-4 rounded-xl bg-obsidian border border-white/10">
+            <div class="text-xs font-semibold uppercase tracking-wider text-gold-400 mb-1">1. Official U.S. CPI-U Formula</div>
+            <p>Each film's nominal box office is scaled using the U.S. Bureau of Labor Statistics Consumer Price Index for All Urban Consumers (CPI-U): <code class="px-1.5 py-0.5 rounded bg-white/10 text-amber-300 text-xs">Adjusted = Original &times; (CPI_target / CPI_release)</code>. The 2026 baseline uses the September 2026 CPI-U index of <strong class="text-white">336.940</strong>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-obsidian border border-white/10">
+            <div class="text-xs font-semibold uppercase tracking-wider text-sky-400 mb-1">2. Multi-Decade Re-Releases Note</div>
+            <p>Classics such as <em>Gone with the Wind</em> (1939), <em>The Ten Commandments</em> (1956), and <em>Star Wars</em> (1977) earned significant portions of their lifetime gross during later theatrical re-releases. Clicking any top classic reveals both the single release-year CPI-U calculation and Wikipedia/Guinness's multi-run adjusted benchmark.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: CUSTOM CALCULATOR -->
+    <section id="view-calculator" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+          <div>
+            <h2 class="text-xl font-bold text-white">Convert Any Movie to Today's Value</h2>
+            <p class="text-sm text-gray-400 mt-1">Enter any film from 1914 to 2026 to compute its exact BLS CPI-U inflation-adjusted collection and add it to the public leaderboard.</p>
+          </div>
+
+          <form id="customMovieForm" class="space-y-4">
+            <div>
+              <label for="calcTitle" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Movie Title</label>
+              <input id="calcTitle" type="text" required placeholder="e.g., Back to the Future" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold-500" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="calcYear" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Release Year (1914–2026)</label>
+                <input id="calcYear" type="number" min="1914" max="2026" value="1985" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-gold-500" />
+              </div>
+              <div>
+                <label for="calcGenre" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Genre</label>
+                <select id="calcGenre" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-gold-500">
+                  <option value="Sci-Fi">Sci-Fi</option>
+                  <option value="Action">Action</option>
+                  <option value="Drama">Drama</option>
+                  <option value="Comedy">Comedy</option>
+                  <option value="Animation">Animation</option>
+                  <option value="Fantasy">Fantasy</option>
+                  <option value="Thriller">Thriller</option>
+                  <option value="Musical">Musical</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="calcGrossMillions" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Original Box Office ($ Millions USD)</label>
+              <input id="calcGrossMillions" type="number" step="0.1" min="0.1" value="388.8" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-gold-500" />
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-obsidian font-bold text-sm transition-all shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Film to Leaderboard
+            </button>
+          </form>
+        </div>
+
+        <!-- Live Preview Card -->
+        <div class="lg:col-span-6 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Live Inflation Conversion
+            </div>
+            <div id="calcPreviewTitle" class="mt-2 text-2xl font-extrabold text-white">Custom Film (1985)</div>
+
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-obsidian border border-white/10">
+                <div class="text-xs text-gray-400">Original Nominal Gross</div>
+                <div id="calcPreviewOriginal" class="mt-1 text-xl font-bold text-white">$388.8M</div>
+                <div id="calcPreviewCpiRelease" class="text-xs text-gray-500 mt-1">CPI-U (1985): 107.6</div>
+              </div>
+              <div class="p-4 rounded-xl bg-gold-500/10 border border-gold-500/30">
+                <div class="text-xs text-gold-300">Value in <span id="calcTargetYearLabel">2026</span> Dollars</div>
+                <div id="calcPreviewAdjusted" class="mt-1 text-2xl font-extrabold text-gold-400">$1.22B</div>
+                <div id="calcPreviewMultiplier" class="text-xs text-amber-300/80 mt-1">3.13&times; inflation multiplier</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 p-4 rounded-xl bg-obsidian/80 border border-white/10 text-xs text-gray-400 space-y-1">
+            <div class="font-semibold text-gray-200">Calculation Breakdown</div>
+            <div id="calcFormulaLine" class="font-mono text-amber-300/90 break-words">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 bg-surface/50 py-6 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
+      <div><strong class="text-gray-200">ReelValue</strong> &middot; Hollywood Box Office Inflation Explorer</div>
+      <div>CPI-U Source: U.S. Bureau of Labor Statistics (1914–2026) &middot; Box Office Data: Wikipedia / Industry Benchmarks</div>
+    </div>
+  </footer>
+
+  <!-- Movie Detail Modal -->
+  <div id="movieModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="glass-card rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl border border-white/15">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalGenreBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gold-500/15 text-gold-400 border border-gold-500/30">Genre</span>
+          <h3 id="modalTitle" class="mt-2 text-2xl font-extrabold text-white">Movie Title</h3>
+          <p id="modalSubtitle" class="text-sm text-gray-400">Released 1997</p>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close modal" class="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/10">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="p-3.5 rounded-xl bg-obsidian border border-white/10">
+          <div class="text-xs text-gray-400">Original Box Office</div>
+          <div id="modalNominal" class="mt-1 text-lg font-bold text-white">—</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-gold-500/10 border border-gold-500/30">
+          <div class="text-xs text-gold-300">CPI-Adjusted (<span id="modalTargetYear">2026</span> $)</div>
+          <div id="modalAdjusted" class="mt-1 text-lg font-extrabold text-gold-400">—</div>
+        </div>
+      </div>
+
+      <div id="modalExtraInfo" class="space-y-2.5 text-sm text-gray-300">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-3">
+        <button id="modalCompareBtn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors flex items-center gap-1.5">
+          <i data-lucide="scale" class="w-3.5 h-3.5 text-gold-400"></i> Compare This Film
+        </button>
+        <button id="modalDeleteCustomBtn" type="button" class="hidden px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-xs font-semibold text-red-400 transition-colors">
+          Remove Custom Film
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-surface border border-gold-500/40 text-sm font-medium text-white shadow-xl flex items-center gap-2.5">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400"></i>
+    <span id="toastText">Saved</span>
+  </div>
+
+  <script>
+    // Official U.S. BLS CPI-U Annual Average Index (1914-2025) & Sept 2026 BLS Index (336.940)
+    const CPI_BY_YEAR = {
+      1914: 10.0, 1915: 10.1, 1916: 10.9, 1917: 12.8, 1918: 15.0, 1919: 17.3,
+      1920: 20.0, 1921: 17.9, 1922: 16.8, 1923: 17.1, 1924: 17.1, 1925: 17.5,
+      1926: 17.7, 1927: 17.4, 1928: 17.2, 1929: 17.2, 1930: 16.7, 1931: 15.2,
+      1932: 13.6, 1933: 12.9, 1934: 13.4, 1935: 13.7, 1936: 13.9, 1937: 14.4,
+      1938: 14.1, 1939: 13.9, 1940: 14.0, 1941: 14.7, 1942: 16.3, 1943: 17.3,
+      1944: 17.6, 1945: 18.0, 1946: 19.5, 1947: 22.3, 1948: 24.0, 1949: 23.8,
+      1950: 24.1, 1951: 26.0, 1952: 26.6, 1953: 26.8, 1954: 26.9, 1955: 26.8,
+      1956: 27.2, 1957: 28.1, 1958: 28.9, 1959: 29.2, 1960: 29.6, 1961: 29.9,
+      1962: 30.3, 1963: 30.6, 1964: 31.0, 1965: 31.5, 1966: 32.5, 1967: 33.4,
+      1968: 34.8, 1969: 36.7, 1970: 38.8, 1971: 40.5, 1972: 41.8, 1973: 44.4,
+      1974: 49.3, 1975: 53.8, 1976: 56.9, 1977: 60.6, 1978: 65.2, 1979: 72.6,
+      1980: 82.4, 1981: 90.9, 1982: 96.5, 1983: 99.6, 1984: 103.9, 1985: 107.6,
+      1986: 109.6, 1987: 113.6, 1988: 118.3, 1989: 124.0, 1990: 130.7, 1991: 136.2,
+      1992: 140.3, 1993: 144.5, 1994: 148.2, 1995: 152.4, 1996: 156.9, 1997: 160.5,
+      1998: 163.0, 1999: 166.6, 2000: 172.2, 2001: 177.1, 2002: 179.9, 2003: 184.0,
+      2004: 188.9, 2005: 195.3, 2006: 201.6, 2007: 207.3, 2008: 215.3, 2009: 214.5,
+      2010: 218.1, 2011: 224.9, 2012: 229.6, 2013: 233.0, 2014: 236.7, 2015: 237.0,
+      2016: 240.0, 2017: 245.1, 2018: 251.1, 2019: 255.7, 2020: 258.8, 2021: 271.0,
+      2022: 292.7, 2023: 304.7, 2024: 313.689, 2025: 321.943, 2026: 336.940
+    };
+
+    // Grounded Hollywood Dataset (Nominal Box Office & Verified Budgets/Benchmarks)
+    const BASE_MOVIES = [
+      { id: 'gone-with-the-wind', title: 'Gone with the Wind', year: 1939, genre: 'Drama', nominal: 390000000, budget: 3850000, wiki2025Benchmark: 4561000000, note: 'Includes multi-decade theatrical reissues; Wiki/Guinness multi-run benchmark adjusts each reissue by its release era.' },
+      { id: 'ten-commandments-1956', title: 'The Ten Commandments', year: 1956, genre: 'Drama', nominal: 122700000, budget: null, wiki2025Benchmark: 2898000000, note: 'Classic biblical epic with extensive re-releases across subsequent decades.' },
+      { id: 'sound-of-music-1965', title: 'The Sound of Music', year: 1965, genre: 'Musical', nominal: 286000000, budget: null, wiki2025Benchmark: 3138000000, note: 'Highest-grossing musical of all time in inflation-adjusted terms.' },
+      { id: 'doctor-zhivago-1965', title: 'Doctor Zhivago', year: 1965, genre: 'Drama', nominal: 111721910, budget: 11000000, wiki2025Benchmark: 2747000000, note: 'Nominal figure reflects US/Canada box office ($111.7M); estimated 248.2M admissions worldwide.' },
+      { id: 'jaws-1975', title: 'Jaws', year: 1975, genre: 'Thriller', nominal: 495000000, budget: null, wiki2025Benchmark: 2710000000, note: 'Pioneered the modern Hollywood summer blockbuster release model.' },
+      { id: 'star-wars-1977', title: 'Star Wars', year: 1977, genre: 'Sci-Fi', nominal: 775400000, budget: 11000000, wiki2025Benchmark: 3743000000, note: 'Grossed $410M in its initial 1977 run and $775.4M lifetime including reissues.' },
+      { id: 'et-1982', title: 'E.T. the Extra-Terrestrial', year: 1982, genre: 'Sci-Fi', nominal: 793000000, budget: 10500000, wiki2025Benchmark: 3065000000, note: 'Held the all-time worldwide box office record for over a decade.' },
+      { id: 'jurassic-park-1993', title: 'Jurassic Park', year: 1993, genre: 'Sci-Fi', nominal: 1040000000, budget: null, wiki2025Benchmark: null, note: 'First film to surpass $900M in its original run; crossed $1B with 3D re-release.' },
+      { id: 'titanic-1997', title: 'Titanic', year: 1997, genre: 'Drama', nominal: 2257906828, budget: 200000000, wiki2025Benchmark: 3864000000, note: 'First film in history to cross $1 billion and $2 billion worldwide.' },
+      { id: 'lotr-rotk-2003', title: 'The Lord of the Rings: The Return of the King', year: 2003, genre: 'Fantasy', nominal: 1147997407, budget: null, wiki2025Benchmark: null, note: 'Swept all 11 Academy Awards it was nominated for.' },
+      { id: 'dark-knight-2008', title: 'The Dark Knight', year: 2008, genre: 'Action', nominal: 1003000000, budget: null, wiki2025Benchmark: null, note: 'First superhero film to cross $1 billion worldwide.' },
+      { id: 'avatar-2009', title: 'Avatar', year: 2009, genre: 'Sci-Fi', nominal: 2923710708, budget: 237000000, wiki2025Benchmark: 4157000000, note: 'Includes original 2009 release and subsequent global theatrical reissues.' },
+      { id: 'avengers-2012', title: 'The Avengers', year: 2012, genre: 'Action', nominal: 1518815515, budget: null, wiki2025Benchmark: null, note: 'First Marvel Cinematic Universe crossover event film.' },
+      { id: 'sw-force-awakens-2015', title: 'Star Wars: The Force Awakens', year: 2015, genre: 'Sci-Fi', nominal: 2068223624, budget: 536000000, wiki2025Benchmark: null, note: 'Highest-grossing North American release in nominal dollars.' },
+      { id: 'avengers-endgame', title: 'Avengers: Endgame', year: 2019, genre: 'Action', nominal: 2942750967, budget: 356000000, wiki2025Benchmark: 3443000000, note: 'Top-grossing film worldwide in nominal U.S. dollars.' },
+      { id: 'spiderman-nwh-2021', title: 'Spider-Man: No Way Home', year: 2021, genre: 'Action', nominal: 1922598800, budget: null, wiki2025Benchmark: null, note: 'First post-pandemic film to approach $2 billion globally.' },
+      { id: 'top-gun-maverick-2022', title: 'Top Gun: Maverick', year: 2022, genre: 'Action', nominal: 1503260455, budget: null, wiki2025Benchmark: null, note: 'Legacy sequel released 36 years after the 1986 original.' },
+      { id: 'avatar-way-of-water-2022', title: 'Avatar: The Way of Water', year: 2022, genre: 'Sci-Fi', nominal: 2334484620, budget: 350000000, wiki2025Benchmark: null, note: 'Surpassed $2.33B worldwide across IMAX and 3D premium formats.' },
+      { id: 'barbie-2023', title: 'Barbie', year: 2023, genre: 'Comedy', nominal: 1447138421, budget: null, wiki2025Benchmark: null, note: 'Highest-grossing release of 2023 worldwide.' },
+      { id: 'oppenheimer-2023', title: 'Oppenheimer', year: 2023, genre: 'Drama', nominal: 975000000, budget: null, wiki2025Benchmark: null, note: 'Highest-grossing biographical drama in box office history.' },
+      { id: 'inside-out-2-2024', title: 'Inside Out 2', year: 2024, genre: 'Animation', nominal: 1698863816, budget: null, wiki2025Benchmark: null, note: 'Highest-grossing Hollywood animated feature worldwide.' },
+      { id: 'deadpool-wolverine-2024', title: 'Deadpool & Wolverine', year: 2024, genre: 'Action', nominal: 1338073645, budget: 446000000, wiki2025Benchmark: null, note: 'Highest-grossing R-rated film worldwide.' },
+      { id: 'spiderman-bnd-2026', title: 'Spider-Man: Brand New Day', year: 2026, genre: 'Action', nominal: 2535300626, budget: 225000000, wiki2025Benchmark: null, note: '2026 blockbuster already at current 2026 dollar baseline (1.00x).' },
+      { id: 'the-odyssey-2026', title: 'The Odyssey', year: 2026, genre: 'Drama', nominal: 1806999435, budget: null, wiki2025Benchmark: null, note: '2026 historical epic at current 2026 dollar baseline (1.00x).' }
+    ];
+
+    // App State
+    const state = {
+      activeTab: 'leaderboard',
+      targetYear: 2026,
+      search: '',
+      decade: 'all',
+      genre: 'all',
+      sort: 'adjusted_desc',
+      compareA: 'gone-with-the-wind',
+      compareB: 'avengers-endgame',
+      externalMovies: null,
+      visibleLimit: 100,
+      customMovies: [],
+      modalMovieId: null
+    };
+
+    let compareChart = null;
+    let top10Chart = null;
+    let cpiChart = null;
+    let toastTimer = null;
+
+    // Load saved custom movies safely
+    try {
+      const saved = localStorage.getItem('reelvalue_custom_movies');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) state.customMovies = parsed;
+      }
+    } catch (e) { /* sandbox storage unavailable */ }
+
+    function saveCustomMovies() {
+      try {
+        localStorage.setItem('reelvalue_custom_movies', JSON.stringify(state.customMovies));
+      } catch (e) { /* ignore */ }
+    }
+
+    function getAllMovies() {
+      const base = Array.isArray(state.externalMovies) && state.externalMovies.length > 0 ? state.externalMovies : BASE_MOVIES;
+      return [...base, ...state.customMovies];
+    }
+
+    function getCpi(year) {
+      return CPI_BY_YEAR[year] || CPI_BY_YEAR[2026];
+    }
+
+    function getMultiplier(releaseYear, targetYear) {
+      const cpiRel = getCpi(releaseYear);
+      const cpiTgt = getCpi(targetYear);
+      if (!cpiRel || cpiRel <= 0) return 1;
+      return cpiTgt / cpiRel;
+    }
+
+    function getAdjusted(nominal, releaseYear, targetYear) {
+      return nominal * getMultiplier(releaseYear, targetYear);
+    }
+
+    function formatMoney(amount) {
+      if (!Number.isFinite(amount)) return '$0';
+      if (amount >= 1e9) return '$' + (amount / 1e9).toFixed(2) + 'B';
+      if (amount >= 1e6) return '$' + (amount / 1e6).toFixed(1) + 'M';
+      return '$' + Math.round(amount).toLocaleString('en-US');
+    }
+
+    function formatExactMoney(amount) {
+      if (!Number.isFinite(amount)) return '$0';
+      return '$' + Math.round(amount).toLocaleString('en-US');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.textContent = message;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function matchesDecade(year, filter) {
+      if (filter === 'all') return true;
+      if (filter === 'classic') return year >= 1914 && year <= 1969;
+      if (filter === '70s80s') return year >= 1970 && year <= 1989;
+      if (filter === '90s00s') return year >= 1990 && year <= 2009;
+      if (filter === '2010s') return year >= 2010 && year <= 2019;
+      if (filter === '2020s') return year >= 2020;
+      return true;
+    }
+
+    function getFilteredSortedMovies() {
+      const q = state.search.trim().toLowerCase();
+      const movies = getAllMovies().map(m => {
+        const mult = getMultiplier(m.year, state.targetYear);
+        const adjusted = m.nominal * mult;
+        return { ...m, mult, adjusted };
+      });
+
+      const filtered = movies.filter(m => {
+        if (q && !m.title.toLowerCase().includes(q) && !String(m.year).includes(q)) return false;
+        if (!matchesDecade(m.year, state.decade)) return false;
+        if (state.genre !== 'all' && m.genre !== state.genre) return false;
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        switch (state.sort) {
+          case 'nominal_desc': return b.nominal - a.nominal;
+          case 'mult_desc': return b.mult - a.mult;
+          case 'year_asc': return a.year - b.year;
+          case 'year_desc': return b.year - a.year;
+          case 'adjusted_desc':
+          default:
+            return b.adjusted - a.adjusted;
+        }
+      });
+
+      return filtered;
+    }
+
+    function renderKPIs() {
+      const all = getAllMovies().map(m => ({
+        ...m,
+        mult: getMultiplier(m.year, state.targetYear),
+        adjusted: getAdjusted(m.nominal, m.year, state.targetYear)
+      }));
+
+      const topByAdj = [...all].sort((a, b) => b.adjusted - a.adjusted)[0];
+      const topByMult = [...all].sort((a, b) => b.mult - a.mult)[0];
+
+      document.getElementById('heroTargetYearLabel').textContent = state.targetYear;
+      document.getElementById('colYearLabel').textContent = state.targetYear;
+      document.getElementById('targetYearDisplay').textContent = state.targetYear;
+      document.getElementById('compareYearLabel').textContent = state.targetYear;
+      document.getElementById('chartYearLabel').textContent = state.targetYear;
+      document.getElementById('calcTargetYearLabel').textContent = state.targetYear;
+
+      document.getElementById('kpiTopMovie').textContent = topByAdj ? `${topByAdj.title} (${topByAdj.year})` : '—';
+      document.getElementById('kpiTopValue').textContent = topByAdj ? `${formatMoney(topByAdj.adjusted)} (${state.targetYear} $)` : '—';
+      document.getElementById('kpiMaxMult').textContent = topByMult ? `${topByMult.mult.toFixed(2)}×` : '—';
+      document.getElementById('kpiMaxMultMovie').textContent = topByMult ? `${topByMult.title} (${topByMult.year})` : '—';
+      document.getElementById('kpiFilmCount').textContent = `${all.length} Films`;
+      document.getElementById('kpiCpiValue').textContent = getCpi(state.targetYear).toFixed(2);
+      document.getElementById('kpiCpiSub').textContent = state.targetYear === 2026 ? 'Sept 2026 BLS Baseline' : `${state.targetYear} Annual Avg CPI-U`;
+    }
+
+    function renderLeaderboard() {
+      const list = getFilteredSortedMovies();
+      const tbody = document.getElementById('movieTableBody');
+      const empty = document.getElementById('emptyState');
+      document.getElementById('visibleCount').textContent = list.length;
+
+      if (list.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      const displayList = list.slice(0, state.visibleLimit);
+      let rowsHtml = displayList.map((m, idx) => {
+        const rankColor = idx === 0 ? 'text-gold-400 font-extrabold' : idx < 3 ? 'text-amber-300 font-bold' : 'text-gray-500 font-medium';
+        const customBadge = m.isCustom ? '<span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-semibold uppercase rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">Custom</span>' : '';
+        const multColor = m.mult >= 5 ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20' : m.mult >= 1.5 ? 'text-amber-300 bg-amber-500/10 border-amber-500/20' : 'text-gray-300 bg-white/5 border-white/10';
+
+        return `
+          <tr data-movie-id="${m.id}" class="movie-row hover:bg-surfaceHover/80 transition-colors cursor-pointer group">
+            <td class="py-3.5 pl-4 pr-2 ${rankColor}">${idx + 1}</td>
+            <td class="py-3.5 px-3">
+              <div class="font-semibold text-white group-hover:text-gold-400 transition-colors flex items-center flex-wrap gap-1">
+                <span>${m.title}</span>${customBadge}
+              </div>
+              <div class="text-xs text-gray-400 mt-0.5">${m.year} <span class="sm:hidden">&middot; ${m.genre}</span></div>
+            </td>
+            <td class="py-3.5 px-3 hidden sm:table-cell">
+              <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-white/5 text-gray-300 border border-white/10">${m.genre}</span>
+            </td>
+            <td class="py-3.5 px-3 text-right font-mono text-gray-300">${formatMoney(m.nominal)}</td>
+            <td class="py-3.5 px-3 text-right hidden md:table-cell">
+              <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold border ${multColor}">${m.mult.toFixed(2)}&times;</span>
+            </td>
+            <td class="py-3.5 px-3 text-right font-mono font-bold text-gold-400 text-base">${formatMoney(m.adjusted)}</td>
+            <td class="py-3.5 pl-2 pr-4 text-right">
+              <button type="button" data-inspect="${m.id}" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-gold-500/20 text-xs font-medium text-gray-300 hover:text-gold-400 border border-white/10 transition-colors">
+                Details
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+      if (list.length > state.visibleLimit) {
+        rowsHtml += `
+          <tr>
+            <td colspan="7" class="py-4 text-center">
+              <button id="loadMoreBtn" type="button" class="px-5 py-2 rounded-xl bg-gold-500/20 hover:bg-gold-500/30 border border-gold-500/40 text-xs font-semibold text-gold-400 transition-colors">
+                Show More Movies (${displayList.length} of ${list.length})
+              </button>
+            </td>
+          </tr>`;
+      }
+      tbody.innerHTML = rowsHtml;
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          state.visibleLimit += 100;
+          renderLeaderboard();
+        });
+      }
+    }
+
+    function openMovieModal(movieId) {
+      const m = getAllMovies().find(x => x.id === movieId);
+      if (!m) return;
+      state.modalMovieId = movieId;
+
+      const mult = getMultiplier(m.year, state.targetYear);
+      const adjusted = m.nominal * mult;
+      const cpiRel = getCpi(m.year);
+      const cpiTgt = getCpi(state.targetYear);
+
+      document.getElementById('modalGenreBadge').textContent = m.genre;
+      document.getElementById('modalTitle').textContent = m.title;
+      document.getElementById('modalSubtitle').textContent = `Released ${m.year} · CPI-U ${cpiRel} → ${cpiTgt} (${mult.toFixed(2)}×)`;
+      document.getElementById('modalNominal').textContent = formatExactMoney(m.nominal);
+      document.getElementById('modalTargetYear').textContent = state.targetYear;
+      document.getElementById('modalAdjusted').textContent = formatExactMoney(adjusted);
+
+      const extraParts = [];
+      if (m.budget) {
+        const adjBudget = m.budget * mult;
+        extraParts.push(`
+          <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex justify-between items-center">
+            <span class="text-gray-400">Production Budget (${m.year})</span>
+            <span class="font-semibold text-white">${formatMoney(m.budget)} <span class="text-xs text-amber-300">(${formatMoney(adjBudget)} in ${state.targetYear})</span></span>
+          </div>
+        `);
+      }
+      if (m.wiki2025Benchmark) {
+        extraParts.push(`
+          <div class="p-3 rounded-xl bg-sky-500/10 border border-sky-500/25">
+            <div class="text-xs font-semibold text-sky-300 uppercase tracking-wider">Wikipedia / Guinness Multi-Run Benchmark (2025 $)</div>
+            <div class="mt-1 text-base font-bold text-white">${formatExactMoney(m.wiki2025Benchmark)}</div>
+            <p class="text-xs text-gray-400 mt-1">Accounts for revenue earned across separate re-release years rather than scaling 100% from ${m.year}.</p>
+          </div>
+        `);
+      }
+      if (m.note) {
+        extraParts.push(`<p class="text-xs text-gray-400 leading-relaxed">${m.note}</p>`);
+      }
+
+      document.getElementById('modalExtraInfo').innerHTML = extraParts.join('');
+
+      const delBtn = document.getElementById('modalDeleteCustomBtn');
+      if (m.isCustom) {
+        delBtn.classList.remove('hidden');
+      } else {
+        delBtn.classList.add('hidden');
+      }
+
+      document.getElementById('movieModal').classList.remove('hidden');
+    }
+
+    function closeMovieModal() {
+      document.getElementById('movieModal').classList.add('hidden');
+      state.modalMovieId = null;
+    }
+
+    function populateCompareDropdowns() {
+      const movies = getAllMovies();
+      const selA = document.getElementById('compareSelectA');
+      const selB = document.getElementById('compareSelectB');
+      const opts = movies.map(m => `<option value="${m.id}">${m.title} (${m.year})</option>`).join('');
+      selA.innerHTML = opts;
+      selB.innerHTML = opts;
+      if (!movies.some(m => m.id === state.compareA)) state.compareA = movies[0].id;
+      if (!movies.some(m => m.id === state.compareB)) state.compareB = movies[1]?.id || movies[0].id;
+      selA.value = state.compareA;
+      selB.value = state.compareB;
+    }
+
+    function renderCompareView() {
+      const movies = getAllMovies();
+      const a = movies.find(m => m.id === state.compareA) || movies[0];
+      const b = movies.find(m => m.id === state.compareB) || movies[1];
+      if (!a || !b) return;
+
+      const multA = getMultiplier(a.year, state.targetYear);
+      const multB = getMultiplier(b.year, state.targetYear);
+      const adjA = a.nominal * multA;
+      const adjB = b.nominal * multB;
+
+      document.getElementById('compareCardA').innerHTML = `
+        <div class="flex justify-between text-xs text-gray-400"><span>Original (${a.year})</span><span class="font-mono text-white">${formatMoney(a.nominal)}</span></div>
+        <div class="flex justify-between text-xs text-gray-400"><span>CPI-U Multiplier</span><span class="font-semibold text-amber-300">${multA.toFixed(2)}&times;</span></div>
+        <div class="flex justify-between text-sm font-bold pt-2 border-t border-white/10"><span class="text-gray-200">${state.targetYear} Value</span><span class="font-mono text-gold-400">${formatMoney(adjA)}</span></div>
+      `;
+
+      document.getElementById('compareCardB').innerHTML = `
+        <div class="flex justify-between text-xs text-gray-400"><span>Original (${b.year})</span><span class="font-mono text-white">${formatMoney(b.nominal)}</span></div>
+        <div class="flex justify-between text-xs text-gray-400"><span>CPI-U Multiplier</span><span class="font-semibold text-sky-300">${multB.toFixed(2)}&times;</span></div>
+        <div class="flex justify-between text-sm font-bold pt-2 border-t border-white/10"><span class="text-gray-200">${state.targetYear} Value</span><span class="font-mono text-sky-400">${formatMoney(adjB)}</span></div>
+      `;
+
+      const diff = Math.abs(adjA - adjB);
+      const verdictEl = document.getElementById('compareVerdict');
+      if (Math.abs(adjA - adjB) < 1000) {
+        verdictEl.innerHTML = `<i data-lucide="equal" class="w-5 h-5 text-gold-400 shrink-0"></i><span>It's a dead heat — both films equal <strong>${formatMoney(adjA)}</strong> in ${state.targetYear} dollars.</span>`;
+      } else {
+        const winner = adjA > adjB ? a : b;
+        const loser = adjA > adjB ? b : a;
+        const pctAhead = ((Math.max(adjA, adjB) / Math.max(1, Math.min(adjA, adjB)) - 1) * 100).toFixed(1);
+        verdictEl.innerHTML = `<i data-lucide="award" class="w-5 h-5 text-gold-400 shrink-0"></i><span>In <strong>${state.targetYear} dollars</strong>, <strong class="text-gold-400">${winner.title} (${winner.year})</strong> outperforms <strong>${loser.title} (${loser.year})</strong> by <strong class="text-white">${formatMoney(diff)}</strong> (+${pctAhead}%).</span>`;
+      }
+
+      if (window.lucide) lucide.createIcons();
+
+      // Render Comparison Chart
+      const ctx = document.getElementById('compareChartCanvas');
+      if (!ctx || typeof Chart === 'undefined') return;
+      if (compareChart) compareChart.destroy();
+      compareChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [`${a.title} (${a.year})`, `${b.title} (${b.year})`],
+          datasets: [
+            {
+              label: 'Original Nominal ($B)',
+              data: [+(a.nominal / 1e9).toFixed(3), +(b.nominal / 1e9).toFixed(3)],
+              backgroundColor: 'rgba(148, 163, 184, 0.55)',
+              borderColor: 'rgba(148, 163, 184, 0.9)',
+              borderWidth: 1,
+              borderRadius: 6
+            },
+            {
+              label: `${state.targetYear} CPI-Adjusted ($B)`,
+              data: [+(adjA / 1e9).toFixed(3), +(adjB / 1e9).toFixed(3)],
+              backgroundColor: ['rgba(234, 179, 8, 0.85)', 'rgba(56, 189, 248, 0.85)'],
+              borderColor: ['#FACC15', '#38BDF8'],
+              borderWidth: 1,
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#D1D5DB', font: { family: 'Inter', size: 12 } } }
+          },
+          scales: {
+            x: { ticks: { color: '#E5E7EB' }, grid: { color: 'rgba(255,255,255,0.06)' } },
+            y: {
+              beginAtZero: true,
+              ticks: { color: '#9CA3AF', callback: v => '$' + v + 'B' },
+              grid: { color: 'rgba(255,255,255,0.06)' }
+            }
+          }
+        }
+      });
+    }
+
+    function renderChartsView() {
+      if (typeof Chart === 'undefined') return;
+
+      // Top 10 Horizontal Bar
+      const top10 = getAllMovies()
+        .map(m => ({ ...m, adjusted: getAdjusted(m.nominal, m.year, state.targetYear) }))
+        .sort((a, b) => b.adjusted - a.adjusted)
+        .slice(0, 10);
+
+      const ctx1 = document.getElementById('top10ChartCanvas');
+      if (ctx1) {
+        if (top10Chart) top10Chart.destroy();
+        top10Chart = new Chart(ctx1, {
+          type: 'bar',
+          data: {
+            labels: top10.map(m => `${m.title} (${m.year})`),
+            datasets: [
+              {
+                label: 'Original ($B)',
+                data: top10.map(m => +(m.nominal / 1e9).toFixed(2)),
+                backgroundColor: 'rgba(148, 163, 184, 0.45)',
+                borderRadius: 4
+              },
+              {
+                label: `${state.targetYear} Adjusted ($B)`,
+                data: top10.map(m => +(m.adjusted / 1e9).toFixed(2)),
+                backgroundColor: 'rgba(234, 179, 8, 0.85)',
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#D1D5DB', font: { size: 11 } } }
+            },
+            scales: {
+              x: {
+                ticks: { color: '#9CA3AF', callback: v => '$' + v + 'B' },
+                grid: { color: 'rgba(255,255,255,0.06)' }
+              },
+              y: {
+                ticks: { color: '#E5E7EB', font: { size: 11 } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      // Historical CPI-U Curve (1939-2026)
+      const years = Object.keys(CPI_BY_YEAR).map(Number).filter(y => y >= 1939);
+      const ctx2 = document.getElementById('cpiTrendCanvas');
+      if (ctx2) {
+        if (cpiChart) cpiChart.destroy();
+        cpiChart = new Chart(ctx2, {
+          type: 'line',
+          data: {
+            labels: years,
+            datasets: [{
+              label: 'U.S. CPI-U Index',
+              data: years.map(y => CPI_BY_YEAR[y]),
+              borderColor: '#FACC15',
+              backgroundColor: 'rgba(250, 204, 21, 0.12)',
+              fill: true,
+              tension: 0.25,
+              pointRadius: 0,
+              pointHitRadius: 10,
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#D1D5DB' } }
+            },
+            scales: {
+              x: { ticks: { color: '#9CA3AF', maxTicksLimit: 10 }, grid: { color: 'rgba(255,255,255,0.05)' } },
+              y: { ticks: { color: '#9CA3AF' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+            }
+          }
+        });
+      }
+    }
+
+    function updateCalculatorPreview() {
+      const title = document.getElementById('calcTitle').value.trim() || 'Custom Film';
+      const yearRaw = parseInt(document.getElementById('calcYear').value, 10);
+      const year = Math.min(2026, Math.max(1914, Number.isFinite(yearRaw) ? yearRaw : 1985));
+      const grossM = parseFloat(document.getElementById('calcGrossMillions').value);
+      const nominal = Number.isFinite(grossM) && grossM > 0 ? grossM * 1e6 : 0;
+
+      const cpiRel = getCpi(year);
+      const cpiTgt = getCpi(state.targetYear);
+      const mult = getMultiplier(year, state.targetYear);
+      const adjusted = nominal * mult;
+
+      document.getElementById('calcPreviewTitle').textContent = `${title} (${year})`;
+      document.getElementById('calcPreviewOriginal').textContent = formatMoney(nominal);
+      document.getElementById('calcPreviewCpiRelease').textContent = `CPI-U (${year}): ${cpiRel}`;
+      document.getElementById('calcPreviewAdjusted').textContent = formatMoney(adjusted);
+      document.getElementById('calcPreviewMultiplier').textContent = `${mult.toFixed(2)}× inflation multiplier`;
+      document.getElementById('calcFormulaLine').textContent = `${formatMoney(nominal)} × (${cpiTgt} / ${cpiRel}) = ${formatExactMoney(adjusted)}`;
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['leaderboard', 'compare', 'charts', 'calculator'].forEach(t => {
+        const sec = document.getElementById(`view-${t}`);
+        if (sec) sec.classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      document.getElementById('mobileNav').classList.add('hidden');
+
+      if (tabName === 'compare') renderCompareView();
+      if (tabName === 'charts') renderChartsView();
+      if (tabName === 'calculator') updateCalculatorPreview();
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderLeaderboard();
+      populateCompareDropdowns();
+      if (state.activeTab === 'compare') renderCompareView();
+      if (state.activeTab === 'charts') renderChartsView();
+      updateCalculatorPreview();
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('leaderboard'));
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileNav').classList.toggle('hidden');
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      renderLeaderboard();
+    });
+
+    document.getElementById('decadeFilter').addEventListener('change', e => {
+      state.decade = e.target.value;
+      renderLeaderboard();
+    });
+
+    document.getElementById('genreFilter').addEventListener('change', e => {
+      state.genre = e.target.value;
+      renderLeaderboard();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      state.sort = e.target.value;
+      renderLeaderboard();
+    });
+
+    document.getElementById('targetYearSlider').addEventListener('input', e => {
+      state.targetYear = parseInt(e.target.value, 10) || 2026;
+      renderAll();
+    });
+
+    document.getElementById('resetYearBtn').addEventListener('click', () => {
+      state.targetYear = 2026;
+      document.getElementById('targetYearSlider').value = '2026';
+      renderAll();
+    });
+
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      state.search = '';
+      state.decade = 'all';
+      state.genre = 'all';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('decadeFilter').value = 'all';
+      document.getElementById('genreFilter').value = 'all';
+      renderLeaderboard();
+    });
+
+    document.getElementById('movieTableBody').addEventListener('click', e => {
+      const row = e.target.closest('tr[data-movie-id]');
+      if (row) openMovieModal(row.dataset.movieId);
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeMovieModal);
+    document.getElementById('movieModal').addEventListener('click', e => {
+      if (e.target.id === 'movieModal') closeMovieModal();
+    });
+
+    document.getElementById('modalCompareBtn').addEventListener('click', () => {
+      if (state.modalMovieId) {
+        state.compareA = state.modalMovieId;
+        closeMovieModal();
+        populateCompareDropdowns();
+        switchTab('compare');
+      }
+    });
+
+    document.getElementById('modalDeleteCustomBtn').addEventListener('click', () => {
+      if (!state.modalMovieId) return;
+      state.customMovies = state.customMovies.filter(m => m.id !== state.modalMovieId);
+      saveCustomMovies();
+      closeMovieModal();
+      renderAll();
+      showToast('Removed custom film from leaderboard');
+    });
+
+    document.getElementById('compareSelectA').addEventListener('change', e => {
+      state.compareA = e.target.value;
+      renderCompareView();
+    });
+
+    document.getElementById('compareSelectB').addEventListener('change', e => {
+      state.compareB = e.target.value;
+      renderCompareView();
+    });
+
+    document.querySelectorAll('.preset-match').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [aId, bId] = btn.dataset.match.split('|');
+        state.compareA = aId;
+        state.compareB = bId;
+        populateCompareDropdowns();
+        renderCompareView();
+      });
+    });
+
+    ['calcTitle', 'calcYear', 'calcGrossMillions'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCalculatorPreview);
+    });
+
+    document.getElementById('customMovieForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const title = document.getElementById('calcTitle').value.trim();
+      const year = parseInt(document.getElementById('calcYear').value, 10);
+      const genre = document.getElementById('calcGenre').value;
+      const grossM = parseFloat(document.getElementById('calcGrossMillions').value);
+      if (!title || !Number.isFinite(year) || year < 1914 || year > 2026 || !Number.isFinite(grossM) || grossM <= 0) {
+        showToast('Please enter valid movie details (1914–2026)');
+        return;
+      }
+
+      const newMovie = {
+        id: 'custom-' + Date.now(),
+        title,
+        year,
+        genre,
+        nominal: Math.round(grossM * 1e6),
+        budget: null,
+        wiki2025Benchmark: null,
+        note: 'User-submitted entry calculated with U.S. BLS CPI-U.',
+        isCustom: true
+      };
+      state.customMovies.push(newMovie);
+      saveCustomMovies();
+      renderAll();
+      showToast(`Added "${title}" to the leaderboard!`);
+      switchTab('leaderboard');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const payload = getFilteredSortedMovies().map(m => ({
+        title: m.title,
+        year: m.year,
+        genre: m.genre,
+        nominal_usd: m.nominal,
+        target_year: state.targetYear,
+        cpi_multiplier: +m.mult.toFixed(4),
+        adjusted_usd: Math.round(m.adjusted)
+      }));
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `reelvalue-hollywood-${state.targetYear}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${payload.length} films as JSON`);
+    });
+
+    async function loadExternalDataset() {
+      try {
+        const res = await fetch('data/movies.json', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const payload = await res.json();
+        const items = Array.isArray(payload) ? payload : payload.movies;
+        if (Array.isArray(items) && items.length > 0) {
+          state.externalMovies = items;
+          renderAll();
+        }
+      } catch (e) {
+        // Fallback smoothly to embedded BASE_MOVIES when opened offline via file://
+      }
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      if (window.lucide) lucide.createIcons();
+      loadExternalDataset();
+    });
+  </script>
+</body>
+</html>

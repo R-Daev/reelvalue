@@ -1,0 +1,248 @@
+{
+  "updated_at": "2026-12-12T07:03:44.012278+00:00",
+  "target_year": 2026,
+  "cpi_baseline": 336.94,
+  "count": 24,
+  "movies": [
+    {
+      "id": "gone-with-the-wind",
+      "title": "Gone with the Wind",
+      "year": 1939,
+      "genre": "Drama",
+      "nominal": 390000000,
+      "budget": 3850000,
+      "wiki2025Benchmark": 4561000000,
+      "note": "Includes multi-decade theatrical reissues; Wiki/Guinness multi-run benchmark adjusts each reissue by its release era."
+    },
+    {
+      "id": "ten-commandments-1956",
+      "title": "The Ten Commandments",
+      "year": 1956,
+      "genre": "Drama",
+      "nominal": 122700000,
+      "budget": null,
+      "wiki2025Benchmark": 2898000000,
+      "note": "Classic biblical epic with extensive re-releases across subsequent decades."
+    },
+    {
+      "id": "sound-of-music-1965",
+      "title": "The Sound of Music",
+      "year": 1965,
+      "genre": "Musical",
+      "nominal": 286000000,
+      "budget": null,
+      "wiki2025Benchmark": 3138000000,
+      "note": "Highest-grossing musical of all time in inflation-adjusted terms."
+    },
+    {
+      "id": "doctor-zhivago-1965",
+      "title": "Doctor Zhivago",
+      "year": 1965,
+      "genre": "Drama",
+      "nominal": 111721910,
+      "budget": 11000000,
+      "wiki2025Benchmark": 2747000000,
+      "note": "Nominal figure reflects US/Canada box office ($111.7M); estimated 248.2M admissions worldwide."
+    },
+    {
+      "id": "jaws-1975",
+      "title": "Jaws",
+      "year": 1975,
+      "genre": "Thriller",
+      "nominal": 495000000,
+      "budget": null,
+      "wiki2025Benchmark": 2710000000,
+      "note": "Pioneered the modern Hollywood summer blockbuster release model."
+    },
+    {
+      "id": "star-wars-1977",
+      "title": "Star Wars",
+      "year": 1977,
+      "genre": "Sci-Fi",
+      "nominal": 775400000,
+      "budget": 11000000,
+      "wiki2025Benchmark": 3743000000,
+      "note": "Grossed $410M in its initial 1977 run and $775.4M lifetime including reissues."
+    },
+    {
+      "id": "et-1982",
+      "title": "E.T. the Extra-Terrestrial",
+      "year": 1982,
+      "genre": "Sci-Fi",
+      "nominal": 793000000,
+      "budget": 10500000,
+      "wiki2025Benchmark": 3065000000,
+      "note": "Held the all-time worldwide box office record for over a decade."
+    },
+    {
+      "id": "jurassic-park-1993",
+      "title": "Jurassic Park",
+      "year": 1993,
+      "genre": "Sci-Fi",
+      "nominal": 1040000000,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "First film to surpass $900M in its original run; crossed $1B with 3D re-release."
+    },
+    {
+      "id": "titanic-1997",
+      "title": "Titanic",
+      "year": 1997,
+      "genre": "Drama",
+      "nominal": 2257906828,
+      "budget": 200000000,
+      "wiki2025Benchmark": 3864000000,
+      "note": "First film in history to cross $1 billion and $2 billion worldwide."
+    },
+    {
+      "id": "lotr-rotk-2003",
+      "title": "The Lord of the Rings: The Return of the King",
+      "year": 2003,
+      "genre": "Fantasy",
+      "nominal": 1147997407,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Swept all 11 Academy Awards it was nominated for."
+    },
+    {
+      "id": "dark-knight-2008",
+      "title": "The Dark Knight",
+      "year": 2008,
+      "genre": "Action",
+      "nominal": 1003000000,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "First superhero film to cross $1 billion worldwide."
+    },
+    {
+      "id": "avatar-2009",
+      "title": "Avatar",
+      "year": 2009,
+      "genre": "Sci-Fi",
+      "nominal": 2923710708,
+      "budget": 237000000,
+      "wiki2025Benchmark": 4157000000,
+      "note": "Includes original 2009 release and subsequent global theatrical reissues."
+    },
+    {
+      "id": "avengers-2012",
+      "title": "The Avengers",
+      "year": 2012,
+      "genre": "Action",
+      "nominal": 1518815515,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "First Marvel Cinematic Universe crossover event film."
+    },
+    {
+      "id": "sw-force-awakens-2015",
+      "title": "Star Wars: The Force Awakens",
+      "year": 2015,
+      "genre": "Sci-Fi",
+      "nominal": 2068223624,
+      "budget": 536000000,
+      "wiki2025Benchmark": null,
+      "note": "Highest-grossing North American release in nominal dollars."
+    },
+    {
+      "id": "avengers-endgame",
+      "title": "Avengers: Endgame",
+      "year": 2019,
+      "genre": "Action",
+      "nominal": 2942750967,
+      "budget": 356000000,
+      "wiki2025Benchmark": 3443000000,
+      "note": "Top-grossing film worldwide in nominal U.S. dollars."
+    },
+    {
+      "id": "spiderman-nwh-2021",
+      "title": "Spider-Man: No Way Home",
+      "year": 2021,
+      "genre": "Action",
+      "nominal": 1922598800,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "First post-pandemic film to approach $2 billion globally."
+    },
+    {
+      "id": "top-gun-maverick-2022",
+      "title": "Top Gun: Maverick",
+      "year": 2022,
+      "genre": "Action",
+      "nominal": 1503260455,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Legacy sequel released 36 years after the 1986 original."
+    },
+    {
+      "id": "avatar-way-of-water-2022",
+      "title": "Avatar: The Way of Water",
+      "year": 2022,
+      "genre": "Sci-Fi",
+      "nominal": 2334484620,
+      "budget": 350000000,
+      "wiki2025Benchmark": null,
+      "note": "Surpassed $2.33B worldwide across IMAX and 3D premium formats."
+    },
+    {
+      "id": "barbie-2023",
+      "title": "Barbie",
+      "year": 2023,
+      "genre": "Comedy",
+      "nominal": 1447138421,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Highest-grossing release of 2023 worldwide."
+    },
+    {
+      "id": "oppenheimer-2023",
+      "title": "Oppenheimer",
+      "year": 2023,
+      "genre": "Drama",
+      "nominal": 975000000,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Highest-grossing biographical drama in box office history."
+    },
+    {
+      "id": "inside-out-2-2024",
+      "title": "Inside Out 2",
+      "year": 2024,
+      "genre": "Animation",
+      "nominal": 1698863816,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Highest-grossing Hollywood animated feature worldwide."
+    },
+    {
+      "id": "deadpool-wolverine-2024",
+      "title": "Deadpool & Wolverine",
+      "year": 2024,
+      "genre": "Action",
+      "nominal": 1338073645,
+      "budget": 446000000,
+      "wiki2025Benchmark": null,
+      "note": "Highest-grossing R-rated film worldwide."
+    },
+    {
+      "id": "spiderman-bnd-2026",
+      "title": "Spider-Man: Brand New Day",
+      "year": 2026,
+      "genre": "Action",
+      "nominal": 2535300626,
+      "budget": 225000000,
+      "wiki2025Benchmark": null,
+      "note": "2026 blockbuster already at current 2026 dollar baseline (1.00x)."
+    },
+    {
+      "id": "the-odyssey-2026",
+      "title": "The Odyssey",
+      "year": 2026,
+      "genre": "Drama",
+      "nominal": 1806999435,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "2026 historical epic at current 2026 dollar baseline (1.00x)."
+    }
+  ]
+}

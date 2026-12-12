@@ -72,7 +72,7 @@
         </div>
         <div>
           <span class="font-extrabold text-lg tracking-tight text-white group-hover:text-gold-400 transition-colors">ReelValue</span>
-          <span class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30">2026 USD</span>
+          <span id="navCurrencyBadge" class="hidden sm:inline-block ml-2 text-xs font-medium px-2 py-0.5 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30">2026 USD</span>
         </div>
       </button>
 
@@ -92,10 +92,24 @@
         </button>
       </nav>
 
-      <!-- Mobile Menu Toggle -->
-      <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10">
-        <i data-lucide="menu" class="w-6 h-6"></i>
-      </button>
+      <!-- Currency Picker & Mobile Menu Toggle -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface border border-white/15">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
+          <select id="currencySelect" aria-label="Select display currency" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer pr-1">
+            <option value="USD" class="bg-surface text-white">USD ($)</option>
+            <option value="INR" class="bg-surface text-white">INR (₹)</option>
+            <option value="EUR" class="bg-surface text-white">EUR (€)</option>
+            <option value="GBP" class="bg-surface text-white">GBP (£)</option>
+            <option value="JPY" class="bg-surface text-white">JPY (¥)</option>
+            <option value="CAD" class="bg-surface text-white">CAD (C$)</option>
+            <option value="CNY" class="bg-surface text-white">CNY (¥)</option>
+          </select>
+        </div>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg text-gray-300 hover:text-white hover:bg-white/10">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile Nav Drawer -->
@@ -120,6 +134,7 @@
     <img
       src="assets/hero-theater.png"
       alt="Art-deco Hollywood cinema theater"
+      onerror="this.style.display='none'"
       class="absolute inset-0 w-full h-full object-cover object-center opacity-55"
     />
     <div class="hero-overlay absolute inset-0"></div>
@@ -134,7 +149,7 @@
           <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-amber-300 to-amber-500">Adjusted to Today's Value</span>
         </h1>
         <p class="mt-3.5 text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
-          Compare classic cinema blockbusters against modern mega-hits on an equal footing. Every film's original gross is recalculated into <span id="heroTargetYearLabel" class="text-white font-semibold">2026</span> U.S. dollars using official Bureau of Labor Statistics CPI-U data.
+          Compare classic cinema blockbusters against modern mega-hits on an equal footing. Every film's original gross is recalculated into <span id="heroTargetYearLabel" class="text-white font-semibold">2026</span> <span id="heroCurrencyLabel" class="text-gold-400 font-semibold">USD</span> using official U.S. BLS CPI-U inflation data and <span id="fxStatusBadge" class="text-emerald-400 font-medium">live exchange rates</span>.
         </p>
       </div>
 
@@ -263,9 +278,9 @@
                 <th class="py-3.5 pl-4 pr-2 w-12">#</th>
                 <th class="py-3.5 px-3">Movie</th>
                 <th class="py-3.5 px-3 hidden sm:table-cell">Genre</th>
-                <th class="py-3.5 px-3 text-right">Original Gross</th>
+                <th class="py-3.5 px-3 text-right">Original (<span id="colOrigCurrLabel">USD</span>)</th>
                 <th class="py-3.5 px-3 text-right hidden md:table-cell">CPI Multiplier</th>
-                <th class="py-3.5 px-3 text-right text-gold-400">Adjusted (<span id="colYearLabel">2026</span> $)</th>
+                <th class="py-3.5 px-3 text-right text-gold-400">Adjusted (<span id="colYearLabel">2026</span> <span id="colAdjCurrLabel">USD</span>)</th>
                 <th class="py-3.5 pl-2 pr-4 text-right">Inspect</th>
               </tr>
             </thead>
@@ -317,7 +332,7 @@
 
         <!-- Comparison Chart -->
         <div class="pt-2">
-          <h3 class="text-sm font-semibold text-gray-300 mb-3">Nominal vs. Adjusted Box Office ($ Billions)</h3>
+          <h3 class="text-sm font-semibold text-gray-300 mb-3">Nominal vs. Adjusted Box Office (<span id="compareChartCurrLabel">USD</span>)</h3>
           <div class="relative h-72 w-full">
             <canvas id="compareChartCanvas"></canvas>
           </div>
@@ -330,7 +345,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="glass-card rounded-2xl p-5 sm:p-6">
           <h2 class="text-lg font-bold text-white">Top 10: Original vs. Adjusted Gross</h2>
-          <p class="text-xs text-gray-400 mt-1 mb-4">Comparing nominal theatrical revenue against release-year CPI-U adjusted <span id="chartYearLabel" class="text-gold-400 font-semibold">2026</span> USD ($ Billions).</p>
+          <p class="text-xs text-gray-400 mt-1 mb-4">Comparing nominal theatrical revenue against release-year CPI-U adjusted <span id="chartYearLabel" class="text-gold-400 font-semibold">2026</span> <span id="chartCurrLabel" class="text-gold-400 font-semibold">USD</span>.</p>
           <div class="relative h-80 w-full">
             <canvas id="top10ChartCanvas"></canvas>
           </div>
@@ -469,7 +484,7 @@
           <div id="modalNominal" class="mt-1 text-lg font-bold text-white">—</div>
         </div>
         <div class="p-3.5 rounded-xl bg-gold-500/10 border border-gold-500/30">
-          <div class="text-xs text-gold-300">CPI-Adjusted (<span id="modalTargetYear">2026</span> $)</div>
+          <div class="text-xs text-gold-300">CPI-Adjusted (<span id="modalTargetYear">2026</span> <span id="modalCurrLabel">USD</span>)</div>
           <div id="modalAdjusted" class="mt-1 text-lg font-extrabold text-gold-400">—</div>
         </div>
       </div>
@@ -547,10 +562,28 @@
       { id: 'the-odyssey-2026', title: 'The Odyssey', year: 2026, genre: 'Drama', nominal: 1806999435, budget: null, wiki2025Benchmark: null, note: '2026 historical epic at current 2026 dollar baseline (1.00x).' }
     ];
 
+    // Verified Dec 12, 2026 fallback FX rates (per 1 USD); replaced live with 160+ currencies on load
+    const FALLBACK_FX_RATES = {
+      USD: 1.0,
+      INR: 92.40,
+      EUR: 0.927,
+      GBP: 0.773,
+      JPY: 161.21,
+      CAD: 1.44,
+      CNY: 6.68
+    };
+
+    const POPULAR_CURRENCIES = [
+      'USD', 'INR', 'EUR', 'GBP', 'JPY', 'CAD', 'AUD', 'CNY', 'KRW', 'AED', 'SGD', 'BRL', 'MXN', 'CHF', 'SAR', 'ZAR'
+    ];
+
     // App State
     const state = {
       activeTab: 'leaderboard',
       targetYear: 2026,
+      currency: 'USD',
+      fxRates: { ...FALLBACK_FX_RATES },
+      fxLive: false,
       search: '',
       decade: 'all',
       genre: 'all',
@@ -568,13 +601,15 @@
     let cpiChart = null;
     let toastTimer = null;
 
-    // Load saved custom movies safely
+    // Load saved custom movies & currency safely
     try {
       const saved = localStorage.getItem('reelvalue_custom_movies');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) state.customMovies = parsed;
       }
+      const savedCurr = localStorage.getItem('reelvalue_currency');
+      if (savedCurr && typeof savedCurr === 'string') state.currency = savedCurr;
     } catch (e) { /* sandbox storage unavailable */ }
 
     function saveCustomMovies() {
@@ -603,16 +638,98 @@
       return nominal * getMultiplier(releaseYear, targetYear);
     }
 
-    function formatMoney(amount) {
-      if (!Number.isFinite(amount)) return '$0';
-      if (amount >= 1e9) return '$' + (amount / 1e9).toFixed(2) + 'B';
-      if (amount >= 1e6) return '$' + (amount / 1e6).toFixed(1) + 'M';
-      return '$' + Math.round(amount).toLocaleString('en-US');
+    function getFxRate(curr) {
+      const code = curr || state.currency || 'USD';
+      return state.fxRates[code] || 1.0;
     }
 
-    function formatExactMoney(amount) {
-      if (!Number.isFinite(amount)) return '$0';
-      return '$' + Math.round(amount).toLocaleString('en-US');
+    function toSelectedCurrency(usdAmount) {
+      return usdAmount * getFxRate(state.currency);
+    }
+
+    function formatMoney(usdAmount) {
+      if (!Number.isFinite(usdAmount)) return '0';
+      const converted = toSelectedCurrency(usdAmount);
+      const curr = state.currency || 'USD';
+      if (curr === 'INR') {
+        const crores = converted / 1e7;
+        if (crores >= 1) return '₹' + crores.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' Cr';
+        const lakhs = converted / 1e5;
+        if (lakhs >= 1) return '₹' + lakhs.toLocaleString('en-IN', { maximumFractionDigits: 1 }) + ' L';
+      }
+      try {
+        return new Intl.NumberFormat('en-US', {
+          style: 'currency',
+          currency: curr,
+          notation: 'compact',
+          maximumFractionDigits: 2
+        }).format(converted);
+      } catch (e) {
+        if (converted >= 1e12) return curr + ' ' + (converted / 1e12).toFixed(2) + 'T';
+        if (converted >= 1e9) return curr + ' ' + (converted / 1e9).toFixed(2) + 'B';
+        if (converted >= 1e6) return curr + ' ' + (converted / 1e6).toFixed(1) + 'M';
+        return curr + ' ' + Math.round(converted).toLocaleString('en-US');
+      }
+    }
+
+    function formatExactMoney(usdAmount) {
+      if (!Number.isFinite(usdAmount)) return '0';
+      const converted = toSelectedCurrency(usdAmount);
+      const curr = state.currency || 'USD';
+      try {
+        return new Intl.NumberFormat(curr === 'INR' ? 'en-IN' : 'en-US', {
+          style: 'currency',
+          currency: curr,
+          maximumFractionDigits: 0
+        }).format(Math.round(converted));
+      } catch (e) {
+        return curr + ' ' + Math.round(converted).toLocaleString('en-US');
+      }
+    }
+
+    function populateCurrencySelector() {
+      const sel = document.getElementById('currencySelect');
+      if (!sel) return;
+      const allCodes = Object.keys(state.fxRates).sort();
+      const popular = POPULAR_CURRENCIES.filter(c => state.fxRates[c]);
+      const others = allCodes.filter(c => !popular.includes(c));
+
+      const formatLabel = code => {
+        try {
+          const sym = (0).toLocaleString('en-US', { style: 'currency', currency: code, minimumFractionDigits: 0, maximumFractionDigits: 0 }).replace(/0/g, '').trim();
+          return sym && sym !== code ? `${code} (${sym})` : code;
+        } catch (e) {
+          return code;
+        }
+      };
+
+      let optionsHtml = '<optgroup label="Popular" class="bg-surface text-gray-300">' +
+        popular.map(c => `<option value="${c}" class="bg-surface text-white">${formatLabel(c)}</option>`).join('') +
+        '</optgroup>';
+      if (others.length > 0) {
+        optionsHtml += '<optgroup label="All World Currencies (' + others.length + ')" class="bg-surface text-gray-300">' +
+          others.map(c => `<option value="${c}" class="bg-surface text-white">${formatLabel(c)}</option>`).join('') +
+          '</optgroup>';
+      }
+      sel.innerHTML = optionsHtml;
+      if (!state.fxRates[state.currency]) state.currency = 'USD';
+      sel.value = state.currency;
+    }
+
+    async function loadLiveFxRates() {
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.rates && data.rates.USD) {
+          state.fxRates = data.rates;
+          state.fxLive = true;
+          populateCurrencySelector();
+          renderAll();
+        }
+      } catch (e) {
+        // Keep verified fallback rates cleanly
+      }
     }
 
     function showToast(message) {
@@ -675,15 +792,23 @@
       const topByAdj = [...all].sort((a, b) => b.adjusted - a.adjusted)[0];
       const topByMult = [...all].sort((a, b) => b.mult - a.mult)[0];
 
+      const curr = state.currency || 'USD';
+      document.getElementById('navCurrencyBadge').textContent = `${state.targetYear} ${curr}`;
       document.getElementById('heroTargetYearLabel').textContent = state.targetYear;
+      document.getElementById('heroCurrencyLabel').textContent = curr;
+      document.getElementById('fxStatusBadge').textContent = state.fxLive ? `live FX (${Object.keys(state.fxRates).length} currencies)` : 'Dec 2026 FX rates';
       document.getElementById('colYearLabel').textContent = state.targetYear;
+      document.getElementById('colOrigCurrLabel').textContent = curr;
+      document.getElementById('colAdjCurrLabel').textContent = curr;
       document.getElementById('targetYearDisplay').textContent = state.targetYear;
-      document.getElementById('compareYearLabel').textContent = state.targetYear;
+      document.getElementById('compareYearLabel').textContent = `${state.targetYear} ${curr}`;
+      document.getElementById('compareChartCurrLabel').textContent = curr;
       document.getElementById('chartYearLabel').textContent = state.targetYear;
-      document.getElementById('calcTargetYearLabel').textContent = state.targetYear;
+      document.getElementById('chartCurrLabel').textContent = curr;
+      document.getElementById('calcTargetYearLabel').textContent = `${state.targetYear} ${curr}`;
 
       document.getElementById('kpiTopMovie').textContent = topByAdj ? `${topByAdj.title} (${topByAdj.year})` : '—';
-      document.getElementById('kpiTopValue').textContent = topByAdj ? `${formatMoney(topByAdj.adjusted)} (${state.targetYear} $)` : '—';
+      document.getElementById('kpiTopValue').textContent = topByAdj ? `${formatMoney(topByAdj.adjusted)} (${state.targetYear} ${curr})` : '—';
       document.getElementById('kpiMaxMult').textContent = topByMult ? `${topByMult.mult.toFixed(2)}×` : '—';
       document.getElementById('kpiMaxMultMovie').textContent = topByMult ? `${topByMult.title} (${topByMult.year})` : '—';
       document.getElementById('kpiFilmCount').textContent = `${all.length} Films`;
@@ -770,6 +895,7 @@
       document.getElementById('modalSubtitle').textContent = `Released ${m.year} · CPI-U ${cpiRel} → ${cpiTgt} (${mult.toFixed(2)}×)`;
       document.getElementById('modalNominal').textContent = formatExactMoney(m.nominal);
       document.getElementById('modalTargetYear').textContent = state.targetYear;
+      document.getElementById('modalCurrLabel').textContent = state.currency || 'USD';
       document.getElementById('modalAdjusted').textContent = formatExactMoney(adjusted);
 
       const extraParts = [];
@@ -871,16 +997,16 @@
           labels: [`${a.title} (${a.year})`, `${b.title} (${b.year})`],
           datasets: [
             {
-              label: 'Original Nominal ($B)',
-              data: [+(a.nominal / 1e9).toFixed(3), +(b.nominal / 1e9).toFixed(3)],
+              label: `Original Nominal (${state.currency})`,
+              data: [toSelectedCurrency(a.nominal), toSelectedCurrency(b.nominal)],
               backgroundColor: 'rgba(148, 163, 184, 0.55)',
               borderColor: 'rgba(148, 163, 184, 0.9)',
               borderWidth: 1,
               borderRadius: 6
             },
             {
-              label: `${state.targetYear} CPI-Adjusted ($B)`,
-              data: [+(adjA / 1e9).toFixed(3), +(adjB / 1e9).toFixed(3)],
+              label: `${state.targetYear} CPI-Adjusted (${state.currency})`,
+              data: [toSelectedCurrency(adjA), toSelectedCurrency(adjB)],
               backgroundColor: ['rgba(234, 179, 8, 0.85)', 'rgba(56, 189, 248, 0.85)'],
               borderColor: ['#FACC15', '#38BDF8'],
               borderWidth: 1,
@@ -898,7 +1024,7 @@
             x: { ticks: { color: '#E5E7EB' }, grid: { color: 'rgba(255,255,255,0.06)' } },
             y: {
               beginAtZero: true,
-              ticks: { color: '#9CA3AF', callback: v => '$' + v + 'B' },
+              ticks: { color: '#9CA3AF', callback: v => formatMoney(v / getFxRate()) },
               grid: { color: 'rgba(255,255,255,0.06)' }
             }
           }
@@ -924,14 +1050,14 @@
             labels: top10.map(m => `${m.title} (${m.year})`),
             datasets: [
               {
-                label: 'Original ($B)',
-                data: top10.map(m => +(m.nominal / 1e9).toFixed(2)),
+                label: `Original (${state.currency})`,
+                data: top10.map(m => toSelectedCurrency(m.nominal)),
                 backgroundColor: 'rgba(148, 163, 184, 0.45)',
                 borderRadius: 4
               },
               {
-                label: `${state.targetYear} Adjusted ($B)`,
-                data: top10.map(m => +(m.adjusted / 1e9).toFixed(2)),
+                label: `${state.targetYear} Adjusted (${state.currency})`,
+                data: top10.map(m => toSelectedCurrency(m.adjusted)),
                 backgroundColor: 'rgba(234, 179, 8, 0.85)',
                 borderRadius: 4
               }
@@ -946,7 +1072,7 @@
             },
             scales: {
               x: {
-                ticks: { color: '#9CA3AF', callback: v => '$' + v + 'B' },
+                ticks: { color: '#9CA3AF', callback: v => formatMoney(v / getFxRate()) },
                 grid: { color: 'rgba(255,255,255,0.06)' }
               },
               y: {
@@ -1180,7 +1306,11 @@
         nominal_usd: m.nominal,
         target_year: state.targetYear,
         cpi_multiplier: +m.mult.toFixed(4),
-        adjusted_usd: Math.round(m.adjusted)
+        adjusted_usd: Math.round(m.adjusted),
+        currency: state.currency,
+        fx_rate_per_usd: getFxRate(),
+        nominal_in_currency: Math.round(toSelectedCurrency(m.nominal)),
+        adjusted_in_currency: Math.round(toSelectedCurrency(m.adjusted))
       }));
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1209,11 +1339,20 @@
       }
     }
 
+    document.getElementById('currencySelect').addEventListener('change', e => {
+      state.currency = e.target.value || 'USD';
+      try { localStorage.setItem('reelvalue_currency', state.currency); } catch (err) { /* ignore */ }
+      renderAll();
+      showToast(`Switched currency to ${state.currency}`);
+    });
+
     // Init
     window.addEventListener('DOMContentLoaded', () => {
+      populateCurrencySelector();
       renderAll();
       if (window.lucide) lucide.createIcons();
       loadExternalDataset();
+      loadLiveFxRates();
     });
   </script>
 </body>

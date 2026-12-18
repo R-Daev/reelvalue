@@ -1,53 +1,130 @@
 {
-  "updated_at": "2026-12-15T00:02:58.883023+00:00",
-  "source": "Wikidata (CC0 Public Domain) + U.S. BLS CPI-U",
+  "updated_at": "2026-12-18T16:20:08.639589+00:00",
+  "source": "Wikidata (CC0 Public Domain) + Wikipedia benchmarks + U.S. BLS CPI-U",
   "target_year": 2026,
   "cpi_baseline": 336.94,
-  "count": 863,
+  "count": 1000,
   "movies": [
+    {
+      "id": "snow-white-and-the-seven-dwarfs-1937",
+      "title": "Snow White and the Seven Dwarfs",
+      "year": 1937,
+      "genre": "Animation",
+      "nominal": 418000000,
+      "budget": 1488423,
+      "wiki2025Benchmark": null,
+      "note": "Lifetime gross across original release and multiple theatrical reissues (1944–1993); single-year 1937 CPI multiplier overstates inflation-adjusted value. Single-year BLS CPI-U multiplier: 23.40x.",
+      "adjusted2026": 9780619444
+    },
+    {
+      "id": "gone-with-the-wind-1939",
+      "title": "Gone with the Wind",
+      "year": 1939,
+      "genre": "Drama",
+      "nominal": 402352579,
+      "budget": 3850000,
+      "wiki2025Benchmark": 4561000000,
+      "note": "Wikidata lifetime gross includes multi-decade theatrical reissues; Wikipedia/Guinness multi-run adjusted benchmark (2025 USD) adjusts each release era separately. Single-year BLS CPI-U multiplier: 24.24x.",
+      "adjusted2026": 9753142300
+    },
+    {
+      "id": "titanic-1997",
+      "title": "Titanic",
+      "year": 1997,
+      "genre": "Drama",
+      "nominal": 2257906828,
+      "budget": null,
+      "wiki2025Benchmark": 3864000000,
+      "note": "Worldwide lifetime gross including reissues (Wikipedia); wiki2025Benchmark adjusts each release run separately. Single-year BLS CPI-U multiplier: 2.10x.",
+      "adjusted2026": 4740056864
+    },
+    {
+      "id": "avatar-2009",
+      "title": "Avatar",
+      "year": 2009,
+      "genre": "Sci-Fi",
+      "nominal": 2923710708,
+      "budget": null,
+      "wiki2025Benchmark": 4157000000,
+      "note": "Worldwide gross includes original release and reissues (Wikipedia); wiki2025Benchmark adjusts each release run separately. Single-year BLS CPI-U multiplier: 1.57x.",
+      "adjusted2026": 4592611123
+    },
+    {
+      "id": "star-wars-1977",
+      "title": "Star Wars",
+      "year": 1977,
+      "genre": "Sci-Fi",
+      "nominal": 775398007,
+      "budget": 11000000,
+      "wiki2025Benchmark": 3743000000,
+      "note": "Worldwide lifetime gross including Special Edition and later reissues; wiki2025Benchmark adjusts each release era separately. Single-year BLS CPI-U multiplier: 5.56x.",
+      "adjusted2026": 4311264100
+    },
     {
       "id": "avengers-endgame-2019",
       "title": "Avengers: Endgame",
       "year": 2019,
       "genre": "Action",
-      "nominal": 2797501328,
+      "nominal": 2942767760,
       "budget": 356000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2019). BLS CPI-U multiplier: 1.32x.",
-      "adjusted2026": 3686312466
+      "wiki2025Benchmark": 3443000000,
+      "note": "Updated worldwide gross includes the 2026 re-release (Wikipedia). wiki2025Benchmark reflects the pre-2026 2025 USD benchmark. Single-year BLS CPI-U multiplier: 1.32x.",
+      "adjusted2026": 3877732378
     },
     {
       "id": "jaws-1975",
       "title": "Jaws",
       "year": 1975,
-      "genre": "Thriller",
+      "genre": "Action",
       "nominal": 497170756,
       "budget": 9000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1975). BLS CPI-U multiplier: 6.26x.",
+      "wiki2025Benchmark": 2710000000,
+      "note": "Wikidata (CC0) box office record (1975). BLS CPI-U multiplier: 6.26x. Includes theatrical reissues (through 2025); wiki2025Benchmark adjusts each era separately.",
       "adjusted2026": 3113693579
+    },
+    {
+      "id": "the-sound-of-music-1965",
+      "title": "The Sound of Music",
+      "year": 1965,
+      "genre": "Musical",
+      "nominal": 287800000,
+      "budget": 8200000,
+      "wiki2025Benchmark": 3138000000,
+      "note": "Worldwide gross includes reissues (Wikipedia); wiki2025Benchmark reflects the multi-run 2025 USD benchmark. Single-year BLS CPI-U multiplier: 10.70x.",
+      "adjusted2026": 3078454984
+    },
+    {
+      "id": "star-wars-the-force-awakens-2015",
+      "title": "Star Wars: The Force Awakens",
+      "year": 2015,
+      "genre": "Sci-Fi",
+      "nominal": 2068223624,
+      "budget": 245000000,
+      "wiki2025Benchmark": null,
+      "note": "Verified worldwide gross (Wikipedia/Wikidata). Single-year BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 2940368219
     },
     {
       "id": "e-t-the-extra-terrestrial-1982",
       "title": "E.T. the Extra-Terrestrial",
       "year": 1982,
-      "genre": "Drama",
-      "nominal": 792910554,
+      "genre": "Sci-Fi",
+      "nominal": 797307407,
       "budget": 10500000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1982). BLS CPI-U multiplier: 3.49x.",
-      "adjusted2026": 2768531420
+      "wiki2025Benchmark": 3065000000,
+      "note": "Worldwide lifetime gross includes 1985, 2002, and later reissues; wiki2025Benchmark adjusts each release era separately. Single-year BLS CPI-U multiplier: 3.49x.",
+      "adjusted2026": 2783883500
     },
     {
       "id": "spider-man-brand-new-day-2026",
       "title": "Spider-Man: Brand New Day",
       "year": 2026,
-      "genre": "Fantasy",
-      "nominal": 2534726208,
+      "genre": "Action",
+      "nominal": 2540614239,
       "budget": 225000000,
       "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2026). BLS CPI-U multiplier: 1.00x.",
-      "adjusted2026": 2534726208
+      "note": "2026 theatrical worldwide gross (Wikipedia; ongoing run as of Dec 2026). Single-year BLS CPI-U multiplier: 1.00x.",
+      "adjusted2026": 2540614239
     },
     {
       "id": "furious-7-2015",
@@ -62,7 +139,7 @@
     },
     {
       "id": "star-wars-episode-i-the-phantom-menace-1999",
-      "title": "Star Wars: Episode I \u2013 The Phantom Menace",
+      "title": "Star Wars: Episode I – The Phantom Menace",
       "year": 1999,
       "genre": "Action",
       "nominal": 1027082707,
@@ -72,21 +149,10 @@
       "adjusted2026": 2077222373
     },
     {
-      "id": "2001-a-space-odyssey-1968",
-      "title": "2001: A Space Odyssey",
-      "year": 1968,
-      "genre": "Drama",
-      "nominal": 190700000,
-      "budget": 10500000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1968). BLS CPI-U multiplier: 9.68x.",
-      "adjusted2026": 1846392471
-    },
-    {
       "id": "iron-man-3-2013",
       "title": "Iron Man 3",
       "year": 2013,
-      "genre": "Comedy",
+      "genre": "Action",
       "nominal": 1214811252,
       "budget": 200000000,
       "wiki2025Benchmark": null,
@@ -117,7 +183,7 @@
     },
     {
       "id": "star-wars-episode-iii-revenge-of-the-sith-2005",
-      "title": "Star Wars: Episode III \u2013 Revenge of the Sith",
+      "title": "Star Wars: Episode III – Revenge of the Sith",
       "year": 2005,
       "genre": "Fantasy",
       "nominal": 905595947,
@@ -147,6 +213,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2018). BLS CPI-U multiplier: 1.34x.",
       "adjusted2026": 1541159525
+    },
+    {
+      "id": "the-ten-commandments-1956",
+      "title": "The Ten Commandments",
+      "year": 1956,
+      "genre": "Drama",
+      "nominal": 122700000,
+      "budget": 13000000,
+      "wiki2025Benchmark": 2898000000,
+      "note": "Initial-release gross reported by Wikipedia; wiki2025Benchmark reflects the multi-run 2025 USD benchmark. Single-year BLS CPI-U multiplier: 12.39x.",
+      "adjusted2026": 1519946250
     },
     {
       "id": "love-story-1970",
@@ -213,6 +290,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2019). BLS CPI-U multiplier: 1.32x.",
       "adjusted2026": 1415830949
+    },
+    {
+      "id": "2001-a-space-odyssey-1968",
+      "title": "2001: A Space Odyssey",
+      "year": 1968,
+      "genre": "Drama",
+      "nominal": 146000000,
+      "budget": 10500000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1968). BLS CPI-U multiplier: 9.68x.",
+      "adjusted2026": 1413598851
     },
     {
       "id": "spider-man-2-2004",
@@ -348,7 +436,7 @@
     },
     {
       "id": "star-wars-episode-ii-attack-of-the-clones-2002",
-      "title": "Star Wars: Episode II \u2013 Attack of the Clones",
+      "title": "Star Wars: Episode II – Attack of the Clones",
       "year": 2002,
       "genre": "Action",
       "nominal": 653779970,
@@ -359,7 +447,7 @@
     },
     {
       "id": "the-twilight-saga-breaking-dawn-part-2-2012",
-      "title": "The Twilight Saga: Breaking Dawn \u2013 Part 2",
+      "title": "The Twilight Saga: Breaking Dawn – Part 2",
       "year": 2012,
       "genre": "Drama",
       "nominal": 829746820,
@@ -535,7 +623,7 @@
     },
     {
       "id": "the-twilight-saga-breaking-dawn-part-1-2011",
-      "title": "The Twilight Saga: Breaking Dawn \u2013 Part 1",
+      "title": "The Twilight Saga: Breaking Dawn – Part 1",
       "year": 2011,
       "genre": "Drama",
       "nominal": 712205856,
@@ -590,7 +678,7 @@
     },
     {
       "id": "mission-impossible-ghost-protocol-2011",
-      "title": "Mission: Impossible \u2013 Ghost Protocol",
+      "title": "Mission: Impossible – Ghost Protocol",
       "year": 2011,
       "genre": "Action",
       "nominal": 694713380,
@@ -689,7 +777,7 @@
     },
     {
       "id": "mission-impossible-rogue-nation-2015",
-      "title": "Mission: Impossible \u2013 Rogue Nation",
+      "title": "Mission: Impossible – Rogue Nation",
       "year": 2015,
       "genre": "Action",
       "nominal": 682716636,
@@ -774,17 +862,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1987). BLS CPI-U multiplier: 2.97x.",
       "adjusted2026": 949423363
-    },
-    {
-      "id": "star-wars-episode-iii-revenge-of-the-sith-2025",
-      "title": "Star Wars: Episode III \u2013 Revenge of the Sith",
-      "year": 2025,
-      "genre": "Fantasy",
-      "nominal": 905595947,
-      "budget": 113000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2025). BLS CPI-U multiplier: 1.05x.",
-      "adjusted2026": 947781124
     },
     {
       "id": "rambo-first-blood-part-ii-1985",
@@ -873,17 +950,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2021). BLS CPI-U multiplier: 1.24x.",
       "adjusted2026": 902936414
-    },
-    {
-      "id": "meet-the-fockers-2005",
-      "title": "Meet the Fockers",
-      "year": 2005,
-      "genre": "Comedy",
-      "nominal": 516600000,
-      "budget": 80000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2005). BLS CPI-U multiplier: 1.73x.",
-      "adjusted2026": 891260645
     },
     {
       "id": "bruce-almighty-2003",
@@ -977,7 +1043,7 @@
       "id": "ant-man-and-the-wasp-2018",
       "title": "Ant-Man and the Wasp",
       "year": 2018,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 622674139,
       "budget": 162000000,
       "wiki2025Benchmark": null,
@@ -1128,17 +1194,6 @@
       "adjusted2026": 778980002
     },
     {
-      "id": "american-sniper-2015",
-      "title": "American Sniper",
-      "year": 2015,
-      "genre": "Drama",
-      "nominal": 547426372,
-      "budget": 58800000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 778269375
-    },
-    {
       "id": "cinderella-2015",
       "title": "Cinderella",
       "year": 2015,
@@ -1186,7 +1241,7 @@
       "id": "godzilla-2014",
       "title": "Godzilla",
       "year": 2014,
-      "genre": "Action",
+      "genre": "Sci-Fi",
       "nominal": 524976069,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -1203,17 +1258,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1991). BLS CPI-U multiplier: 2.47x.",
       "adjusted2026": 744273304
-    },
-    {
-      "id": "the-last-samurai-2007",
-      "title": "The Last Samurai",
-      "year": 2007,
-      "genre": "Drama",
-      "nominal": 456758981,
-      "budget": null,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
-      "adjusted2026": 742404105
     },
     {
       "id": "300-2007",
@@ -1236,17 +1280,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
       "adjusted2026": 735948308
-    },
-    {
-      "id": "interstellar-2025",
-      "title": "Interstellar",
-      "year": 2025,
-      "genre": "Drama",
-      "nominal": 701729206,
-      "budget": 165000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2025). BLS CPI-U multiplier: 1.05x.",
-      "adjusted2026": 734417703
     },
     {
       "id": "the-hangover-2009",
@@ -1326,17 +1359,6 @@
       "adjusted2026": 702255250
     },
     {
-      "id": "teenage-mutant-ninja-turtles-2015",
-      "title": "Teenage Mutant Ninja Turtles",
-      "year": 2015,
-      "genre": "Comedy",
-      "nominal": 493333584,
-      "budget": null,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 701366320
-    },
-    {
       "id": "alvin-and-the-chipmunks-the-squeakquel-2009",
       "title": "Alvin and the Chipmunks: The Squeakquel",
       "year": 2009,
@@ -1373,7 +1395,7 @@
       "id": "101-dalmatians-1996",
       "title": "101 Dalmatians",
       "year": 1996,
-      "genre": "Fantasy",
+      "genre": "Comedy",
       "nominal": 320689294,
       "budget": 54000000,
       "wiki2025Benchmark": null,
@@ -1461,7 +1483,7 @@
       "id": "mission-impossible-iii-2006",
       "title": "Mission: Impossible III",
       "year": 2006,
-      "genre": "Thriller",
+      "genre": "Action",
       "nominal": 398479497,
       "budget": 150000000,
       "wiki2025Benchmark": null,
@@ -1524,8 +1546,8 @@
       "adjusted2026": 649935820
     },
     {
-      "id": "les-mis\u00e9rables-2012",
-      "title": "Les Mis\u00e9rables",
+      "id": "les-misérables-2012",
+      "title": "Les Misérables",
       "year": 2012,
       "genre": "Drama",
       "nominal": 441809770,
@@ -1824,7 +1846,7 @@
       "id": "kingsman-the-secret-service-2014",
       "title": "Kingsman: The Secret Service",
       "year": 2014,
-      "genre": "Comedy",
+      "genre": "Action",
       "nominal": 414351546,
       "budget": 81000000,
       "wiki2025Benchmark": null,
@@ -1843,17 +1865,6 @@
       "adjusted2026": 589633607
     },
     {
-      "id": "kingsman-the-secret-service-2015",
-      "title": "Kingsman: The Secret Service",
-      "year": 2015,
-      "genre": "Comedy",
-      "nominal": 414351546,
-      "budget": 81000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 589078523
-    },
-    {
       "id": "jerry-maguire-1996",
       "title": "Jerry Maguire",
       "year": 1996,
@@ -1868,7 +1879,7 @@
       "id": "alvin-and-the-chipmunks-2007",
       "title": "Alvin and the Chipmunks",
       "year": 2007,
-      "genre": "Fantasy",
+      "genre": "Comedy",
       "nominal": 361300000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -1901,7 +1912,7 @@
       "id": "a-star-is-born-2018",
       "title": "A Star Is Born",
       "year": 2018,
-      "genre": "Drama",
+      "genre": "Musical",
       "nominal": 430718255,
       "budget": 36000000,
       "wiki2025Benchmark": null,
@@ -1967,7 +1978,7 @@
       "id": "the-mummy-2017",
       "title": "The Mummy",
       "year": 2017,
-      "genre": "Thriller",
+      "genre": "Fantasy",
       "nominal": 409231607,
       "budget": 125000000,
       "wiki2025Benchmark": null,
@@ -2041,17 +2052,6 @@
       "adjusted2026": 547080963
     },
     {
-      "id": "dumb-and-dumber-1995",
-      "title": "Dumb and Dumber",
-      "year": 1995,
-      "genre": "Comedy",
-      "nominal": 247300000,
-      "budget": null,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1995). BLS CPI-U multiplier: 2.21x.",
-      "adjusted2026": 546753688
-    },
-    {
       "id": "the-devil-wears-prada-2006",
       "title": "The Devil Wears Prada",
       "year": 2006,
@@ -2077,7 +2077,7 @@
       "id": "earthquake-1974",
       "title": "Earthquake",
       "year": 1974,
-      "genre": "Drama",
+      "genre": "Action",
       "nominal": 79666653,
       "budget": 7000000,
       "wiki2025Benchmark": null,
@@ -2118,17 +2118,6 @@
       "adjusted2026": 541269076
     },
     {
-      "id": "mad-max-fury-road-2015",
-      "title": "Mad Max: Fury Road",
-      "year": 2015,
-      "genre": "Action",
-      "nominal": 378858340,
-      "budget": 150000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 538618266
-    },
-    {
       "id": "a-fish-called-wanda-1988",
       "title": "A Fish Called Wanda",
       "year": 1988,
@@ -2154,12 +2143,23 @@
       "id": "van-helsing-2004",
       "title": "Van Helsing",
       "year": 2004,
-      "genre": "Fantasy",
+      "genre": "Action",
       "nominal": 300157638,
       "budget": 160000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2004). BLS CPI-U multiplier: 1.78x.",
       "adjusted2026": 535389701
+    },
+    {
+      "id": "mad-max-fury-road-2015",
+      "title": "Mad Max: Fury Road",
+      "year": 2015,
+      "genre": "Action",
+      "nominal": 375709470,
+      "budget": 150000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 534141556
     },
     {
       "id": "alice-in-wonderland-1976",
@@ -2187,7 +2187,7 @@
       "id": "sonic-the-hedgehog-3-2024",
       "title": "Sonic the Hedgehog 3",
       "year": 2024,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 492162604,
       "budget": 122000000,
       "wiki2025Benchmark": null,
@@ -2209,7 +2209,7 @@
       "id": "ant-man-and-the-wasp-quantumania-2023",
       "title": "Ant-Man and the Wasp: Quantumania",
       "year": 2023,
-      "genre": "Fantasy",
+      "genre": "Comedy",
       "nominal": 476069301,
       "budget": 200000000,
       "wiki2025Benchmark": null,
@@ -2253,7 +2253,7 @@
       "id": "lara-croft-tomb-raider-2001",
       "title": "Lara Croft: Tomb Raider",
       "year": 2001,
-      "genre": "Sci-Fi",
+      "genre": "Fantasy",
       "nominal": 274703340,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -2330,7 +2330,7 @@
       "id": "you-ve-got-mail-1998",
       "title": "You've Got Mail",
       "year": 1998,
-      "genre": "Drama",
+      "genre": "Comedy",
       "nominal": 250821495,
       "budget": 65000000,
       "wiki2025Benchmark": null,
@@ -2506,7 +2506,7 @@
       "id": "the-smurfs-2-2013",
       "title": "The Smurfs 2",
       "year": 2013,
-      "genre": "Fantasy",
+      "genre": "Comedy",
       "nominal": 347545360,
       "budget": 105000000,
       "wiki2025Benchmark": null,
@@ -2605,7 +2605,7 @@
       "id": "clear-and-present-danger-1994",
       "title": "Clear and Present Danger",
       "year": 1994,
-      "genre": "Thriller",
+      "genre": "Drama",
       "nominal": 215887717,
       "budget": 62000000,
       "wiki2025Benchmark": null,
@@ -2748,7 +2748,7 @@
       "id": "g-i-joe-the-rise-of-cobra-2009",
       "title": "G.I. Joe: The Rise of Cobra",
       "year": 2009,
-      "genre": "Sci-Fi",
+      "genre": "Action",
       "nominal": 302500000,
       "budget": 175000000,
       "wiki2025Benchmark": null,
@@ -2778,17 +2778,6 @@
       "adjusted2026": 474645913
     },
     {
-      "id": "disclosure-1995",
-      "title": "Disclosure",
-      "year": 1995,
-      "genre": "Drama",
-      "nominal": 214015089,
-      "budget": null,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1995). BLS CPI-U multiplier: 2.21x.",
-      "adjusted2026": 473164331
-    },
-    {
       "id": "bridget-jones-the-edge-of-reason-2004",
       "title": "Bridget Jones: The Edge of Reason",
       "year": 2004,
@@ -2798,17 +2787,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2004). BLS CPI-U multiplier: 1.78x.",
       "adjusted2026": 472905578
-    },
-    {
-      "id": "prince-of-persia-the-sands-of-time-2016",
-      "title": "Prince of Persia: The Sands of Time",
-      "year": 2016,
-      "genre": "Fantasy",
-      "nominal": 336365676,
-      "budget": 200000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2016). BLS CPI-U multiplier: 1.40x.",
-      "adjusted2026": 472229379
     },
     {
       "id": "black-widow-2021",
@@ -2825,7 +2803,7 @@
       "id": "22-jump-street-2014",
       "title": "22 Jump Street",
       "year": 2014,
-      "genre": "Comedy",
+      "genre": "Action",
       "nominal": 331333876,
       "budget": 65000000,
       "wiki2025Benchmark": null,
@@ -2858,7 +2836,7 @@
       "id": "con-air-1997",
       "title": "Con Air",
       "year": 1997,
-      "genre": "Action",
+      "genre": "Drama",
       "nominal": 224012234,
       "budget": 75000000,
       "wiki2025Benchmark": null,
@@ -2979,7 +2957,7 @@
       "id": "g-force-2009",
       "title": "G-Force",
       "year": 2009,
-      "genre": "Action",
+      "genre": "Sci-Fi",
       "nominal": 292800000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -3023,7 +3001,7 @@
       "id": "beetlejuice-beetlejuice-2024",
       "title": "Beetlejuice Beetlejuice",
       "year": 2024,
-      "genre": "Comedy",
+      "genre": "Drama",
       "nominal": 425500000,
       "budget": 100000000,
       "wiki2025Benchmark": null,
@@ -3156,11 +3134,11 @@
       "title": "Maze Runner: The Scorch Trials",
       "year": 2015,
       "genre": "Drama",
-      "nominal": 312324606,
+      "nominal": 312296056,
       "budget": null,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 444028071
+      "adjusted2026": 443987481
     },
     {
       "id": "my-name-is-khan-2010",
@@ -3177,7 +3155,7 @@
       "id": "every-which-way-but-loose-1978",
       "title": "Every Which Way but Loose",
       "year": 1978,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 85196485,
       "budget": 5000000,
       "wiki2025Benchmark": null,
@@ -3240,17 +3218,6 @@
       "adjusted2026": 437194154
     },
     {
-      "id": "stargate-1995",
-      "title": "Stargate",
-      "year": 1995,
-      "genre": "Action",
-      "nominal": 196567262,
-      "budget": 55000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1995). BLS CPI-U multiplier: 2.21x.",
-      "adjusted2026": 434589063
-    },
-    {
       "id": "woodstock-1970",
       "title": "Woodstock",
       "year": 1970,
@@ -3287,7 +3254,7 @@
       "id": "bridesmaids-2011",
       "title": "Bridesmaids",
       "year": 2011,
-      "genre": "Drama",
+      "genre": "Comedy",
       "nominal": 288400000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -3296,7 +3263,7 @@
     },
     {
       "id": "john-wick-chapter-3-parabellum-2019",
-      "title": "John Wick: Chapter 3 \u2013 Parabellum",
+      "title": "John Wick: Chapter 3 – Parabellum",
       "year": 2019,
       "genre": "Action",
       "nominal": 327281779,
@@ -3372,17 +3339,6 @@
       "adjusted2026": 423214835
     },
     {
-      "id": "the-divergent-series-insurgent-2015",
-      "title": "The Divergent Series: Insurgent",
-      "year": 2015,
-      "genre": "Action",
-      "nominal": 297300000,
-      "budget": null,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 422667772
-    },
-    {
       "id": "gran-torino-2008",
       "title": "Gran Torino",
       "year": 2008,
@@ -3392,6 +3348,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2008). BLS CPI-U multiplier: 1.56x.",
       "adjusted2026": 422478984
+    },
+    {
+      "id": "the-divergent-series-insurgent-2015",
+      "title": "The Divergent Series: Insurgent",
+      "year": 2015,
+      "genre": "Action",
+      "nominal": 297002527,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 422244858
     },
     {
       "id": "10-000-bc-2008",
@@ -3425,17 +3392,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2017). BLS CPI-U multiplier: 1.37x.",
       "adjusted2026": 421368674
-    },
-    {
-      "id": "airport-1975-1980",
-      "title": "Airport 1975",
-      "year": 1980,
-      "genre": "Action",
-      "nominal": 103000000,
-      "budget": 3000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1980). BLS CPI-U multiplier: 4.09x.",
-      "adjusted2026": 421175000
     },
     {
       "id": "casino-royale-1967",
@@ -3518,7 +3474,7 @@
       "id": "sonic-the-hedgehog-2020",
       "title": "Sonic the Hedgehog",
       "year": 2020,
-      "genre": "Fantasy",
+      "genre": "Comedy",
       "nominal": 319715683,
       "budget": 85000000,
       "wiki2025Benchmark": null,
@@ -3804,7 +3760,7 @@
       "id": "how-to-train-your-dragon-2025",
       "title": "How to Train Your Dragon",
       "year": 2025,
-      "genre": "Fantasy",
+      "genre": "Action",
       "nominal": 371482710,
       "budget": 150000000,
       "wiki2025Benchmark": null,
@@ -3815,23 +3771,12 @@
       "id": "epic-2013",
       "title": "Epic",
       "year": 2013,
-      "genre": "Drama",
+      "genre": "Fantasy",
       "nominal": 268426634,
       "budget": 100000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
       "adjusted2026": 388170258
-    },
-    {
-      "id": "maze-runner-the-death-cure-2018",
-      "title": "Maze Runner: The Death Cure",
-      "year": 2018,
-      "genre": "Fantasy",
-      "nominal": 288261741,
-      "budget": 62000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2018). BLS CPI-U multiplier: 1.34x.",
-      "adjusted2026": 386805699
     },
     {
       "id": "maleficent-mistress-of-evil-2019",
@@ -3843,6 +3788,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2019). BLS CPI-U multiplier: 1.32x.",
       "adjusted2026": 386765480
+    },
+    {
+      "id": "maze-runner-the-death-cure-2018",
+      "title": "Maze Runner: The Death Cure",
+      "year": 2018,
+      "genre": "Fantasy",
+      "nominal": 288175335,
+      "budget": 62000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2018). BLS CPI-U multiplier: 1.34x.",
+      "adjusted2026": 386689755
     },
     {
       "id": "flightplan-2005",
@@ -3903,7 +3859,7 @@
       "id": "journey-to-the-center-of-the-earth-2008",
       "title": "Journey to the Center of the Earth",
       "year": 2008,
-      "genre": "Action",
+      "genre": "Fantasy",
       "nominal": 242000000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -3958,7 +3914,7 @@
       "id": "lemony-snicket-s-a-series-of-unfortunate-events-2004",
       "title": "Lemony Snicket's A Series of Unfortunate Events",
       "year": 2004,
-      "genre": "Fantasy",
+      "genre": "Drama",
       "nominal": 209073645,
       "budget": 140000000,
       "wiki2025Benchmark": null,
@@ -3988,17 +3944,6 @@
       "adjusted2026": 371781490
     },
     {
-      "id": "enter-the-dragon-1980",
-      "title": "Enter the Dragon",
-      "year": 1980,
-      "genre": "Action",
-      "nominal": 90000000,
-      "budget": 850000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1980). BLS CPI-U multiplier: 4.09x.",
-      "adjusted2026": 368016990
-    },
-    {
       "id": "panic-room-2002",
       "title": "Panic Room",
       "year": 2002,
@@ -4013,7 +3958,7 @@
       "id": "gulliver-s-travels-2010",
       "title": "Gulliver's Travels",
       "year": 2010,
-      "genre": "Fantasy",
+      "genre": "Comedy",
       "nominal": 237400000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -4046,7 +3991,7 @@
       "id": "black-rain-1989",
       "title": "Black Rain",
       "year": 1989,
-      "genre": "Drama",
+      "genre": "Action",
       "nominal": 134212055,
       "budget": 30000000,
       "wiki2025Benchmark": null,
@@ -4134,23 +4079,12 @@
       "id": "spy-kids-3-d-game-over-2003",
       "title": "Spy Kids 3-D: Game Over",
       "year": 2003,
-      "genre": "Comedy",
+      "genre": "Fantasy",
       "nominal": 197011982,
       "budget": 38000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
       "adjusted2026": 360767485
-    },
-    {
-      "id": "lemony-snicket-s-a-series-of-unfortunate-events-2005",
-      "title": "Lemony Snicket's A Series of Unfortunate Events",
-      "year": 2005,
-      "genre": "Drama",
-      "nominal": 209073645,
-      "budget": 140000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2005). BLS CPI-U multiplier: 1.73x.",
-      "adjusted2026": 360702888
     },
     {
       "id": "the-omen-1976",
@@ -4189,7 +4123,7 @@
       "id": "death-becomes-her-1992",
       "title": "Death Becomes Her",
       "year": 1992,
-      "genre": "Fantasy",
+      "genre": "Comedy",
       "nominal": 149022650,
       "budget": 55000000,
       "wiki2025Benchmark": null,
@@ -4538,17 +4472,6 @@
       "adjusted2026": 339942372
     },
     {
-      "id": "50-first-dates-2005",
-      "title": "50 First Dates",
-      "year": 2005,
-      "genre": "Comedy",
-      "nominal": 196482882,
-      "budget": 70000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2005). BLS CPI-U multiplier: 1.73x.",
-      "adjusted2026": 338980759
-    },
-    {
       "id": "star-trek-ii-the-wrath-of-khan-1982",
       "title": "Star Trek II: The Wrath of Khan",
       "year": 1982,
@@ -4563,12 +4486,12 @@
       "id": "assassin-s-creed-2016",
       "title": "Assassin's Creed",
       "year": 2016,
-      "genre": "Fantasy",
-      "nominal": 240942515,
+      "genre": "Action",
+      "nominal": 240697856,
       "budget": 125000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2016). BLS CPI-U multiplier: 1.40x.",
-      "adjusted2026": 338263213
+      "adjusted2026": 337919732
     },
     {
       "id": "public-enemies-2009",
@@ -4662,7 +4585,7 @@
       "id": "the-sorcerer-s-apprentice-2010",
       "title": "The Sorcerer's Apprentice",
       "year": 2010,
-      "genre": "Fantasy",
+      "genre": "Drama",
       "nominal": 215300000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -4690,17 +4613,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
       "adjusted2026": 332457107
-    },
-    {
-      "id": "the-imitation-game-2015",
-      "title": "The Imitation Game",
-      "year": 2015,
-      "genre": "Drama",
-      "nominal": 233555708,
-      "budget": 14000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 332043292
     },
     {
       "id": "district-9-2009",
@@ -4761,7 +4673,7 @@
       "id": "hairspray-2007",
       "title": "Hairspray",
       "year": 2007,
-      "genre": "Drama",
+      "genre": "Musical",
       "nominal": 202500000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -4923,17 +4835,6 @@
       "adjusted2026": 320032616
     },
     {
-      "id": "mr-bean-s-holiday-2017",
-      "title": "Mr. Bean's Holiday",
-      "year": 2017,
-      "genre": "Comedy",
-      "nominal": 232225908,
-      "budget": 25000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2017). BLS CPI-U multiplier: 1.37x.",
-      "adjusted2026": 319241932
-    },
-    {
       "id": "a-league-of-their-own-1992",
       "title": "A League of Their Own",
       "year": 1992,
@@ -4970,7 +4871,7 @@
       "id": "captain-phillips-2013",
       "title": "Captain Phillips",
       "year": 2013,
-      "genre": "Drama",
+      "genre": "Action",
       "nominal": 218791811,
       "budget": 55000000,
       "wiki2025Benchmark": null,
@@ -5009,17 +4910,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
       "adjusted2026": 314275462
-    },
-    {
-      "id": "alice-in-wonderland-1982",
-      "title": "Alice in Wonderland",
-      "year": 1982,
-      "genre": "Fantasy",
-      "nominal": 90000000,
-      "budget": 400000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1982). BLS CPI-U multiplier: 3.49x.",
-      "adjusted2026": 314244560
     },
     {
       "id": "horrible-bosses-2011",
@@ -5069,7 +4959,7 @@
       "id": "dog-day-afternoon-1975",
       "title": "Dog Day Afternoon",
       "year": 1975,
-      "genre": "Drama",
+      "genre": "Comedy",
       "nominal": 50000000,
       "budget": 3800000,
       "wiki2025Benchmark": null,
@@ -5102,7 +4992,7 @@
       "id": "yogi-bear-2010",
       "title": "Yogi Bear",
       "year": 2010,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 201584141,
       "budget": 80000000,
       "wiki2025Benchmark": null,
@@ -5132,8 +5022,8 @@
       "adjusted2026": 309829885
     },
     {
-      "id": "val\u00e9rian-and-the-city-of-a-thousand-planets-2017",
-      "title": "Val\u00e9rian and the City of a Thousand Planets",
+      "id": "valérian-and-the-city-of-a-thousand-planets-2017",
+      "title": "Valérian and the City of a Thousand Planets",
       "year": 2017,
       "genre": "Action",
       "nominal": 225164110,
@@ -5141,17 +5031,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2017). BLS CPI-U multiplier: 1.37x.",
       "adjusted2026": 309534048
-    },
-    {
-      "id": "poseidon-2006",
-      "title": "Poseidon",
-      "year": 2006,
-      "genre": "Drama",
-      "nominal": 185000000,
-      "budget": 160000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
-      "adjusted2026": 309195933
     },
     {
       "id": "dracula-untold-2014",
@@ -5179,7 +5058,7 @@
       "id": "ted-2-2015",
       "title": "Ted 2",
       "year": 2015,
-      "genre": "Comedy",
+      "genre": "Fantasy",
       "nominal": 216700000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -5286,6 +5165,17 @@
       "adjusted2026": 304634451
     },
     {
+      "id": "poseidon-2006",
+      "title": "Poseidon",
+      "year": 2006,
+      "genre": "Drama",
+      "nominal": 181674817,
+      "budget": 160000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 303638457
+    },
+    {
       "id": "into-the-woods-2014",
       "title": "Into the Woods",
       "year": 2014,
@@ -5308,17 +5198,6 @@
       "adjusted2026": 303036822
     },
     {
-      "id": "into-the-woods-2015",
-      "title": "Into the Woods",
-      "year": 2015,
-      "genre": "Fantasy",
-      "nominal": 213100000,
-      "budget": null,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 302961662
-    },
-    {
       "id": "evita-1996",
       "title": "Evita",
       "year": 1996,
@@ -5333,7 +5212,7 @@
       "id": "silver-streak-1976",
       "title": "Silver Streak",
       "year": 1976,
-      "genre": "Drama",
+      "genre": "Thriller",
       "nominal": 51079064,
       "budget": 6500000,
       "wiki2025Benchmark": null,
@@ -5355,7 +5234,7 @@
       "id": "the-concorde-airport-79-1979",
       "title": "The Concorde ... Airport '79",
       "year": 1979,
-      "genre": "Drama",
+      "genre": "Action",
       "nominal": 65000000,
       "budget": 14000000,
       "wiki2025Benchmark": null,
@@ -5407,17 +5286,6 @@
       "adjusted2026": 297697992
     },
     {
-      "id": "alien-vs-predator-2005",
-      "title": "Alien vs. Predator",
-      "year": 2005,
-      "genre": "Action",
-      "nominal": 172544654,
-      "budget": 60000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2005). BLS CPI-U multiplier: 1.73x.",
-      "adjusted2026": 297681494
-    },
-    {
       "id": "bridget-jones-s-baby-2016",
       "title": "Bridget Jones's Baby",
       "year": 2016,
@@ -5443,7 +5311,7 @@
       "id": "21-jump-street-2012",
       "title": "21 Jump Street",
       "year": 2012,
-      "genre": "Comedy",
+      "genre": "Action",
       "nominal": 201585328,
       "budget": 55000000,
       "wiki2025Benchmark": null,
@@ -5520,7 +5388,7 @@
       "id": "blade-ii-2002",
       "title": "Blade II",
       "year": 2002,
-      "genre": "Fantasy",
+      "genre": "Action",
       "nominal": 155010032,
       "budget": 54000000,
       "wiki2025Benchmark": null,
@@ -5663,7 +5531,7 @@
       "id": "a-bridge-too-far-1977",
       "title": "A Bridge Too Far",
       "year": 1977,
-      "genre": "Drama",
+      "genre": "Action",
       "nominal": 50750000,
       "budget": 27000000,
       "wiki2025Benchmark": null,
@@ -5713,6 +5581,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2001). BLS CPI-U multiplier: 1.90x.",
       "adjusted2026": 281450833
+    },
+    {
+      "id": "the-island-2005",
+      "title": "The Island",
+      "year": 2005,
+      "genre": "Action",
+      "nominal": 162949164,
+      "budget": 127000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2005). BLS CPI-U multiplier: 1.73x.",
+      "adjusted2026": 281126940
     },
     {
       "id": "romancing-the-stone-1984",
@@ -5773,7 +5652,7 @@
       "id": "48-hrs-1982",
       "title": "48 Hrs.",
       "year": 1982,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 78868508,
       "budget": 12000000,
       "wiki2025Benchmark": null,
@@ -5806,7 +5685,7 @@
       "id": "little-big-man-1970",
       "title": "Little Big Man",
       "year": 1970,
-      "genre": "Drama",
+      "genre": "Comedy",
       "nominal": 31600000,
       "budget": 15000000,
       "wiki2025Benchmark": null,
@@ -5861,7 +5740,7 @@
       "id": "the-secret-life-of-walter-mitty-2013",
       "title": "The Secret Life of Walter Mitty",
       "year": 2013,
-      "genre": "Drama",
+      "genre": "Fantasy",
       "nominal": 188133322,
       "budget": 90000000,
       "wiki2025Benchmark": null,
@@ -5922,17 +5801,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1983). BLS CPI-U multiplier: 3.38x.",
       "adjusted2026": 269171985
-    },
-    {
-      "id": "the-muppet-movie-1980",
-      "title": "The Muppet Movie",
-      "year": 1980,
-      "genre": "Comedy",
-      "nominal": 65810475,
-      "budget": 8000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1980). BLS CPI-U multiplier: 4.09x.",
-      "adjusted2026": 269104144
     },
     {
       "id": "operation-petticoat-1959",
@@ -6008,19 +5876,19 @@
       "nominal": 12000000,
       "budget": 262007,
       "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1931). BLS CPI-U multiplier: 22.17x.",
+      "note": "Wikidata (CC0) box office record (1931). BLS CPI-U multiplier: 22.17x. Warning: commonly cited $12M Wikidata/Wikipedia figure reflects historical cumulative re-release totals rather than the initial 1931 release gross.",
       "adjusted2026": 266005263
     },
     {
-      "id": "the-concorde-airport-79-1980",
-      "title": "The Concorde ... Airport '79",
-      "year": 1980,
-      "genre": "Drama",
-      "nominal": 65000000,
-      "budget": 14000000,
+      "id": "the-fast-and-the-furious-tokyo-drift-2006",
+      "title": "The Fast and the Furious: Tokyo Drift",
+      "year": 2006,
+      "genre": "Action",
+      "nominal": 158964610,
+      "budget": 85000000,
       "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1980). BLS CPI-U multiplier: 4.09x.",
-      "adjusted2026": 265790049
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 265682221
     },
     {
       "id": "christopher-robin-2018",
@@ -6065,6 +5933,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1997). BLS CPI-U multiplier: 2.10x.",
       "adjusted2026": 263644810
+    },
+    {
+      "id": "hellboy-ii-the-golden-army-2008",
+      "title": "Hellboy II: The Golden Army",
+      "year": 2008,
+      "genre": "Fantasy",
+      "nominal": 168319243,
+      "budget": 85000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2008). BLS CPI-U multiplier: 1.56x.",
+      "adjusted2026": 263416097
     },
     {
       "id": "the-other-guys-2010",
@@ -6120,6 +5999,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
       "adjusted2026": 260532975
+    },
+    {
+      "id": "norbit-2007",
+      "title": "Norbit",
+      "year": 2007,
+      "genre": "Comedy",
+      "nominal": 159814490,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 259758294
     },
     {
       "id": "clash-of-the-titans-1981",
@@ -6188,6 +6078,17 @@
       "adjusted2026": 258230920
     },
     {
+      "id": "unstoppable-2010",
+      "title": "Unstoppable",
+      "year": 2010,
+      "genre": "Action",
+      "nominal": 167000000,
+      "budget": 100000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2010). BLS CPI-U multiplier: 1.54x.",
+      "adjusted2026": 257996240
+    },
+    {
       "id": "the-conjuring-the-devil-made-me-do-it-2021",
       "title": "The Conjuring: The Devil Made Me Do It",
       "year": 2021,
@@ -6219,6 +6120,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2023). BLS CPI-U multiplier: 1.11x.",
       "adjusted2026": 255441877
+    },
+    {
+      "id": "saw-ii-2005",
+      "title": "Saw II",
+      "year": 2005,
+      "genre": "Thriller",
+      "nominal": 147700000,
+      "budget": 4000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2005). BLS CPI-U multiplier: 1.73x.",
+      "adjusted2026": 254818423
     },
     {
       "id": "starship-troopers-1997",
@@ -6276,6 +6188,17 @@
       "adjusted2026": 251620740
     },
     {
+      "id": "judge-dredd-1995",
+      "title": "Judge Dredd",
+      "year": 1995,
+      "genre": "Sci-Fi",
+      "nominal": 113493481,
+      "budget": 90000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1995). BLS CPI-U multiplier: 2.21x.",
+      "adjusted2026": 250921873
+    },
+    {
       "id": "yours-mine-and-ours-1968",
       "title": "Yours, Mine and Ours",
       "year": 1968,
@@ -6309,15 +6232,15 @@
       "adjusted2026": 249802101
     },
     {
-      "id": "the-grand-budapest-hotel-2014",
-      "title": "The Grand Budapest Hotel",
-      "year": 2014,
+      "id": "sweeney-todd-the-demon-barber-of-fleet-street-2007",
+      "title": "Sweeney Todd: The Demon Barber of Fleet Street",
+      "year": 2007,
       "genre": "Drama",
-      "nominal": 174801324,
-      "budget": 25000000,
+      "nominal": 152523164,
+      "budget": 50000000,
       "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2014). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 248827875
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 247907163
     },
     {
       "id": "the-saint-1997",
@@ -6331,6 +6254,39 @@
       "adjusted2026": 247852023
     },
     {
+      "id": "the-muppets-2011",
+      "title": "The Muppets",
+      "year": 2011,
+      "genre": "Comedy",
+      "nominal": 165184237,
+      "budget": 45000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 247475219
+    },
+    {
+      "id": "21-2008",
+      "title": "21",
+      "year": 2008,
+      "genre": "Drama",
+      "nominal": 157927340,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2008). BLS CPI-U multiplier: 1.56x.",
+      "adjusted2026": 247152986
+    },
+    {
+      "id": "the-grand-budapest-hotel-2014",
+      "title": "The Grand Budapest Hotel",
+      "year": 2014,
+      "genre": "Drama",
+      "nominal": 173082189,
+      "budget": 25000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2014). BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 246380705
+    },
+    {
       "id": "olympus-has-fallen-2013",
       "title": "Olympus Has Fallen",
       "year": 2013,
@@ -6340,6 +6296,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
       "adjusted2026": 246226788
+    },
+    {
+      "id": "zookeeper-2011",
+      "title": "Zookeeper",
+      "year": 2011,
+      "genre": "Animation",
+      "nominal": 164300000,
+      "budget": 80000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 246150476
     },
     {
       "id": "in-the-heat-of-the-night-1967",
@@ -6353,10 +6320,21 @@
       "adjusted2026": 245945802
     },
     {
+      "id": "magic-mike-2012",
+      "title": "Magic Mike",
+      "year": 2012,
+      "genre": "Drama",
+      "nominal": 167282206,
+      "budget": 7000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2012). BLS CPI-U multiplier: 1.47x.",
+      "adjusted2026": 245488094
+    },
+    {
       "id": "groundhog-day-1993",
       "title": "Groundhog Day",
       "year": 1993,
-      "genre": "Comedy",
+      "genre": "Fantasy",
       "nominal": 105000000,
       "budget": 14600000,
       "wiki2025Benchmark": null,
@@ -6373,6 +6351,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1989). BLS CPI-U multiplier: 2.72x.",
       "adjusted2026": 244553492
+    },
+    {
+      "id": "the-net-1995",
+      "title": "The Net",
+      "year": 1995,
+      "genre": "Thriller",
+      "nominal": 110600000,
+      "budget": 22000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1995). BLS CPI-U multiplier: 2.21x.",
+      "adjusted2026": 244524698
     },
     {
       "id": "the-family-man-2000",
@@ -6397,15 +6386,26 @@
       "adjusted2026": 243138514
     },
     {
-      "id": "universal-soldier-1992",
-      "title": "Universal Soldier",
-      "year": 1992,
+      "id": "the-book-of-eli-2010",
+      "title": "The Book of Eli",
+      "year": 2010,
       "genre": "Action",
-      "nominal": 101200000,
-      "budget": 23000000,
+      "nominal": 157150000,
+      "budget": 80000000,
       "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1992). BLS CPI-U multiplier: 2.40x.",
-      "adjusted2026": 243038689
+      "note": "Wikidata (CC0) box office record (2010). BLS CPI-U multiplier: 1.54x.",
+      "adjusted2026": 242779097
+    },
+    {
+      "id": "limitless-2011",
+      "title": "Limitless",
+      "year": 2011,
+      "genre": "Drama",
+      "nominal": 161849455,
+      "budget": 27000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 242479126
     },
     {
       "id": "the-blue-lagoon-1980",
@@ -6496,6 +6496,17 @@
       "adjusted2026": 238160558
     },
     {
+      "id": "the-town-2010",
+      "title": "The Town",
+      "year": 2010,
+      "genre": "Drama",
+      "nominal": 154000000,
+      "budget": 37000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2010). BLS CPI-U multiplier: 1.54x.",
+      "adjusted2026": 237912701
+    },
+    {
       "id": "space-station-3d-2002",
       "title": "Space Station 3D",
       "year": 2002,
@@ -6516,6 +6527,28 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1969). BLS CPI-U multiplier: 9.18x.",
       "adjusted2026": 237686914
+    },
+    {
+      "id": "flight-2012",
+      "title": "Flight",
+      "year": 2012,
+      "genre": "Drama",
+      "nominal": 161800000,
+      "budget": 31000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2012). BLS CPI-U multiplier: 1.47x.",
+      "adjusted2026": 237442909
+    },
+    {
+      "id": "final-destination-5-2011",
+      "title": "Final Destination 5",
+      "year": 2011,
+      "genre": "Thriller",
+      "nominal": 157887643,
+      "budget": 40000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 236543630
     },
     {
       "id": "john-wick-chapter-2-2017",
@@ -6540,6 +6573,17 @@
       "adjusted2026": 235408338
     },
     {
+      "id": "underworld-awakening-2012",
+      "title": "Underworld: Awakening",
+      "year": 2012,
+      "genre": "Fantasy",
+      "nominal": 160112671,
+      "budget": 70000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2012). BLS CPI-U multiplier: 1.47x.",
+      "adjusted2026": 234966739
+    },
+    {
       "id": "paper-moon-1973",
       "title": "Paper Moon",
       "year": 1973,
@@ -6562,6 +6606,17 @@
       "adjusted2026": 234562313
     },
     {
+      "id": "beverly-hills-chihuahua-2008",
+      "title": "Beverly Hills Chihuahua",
+      "year": 2008,
+      "genre": "Comedy",
+      "nominal": 149281606,
+      "budget": 12000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2008). BLS CPI-U multiplier: 1.56x.",
+      "adjusted2026": 233622593
+    },
+    {
       "id": "the-equalizer-2-2018",
       "title": "The Equalizer 2",
       "year": 2018,
@@ -6573,10 +6628,21 @@
       "adjusted2026": 233090366
     },
     {
+      "id": "star-trek-insurrection-1998",
+      "title": "Star Trek: Insurrection",
+      "year": 1998,
+      "genre": "Action",
+      "nominal": 112587658,
+      "budget": 58000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1998). BLS CPI-U multiplier: 2.07x.",
+      "adjusted2026": 232731813
+    },
+    {
       "id": "convoy-1978",
       "title": "Convoy",
       "year": 1978,
-      "genre": "Drama",
+      "genre": "Comedy",
       "nominal": 45000000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -6606,6 +6672,28 @@
       "adjusted2026": 231098509
     },
     {
+      "id": "the-game-1997",
+      "title": "The Game",
+      "year": 1997,
+      "genre": "Drama",
+      "nominal": 110000000,
+      "budget": 48000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1997). BLS CPI-U multiplier: 2.10x.",
+      "adjusted2026": 230924611
+    },
+    {
+      "id": "under-siege-2-dark-territory-1995",
+      "title": "Under Siege 2: Dark Territory",
+      "year": 1995,
+      "genre": "Action",
+      "nominal": 104324083,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1995). BLS CPI-U multiplier: 2.21x.",
+      "adjusted2026": 230649321
+    },
+    {
       "id": "resident-evil-apocalypse-2004",
       "title": "Resident Evil: Apocalypse",
       "year": 2004,
@@ -6617,6 +6705,17 @@
       "adjusted2026": 230631773
     },
     {
+      "id": "anna-and-the-king-1999",
+      "title": "Anna and the King",
+      "year": 1999,
+      "genre": "Drama",
+      "nominal": 113996937,
+      "budget": 92000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
+      "adjusted2026": 230552989
+    },
+    {
       "id": "field-of-dreams-1989",
       "title": "Field of Dreams",
       "year": 1989,
@@ -6626,6 +6725,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1989). BLS CPI-U multiplier: 2.72x.",
       "adjusted2026": 229695897
+    },
+    {
+      "id": "v-for-vendetta-2005",
+      "title": "V for Vendetta",
+      "year": 2005,
+      "genre": "Drama",
+      "nominal": 132500000,
+      "budget": 54000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2005). BLS CPI-U multiplier: 1.73x.",
+      "adjusted2026": 228594726
     },
     {
       "id": "the-marvels-2023",
@@ -6642,7 +6752,7 @@
       "id": "the-magnificent-seven-2016",
       "title": "The Magnificent Seven",
       "year": 2016,
-      "genre": "Action",
+      "genre": "Drama",
       "nominal": 162360636,
       "budget": 95000000,
       "wiki2025Benchmark": null,
@@ -6653,7 +6763,7 @@
       "id": "jungle-book-1942",
       "title": "Jungle Book",
       "year": 1942,
-      "genre": "Action",
+      "genre": "Fantasy",
       "nominal": 11000000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -6681,6 +6791,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1973). BLS CPI-U multiplier: 7.59x.",
       "adjusted2026": 226580251
+    },
+    {
+      "id": "midnight-in-paris-2011",
+      "title": "Midnight in Paris",
+      "year": 2011,
+      "genre": "Fantasy",
+      "nominal": 151100000,
+      "budget": 17000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 226374540
     },
     {
       "id": "the-untouchables-1987",
@@ -6714,6 +6835,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
       "adjusted2026": 225711362
+    },
+    {
+      "id": "perfume-the-story-of-a-murderer-2006",
+      "title": "Perfume: The Story of a Murderer",
+      "year": 2006,
+      "genre": "Drama",
+      "nominal": 135000000,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 225629464
     },
     {
       "id": "big-fish-2003",
@@ -6771,6 +6903,17 @@
       "adjusted2026": 224233398
     },
     {
+      "id": "jack-and-jill-2011",
+      "title": "Jack and Jill",
+      "year": 2011,
+      "genre": "Comedy",
+      "nominal": 149600000,
+      "budget": 79000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 224127274
+    },
+    {
       "id": "a-knight-s-tale-2001",
       "title": "A Knight's Tale",
       "year": 2001,
@@ -6818,12 +6961,89 @@
       "id": "the-hateful-eight-2015",
       "title": "The Hateful Eight",
       "year": 2015,
-      "genre": "Action",
+      "genre": "Drama",
       "nominal": 155760117,
       "budget": 44000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
       "adjusted2026": 221442252
+    },
+    {
+      "id": "final-destination-2000",
+      "title": "Final Destination",
+      "year": 2000,
+      "genre": "Thriller",
+      "nominal": 112880294,
+      "budget": 23000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2000). BLS CPI-U multiplier: 1.96x.",
+      "adjusted2026": 220870420
+    },
+    {
+      "id": "arthur-christmas-2011",
+      "title": "Arthur Christmas",
+      "year": 2011,
+      "genre": "Comedy",
+      "nominal": 147421719,
+      "budget": 100000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 220863824
+    },
+    {
+      "id": "pride-prejudice-2005",
+      "title": "Pride & Prejudice",
+      "year": 2005,
+      "genre": "Drama",
+      "nominal": 128010694,
+      "budget": 28000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2005). BLS CPI-U multiplier: 1.73x.",
+      "adjusted2026": 220849581
+    },
+    {
+      "id": "source-code-2011",
+      "title": "Source Code",
+      "year": 2011,
+      "genre": "Drama",
+      "nominal": 147300000,
+      "budget": 32000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 220681467
+    },
+    {
+      "id": "monuments-men-2014",
+      "title": "Monuments Men",
+      "year": 2014,
+      "genre": "Drama",
+      "nominal": 154984035,
+      "budget": 70000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2014). BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 220618170
+    },
+    {
+      "id": "primal-fear-1996",
+      "title": "Primal Fear",
+      "year": 1996,
+      "genre": "Drama",
+      "nominal": 102616183,
+      "budget": 30000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1996). BLS CPI-U multiplier: 2.15x.",
+      "adjusted2026": 220366454
+    },
+    {
+      "id": "47-ronin-2013",
+      "title": "47 Ronin",
+      "year": 2013,
+      "genre": "Fantasy",
+      "nominal": 151783839,
+      "budget": 175000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 219493763
     },
     {
       "id": "one-battle-after-another-2025",
@@ -6859,8 +7079,8 @@
       "adjusted2026": 219198885
     },
     {
-      "id": "joker-folie-\u00e0-deux-2024",
-      "title": "Joker: Folie \u00e0 Deux",
+      "id": "joker-folie-à-deux-2024",
+      "title": "Joker: Folie à Deux",
       "year": 2024,
       "genre": "Drama",
       "nominal": 204000000,
@@ -6903,6 +7123,28 @@
       "adjusted2026": 217413041
     },
     {
+      "id": "mission-to-mars-2000",
+      "title": "Mission to Mars",
+      "year": 2000,
+      "genre": "Action",
+      "nominal": 110983407,
+      "budget": 100000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2000). BLS CPI-U multiplier: 1.96x.",
+      "adjusted2026": 217158822
+    },
+    {
+      "id": "1408-2007",
+      "title": "1408",
+      "year": 2007,
+      "genre": "Drama",
+      "nominal": 132963417,
+      "budget": 25000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 216115262
+    },
+    {
       "id": "grand-prix-1966",
       "title": "Grand Prix",
       "year": 1966,
@@ -6936,8 +7178,8 @@
       "adjusted2026": 215206839
     },
     {
-      "id": "the-naked-gun-2\u00bd-the-smell-of-fear-1991",
-      "title": "The Naked Gun 2\u00bd: The Smell of Fear",
+      "id": "the-naked-gun-2½-the-smell-of-fear-1991",
+      "title": "The Naked Gun 2½: The Smell of Fear",
       "year": 1991,
       "genre": "Comedy",
       "nominal": 86930411,
@@ -6945,6 +7187,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1991). BLS CPI-U multiplier: 2.47x.",
       "adjusted2026": 215053838
+    },
+    {
+      "id": "snake-eyes-1998",
+      "title": "Snake Eyes",
+      "year": 1998,
+      "genre": "Drama",
+      "nominal": 103891409,
+      "budget": 73000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1998). BLS CPI-U multiplier: 2.07x.",
+      "adjusted2026": 214755652
     },
     {
       "id": "don-t-breathe-2016",
@@ -6958,6 +7211,17 @@
       "adjusted2026": 214404268
     },
     {
+      "id": "crazy-stupid-love-2011",
+      "title": "Crazy, Stupid, Love.",
+      "year": 2011,
+      "genre": "Comedy",
+      "nominal": 142900000,
+      "budget": 50000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 214089489
+    },
+    {
       "id": "goosebumps-2015",
       "title": "Goosebumps",
       "year": 2015,
@@ -6967,6 +7231,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
       "adjusted2026": 213496010
+    },
+    {
+      "id": "u-s-marshals-1998",
+      "title": "U.S. Marshals",
+      "year": 1998,
+      "genre": "Action",
+      "nominal": 102367405,
+      "budget": 45000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1998). BLS CPI-U multiplier: 2.07x.",
+      "adjusted2026": 211605359
     },
     {
       "id": "gods-of-egypt-2016",
@@ -7000,6 +7275,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1988). BLS CPI-U multiplier: 2.85x.",
       "adjusted2026": 209930994
+    },
+    {
+      "id": "aliens-vs-predator-requiem-2007",
+      "title": "Aliens vs. Predator: Requiem",
+      "year": 2007,
+      "genre": "Action",
+      "nominal": 128884494,
+      "budget": 40000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 209485487
     },
     {
       "id": "wicked-2024",
@@ -7101,6 +7387,17 @@
       "adjusted2026": 204849307
     },
     {
+      "id": "the-cell-2000",
+      "title": "The Cell",
+      "year": 2000,
+      "genre": "Drama",
+      "nominal": 104155843,
+      "budget": 33000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2000). BLS CPI-U multiplier: 1.96x.",
+      "adjusted2026": 203799476
+    },
+    {
       "id": "where-eagles-dare-1968",
       "title": "Where Eagles Dare",
       "year": 1968,
@@ -7110,6 +7407,28 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1968). BLS CPI-U multiplier: 9.68x.",
       "adjusted2026": 203325862
+    },
+    {
+      "id": "unknown-2011",
+      "title": "Unknown",
+      "year": 2011,
+      "genre": "Drama",
+      "nominal": 135710029,
+      "budget": 30000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 203317640
+    },
+    {
+      "id": "contagion-2011",
+      "title": "Contagion",
+      "year": 2011,
+      "genre": "Drama",
+      "nominal": 135458097,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 202940201
     },
     {
       "id": "superman-iii-1983",
@@ -7134,6 +7453,28 @@
       "adjusted2026": 202141884
     },
     {
+      "id": "apocalypto-2006",
+      "title": "Apocalypto",
+      "year": 2006,
+      "genre": "Drama",
+      "nominal": 120673227,
+      "budget": 40000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 201684708
+    },
+    {
+      "id": "law-abiding-citizen-2009",
+      "title": "Law Abiding Citizen",
+      "year": 2009,
+      "genre": "Drama",
+      "nominal": 127944208,
+      "budget": 53000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2009). BLS CPI-U multiplier: 1.57x.",
+      "adjusted2026": 200976790
+    },
+    {
       "id": "the-black-phone-2021",
       "title": "The Black Phone",
       "year": 2021,
@@ -7143,6 +7484,28 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2021). BLS CPI-U multiplier: 1.24x.",
       "adjusted2026": 200672015
+    },
+    {
+      "id": "eight-below-2006",
+      "title": "Eight Below",
+      "year": 2006,
+      "genre": "Drama",
+      "nominal": 120000000,
+      "budget": 40000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 200559524
+    },
+    {
+      "id": "wall-street-money-never-sleeps-2010",
+      "title": "Wall Street: Money Never Sleeps",
+      "year": 2010,
+      "genre": "Drama",
+      "nominal": 129771896,
+      "budget": 70000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2010). BLS CPI-U multiplier: 1.54x.",
+      "adjusted2026": 200483002
     },
     {
       "id": "carrie-1976",
@@ -7181,12 +7544,34 @@
       "id": "escape-from-alcatraz-1979",
       "title": "Escape from Alcatraz",
       "year": 1979,
-      "genre": "Drama",
+      "genre": "Action",
       "nominal": 43005351,
       "budget": 8000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1979). BLS CPI-U multiplier: 4.64x.",
       "adjusted2026": 199589848
+    },
+    {
+      "id": "training-day-2001",
+      "title": "Training Day",
+      "year": 2001,
+      "genre": "Drama",
+      "nominal": 104876233,
+      "budget": 45000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2001). BLS CPI-U multiplier: 1.90x.",
+      "adjusted2026": 199531327
+    },
+    {
+      "id": "bowfinger-1999",
+      "title": "Bowfinger",
+      "year": 1999,
+      "genre": "Comedy",
+      "nominal": 98625775,
+      "budget": 55000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
+      "adjusted2026": 199465598
     },
     {
       "id": "double-impact-1991",
@@ -7200,6 +7585,39 @@
       "adjusted2026": 199145888
     },
     {
+      "id": "final-destination-3-2006",
+      "title": "Final Destination 3",
+      "year": 2006,
+      "genre": "Thriller",
+      "nominal": 118890272,
+      "budget": 25000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 198704803
+    },
+    {
+      "id": "escape-plan-2013",
+      "title": "Escape Plan",
+      "year": 2013,
+      "genre": "Action",
+      "nominal": 137328301,
+      "budget": 50000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 198589690
+    },
+    {
+      "id": "white-zombie-1932",
+      "title": "White Zombie",
+      "year": 1932,
+      "genre": "Thriller",
+      "nominal": 8000000,
+      "budget": 50000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1932). BLS CPI-U multiplier: 24.78x.",
+      "adjusted2026": 198200000
+    },
+    {
       "id": "the-gauntlet-1977",
       "title": "The Gauntlet",
       "year": 1977,
@@ -7211,10 +7629,21 @@
       "adjusted2026": 196826337
     },
     {
+      "id": "predators-2010",
+      "title": "Predators",
+      "year": 2010,
+      "genre": "Action",
+      "nominal": 127233108,
+      "budget": 40000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2010). BLS CPI-U multiplier: 1.54x.",
+      "adjusted2026": 196560859
+    },
+    {
       "id": "stakeout-1987",
       "title": "Stakeout",
       "year": 1987,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 65700000,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -7225,12 +7654,23 @@
       "id": "teenage-mutant-ninja-turtles-ii-the-secret-of-the-ooze-1991",
       "title": "Teenage Mutant Ninja Turtles II: The Secret of the Ooze",
       "year": 1991,
-      "genre": "Comedy",
+      "genre": "Fantasy",
       "nominal": 78656813,
       "budget": 25000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1991). BLS CPI-U multiplier: 2.47x.",
       "adjusted2026": 194586098
+    },
+    {
+      "id": "ghost-rider-spirit-of-vengeance-2012",
+      "title": "Ghost Rider: Spirit of Vengeance",
+      "year": 2012,
+      "genre": "Fantasy",
+      "nominal": 132563930,
+      "budget": 57000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2012). BLS CPI-U multiplier: 1.47x.",
+      "adjusted2026": 194538722
     },
     {
       "id": "angel-has-fallen-2019",
@@ -7242,6 +7682,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2019). BLS CPI-U multiplier: 1.32x.",
       "adjusted2026": 194365743
+    },
+    {
+      "id": "charlie-wilson-s-war-2007",
+      "title": "Charlie Wilson's War",
+      "year": 2007,
+      "genre": "Drama",
+      "nominal": 119483446,
+      "budget": 75000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 194205269
     },
     {
       "id": "ticket-to-paradise-2022",
@@ -7277,6 +7728,17 @@
       "adjusted2026": 193142472
     },
     {
+      "id": "jack-ryan-shadow-recruit-2014",
+      "title": "Jack Ryan: Shadow Recruit",
+      "year": 2014,
+      "genre": "Action",
+      "nominal": 135503748,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2014). BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 192888183
+    },
+    {
       "id": "murder-by-death-1976",
       "title": "Murder by Death",
       "year": 1976,
@@ -7286,6 +7748,61 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1976). BLS CPI-U multiplier: 5.92x.",
       "adjusted2026": 192744170
+    },
+    {
+      "id": "hidalgo-2004",
+      "title": "Hidalgo",
+      "year": 2004,
+      "genre": "Drama",
+      "nominal": 108040622,
+      "budget": 100000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2004). BLS CPI-U multiplier: 1.78x.",
+      "adjusted2026": 192711526
+    },
+    {
+      "id": "the-long-kiss-goodnight-1996",
+      "title": "The Long Kiss Goodnight",
+      "year": 1996,
+      "genre": "Action",
+      "nominal": 89456761,
+      "budget": 65000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1996). BLS CPI-U multiplier: 2.15x.",
+      "adjusted2026": 192106826
+    },
+    {
+      "id": "invictus-2009",
+      "title": "Invictus",
+      "year": 2009,
+      "genre": "Drama",
+      "nominal": 122200000,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2009). BLS CPI-U multiplier: 1.57x.",
+      "adjusted2026": 191953697
+    },
+    {
+      "id": "the-lake-house-2006",
+      "title": "The Lake House",
+      "year": 2006,
+      "genre": "Drama",
+      "nominal": 114830111,
+      "budget": 40000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 191918937
+    },
+    {
+      "id": "the-adjustment-bureau-2011",
+      "title": "The Adjustment Bureau",
+      "year": 2011,
+      "genre": "Fantasy",
+      "nominal": 127800000,
+      "budget": 50200000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 191467016
     },
     {
       "id": "the-big-chill-1983",
@@ -7299,15 +7816,37 @@
       "adjusted2026": 190796196
     },
     {
-      "id": "annie-2015",
+      "id": "annie-2014",
       "title": "Annie",
-      "year": 2015,
+      "year": 2014,
       "genre": "Comedy",
       "nominal": 133821816,
       "budget": 65000000,
       "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 190252838
+      "note": "Wikidata (CC0) box office record (2014). BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 190493970
+    },
+    {
+      "id": "the-parent-trap-1998",
+      "title": "The Parent Trap",
+      "year": 1998,
+      "genre": "Comedy",
+      "nominal": 92108659,
+      "budget": 15000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1998). BLS CPI-U multiplier: 2.07x.",
+      "adjusted2026": 190399335
+    },
+    {
+      "id": "don-t-say-a-word-2001",
+      "title": "Don't Say a Word",
+      "year": 2001,
+      "genre": "Drama",
+      "nominal": 100000000,
+      "budget": 50000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2001). BLS CPI-U multiplier: 1.90x.",
+      "adjusted2026": 190254094
     },
     {
       "id": "the-witches-of-eastwick-1987",
@@ -7332,6 +7871,17 @@
       "adjusted2026": 188868990
     },
     {
+      "id": "saw-2003",
+      "title": "Saw",
+      "year": 2003,
+      "genre": "Thriller",
+      "nominal": 103100000,
+      "budget": 1200000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 188796272
+    },
+    {
       "id": "the-verdict-1982",
       "title": "The Verdict",
       "year": 1982,
@@ -7354,6 +7904,17 @@
       "adjusted2026": 188307417
     },
     {
+      "id": "deuce-bigalow-male-gigolo-1999",
+      "title": "Deuce Bigalow: Male Gigolo",
+      "year": 1999,
+      "genre": "Comedy",
+      "nominal": 92938755,
+      "budget": 17000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
+      "adjusted2026": 187963890
+    },
+    {
       "id": "the-fly-1986",
       "title": "The Fly",
       "year": 1986,
@@ -7365,6 +7926,39 @@
       "adjusted2026": 186390409
     },
     {
+      "id": "underworld-evolution-2006",
+      "title": "Underworld: Evolution",
+      "year": 2006,
+      "genre": "Fantasy",
+      "nominal": 111476513,
+      "budget": 51000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 186313970
+    },
+    {
+      "id": "i-am-sam-2001",
+      "title": "I Am Sam",
+      "year": 2001,
+      "genre": "Drama",
+      "nominal": 97818139,
+      "budget": 22000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2001). BLS CPI-U multiplier: 1.90x.",
+      "adjusted2026": 186103014
+    },
+    {
+      "id": "just-married-2003",
+      "title": "Just Married",
+      "year": 2003,
+      "genre": "Comedy",
+      "nominal": 101564935,
+      "budget": 18000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 185985267
+    },
+    {
       "id": "shenandoah-1965",
       "title": "Shenandoah",
       "year": 1965,
@@ -7374,6 +7968,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1965). BLS CPI-U multiplier: 10.70x.",
       "adjusted2026": 184716808
+    },
+    {
+      "id": "spawn-1997",
+      "title": "Spawn",
+      "year": 1997,
+      "genre": "Fantasy",
+      "nominal": 87840042,
+      "budget": 40000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1997). BLS CPI-U multiplier: 2.10x.",
+      "adjusted2026": 184403886
     },
     {
       "id": "pan-2015",
@@ -7398,6 +8003,39 @@
       "adjusted2026": 182910286
     },
     {
+      "id": "this-is-the-end-2013",
+      "title": "This Is the End",
+      "year": 2013,
+      "genre": "Fantasy",
+      "nominal": 126041322,
+      "budget": 32000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 182267653
+    },
+    {
+      "id": "galaxy-quest-1999",
+      "title": "Galaxy Quest",
+      "year": 1999,
+      "genre": "Comedy",
+      "nominal": 90000000,
+      "budget": 45000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
+      "adjusted2026": 182020408
+    },
+    {
+      "id": "the-stepford-wives-2004",
+      "title": "The Stepford Wives",
+      "year": 2004,
+      "genre": "Drama",
+      "nominal": 102000000,
+      "budget": 90000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2004). BLS CPI-U multiplier: 1.78x.",
+      "adjusted2026": 181936898
+    },
+    {
       "id": "midnight-express-1978",
       "title": "Midnight Express",
       "year": 1978,
@@ -7409,6 +8047,28 @@
       "adjusted2026": 180872699
     },
     {
+      "id": "the-hitchhiker-s-guide-to-the-galaxy-2005",
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "year": 2005,
+      "genre": "Comedy",
+      "nominal": 104478416,
+      "budget": 50000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2005). BLS CPI-U multiplier: 1.73x.",
+      "adjusted2026": 180250678
+    },
+    {
+      "id": "the-cider-house-rules-1999",
+      "title": "The Cider House Rules",
+      "year": 1999,
+      "genre": "Drama",
+      "nominal": 88500000,
+      "budget": 24000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
+      "adjusted2026": 178986735
+    },
+    {
       "id": "a-bad-moms-christmas-2017",
       "title": "A Bad Moms Christmas",
       "year": 2017,
@@ -7418,6 +8078,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2017). BLS CPI-U multiplier: 1.37x.",
       "adjusted2026": 178711546
+    },
+    {
+      "id": "a-nightmare-on-elm-street-2010",
+      "title": "A Nightmare on Elm Street",
+      "year": 2010,
+      "genre": "Thriller",
+      "nominal": 115407296,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2010). BLS CPI-U multiplier: 1.54x.",
+      "adjusted2026": 178291308
     },
     {
       "id": "scream-7-2026",
@@ -7434,12 +8105,45 @@
       "id": "the-in-laws-1979",
       "title": "The In-Laws",
       "year": 1979,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 38200000,
       "budget": 9000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1979). BLS CPI-U multiplier: 4.64x.",
       "adjusted2026": 177287989
+    },
+    {
+      "id": "hellboy-2004",
+      "title": "Hellboy",
+      "year": 2004,
+      "genre": "Fantasy",
+      "nominal": 99378985,
+      "budget": 66000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2004). BLS CPI-U multiplier: 1.78x.",
+      "adjusted2026": 177261806
+    },
+    {
+      "id": "bedazzled-2000",
+      "title": "Bedazzled",
+      "year": 2000,
+      "genre": "Fantasy",
+      "nominal": 90383208,
+      "budget": 48000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2000). BLS CPI-U multiplier: 1.96x.",
+      "adjusted2026": 176850860
+    },
+    {
+      "id": "prisoners-2013",
+      "title": "Prisoners",
+      "year": 2013,
+      "genre": "Drama",
+      "nominal": 122126687,
+      "budget": 46000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 176606721
     },
     {
       "id": "all-that-jazz-1979",
@@ -7451,6 +8155,39 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1979). BLS CPI-U multiplier: 4.64x.",
       "adjusted2026": 175541452
+    },
+    {
+      "id": "water-for-elephants-2011",
+      "title": "Water for Elephants",
+      "year": 2011,
+      "genre": "Drama",
+      "nominal": 117086251,
+      "budget": 38000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 175415924
+    },
+    {
+      "id": "underworld-2003",
+      "title": "Underworld",
+      "year": 2003,
+      "genre": "Action",
+      "nominal": 95708457,
+      "budget": 22000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 175260910
+    },
+    {
+      "id": "behind-enemy-lines-2001",
+      "title": "Behind Enemy Lines",
+      "year": 2001,
+      "genre": "Drama",
+      "nominal": 91700000,
+      "budget": 40000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2001). BLS CPI-U multiplier: 1.90x.",
+      "adjusted2026": 174463004
     },
     {
       "id": "high-anxiety-1977",
@@ -7467,7 +8204,7 @@
       "id": "happy-death-day-2017",
       "title": "Happy Death Day",
       "year": 2017,
-      "genre": "Drama",
+      "genre": "Comedy",
       "nominal": 125479266,
       "budget": 4800000,
       "wiki2025Benchmark": null,
@@ -7486,10 +8223,21 @@
       "adjusted2026": 172297568
     },
     {
+      "id": "the-nut-job-2014",
+      "title": "The Nut Job",
+      "year": 2014,
+      "genre": "Comedy",
+      "nominal": 120885527,
+      "budget": 42000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2014). BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 172079296
+    },
+    {
       "id": "scrooged-1988",
       "title": "Scrooged",
       "year": 1988,
-      "genre": "Fantasy",
+      "genre": "Comedy",
       "nominal": 60328558,
       "budget": 32000000,
       "wiki2025Benchmark": null,
@@ -7541,6 +8289,17 @@
       "adjusted2026": 170685176
     },
     {
+      "id": "saving-mr-banks-2013",
+      "title": "Saving Mr. Banks",
+      "year": 2013,
+      "genre": "Drama",
+      "nominal": 117867984,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 170448234
+    },
+    {
       "id": "cheech-and-chong-s-next-movie-1980",
       "title": "Cheech and Chong's Next Movie",
       "year": 1980,
@@ -7550,6 +8309,28 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1980). BLS CPI-U multiplier: 4.09x.",
       "adjusted2026": 170413105
+    },
+    {
+      "id": "pitch-perfect-2012",
+      "title": "Pitch Perfect",
+      "year": 2012,
+      "genre": "Musical",
+      "nominal": 115647737,
+      "budget": 17000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2012). BLS CPI-U multiplier: 1.47x.",
+      "adjusted2026": 169714061
+    },
+    {
+      "id": "warm-bodies-2013",
+      "title": "Warm Bodies",
+      "year": 2013,
+      "genre": "Comedy",
+      "nominal": 116959959,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 169135144
     },
     {
       "id": "the-silencers-1966",
@@ -7563,15 +8344,48 @@
       "adjusted2026": 168988369
     },
     {
+      "id": "south-park-bigger-longer-uncut-1999",
+      "title": "South Park: Bigger, Longer & Uncut",
+      "year": 1999,
+      "genre": "Comedy",
+      "nominal": 83100000,
+      "budget": 21000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
+      "adjusted2026": 168065510
+    },
+    {
       "id": "magic-mike-xxl-2015",
       "title": "Magic Mike XXL",
       "year": 2015,
-      "genre": "Comedy",
+      "genre": "Drama",
       "nominal": 117813057,
       "budget": 14800000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
       "adjusted2026": 167493382
+    },
+    {
+      "id": "race-to-witch-mountain-2009",
+      "title": "Race to Witch Mountain",
+      "year": 2009,
+      "genre": "Sci-Fi",
+      "nominal": 106387141,
+      "budget": 50000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2009). BLS CPI-U multiplier: 1.57x.",
+      "adjusted2026": 167114607
+    },
+    {
+      "id": "gosford-park-2001",
+      "title": "Gosford Park",
+      "year": 2001,
+      "genre": "Drama",
+      "nominal": 87754044,
+      "budget": 19800000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2001). BLS CPI-U multiplier: 1.90x.",
+      "adjusted2026": 166955661
     },
     {
       "id": "deepwater-horizon-2016",
@@ -7585,6 +8399,17 @@
       "adjusted2026": 166795675
     },
     {
+      "id": "final-destination-2-2003",
+      "title": "Final Destination 2",
+      "year": 2003,
+      "genre": "Thriller",
+      "nominal": 90941129,
+      "budget": 26000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 166531000
+    },
+    {
       "id": "the-black-hole-1979",
       "title": "The Black Hole",
       "year": 1979,
@@ -7596,6 +8421,28 @@
       "adjusted2026": 166343941
     },
     {
+      "id": "home-alone-3-1997",
+      "title": "Home Alone 3",
+      "year": 1997,
+      "genre": "Action",
+      "nominal": 79082515,
+      "budget": 32000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1997). BLS CPI-U multiplier: 2.10x.",
+      "adjusted2026": 166019082
+    },
+    {
+      "id": "nacho-libre-2006",
+      "title": "Nacho Libre",
+      "year": 2006,
+      "genre": "Comedy",
+      "nominal": 99255460,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 165888565
+    },
+    {
       "id": "why-him-2016",
       "title": "Why Him?",
       "year": 2016,
@@ -7605,6 +8452,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2016). BLS CPI-U multiplier: 1.40x.",
       "adjusted2026": 165703995
+    },
+    {
+      "id": "cat-people-1942",
+      "title": "Cat People",
+      "year": 1942,
+      "genre": "Fantasy",
+      "nominal": 8000000,
+      "budget": 135000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1942). BLS CPI-U multiplier: 20.67x.",
+      "adjusted2026": 165369325
     },
     {
       "id": "beneath-the-planet-of-the-apes-1970",
@@ -7665,7 +8523,7 @@
       "id": "firefox-1982",
       "title": "Firefox",
       "year": 1982,
-      "genre": "Action",
+      "genre": "Thriller",
       "nominal": 46708276,
       "budget": 21000000,
       "wiki2025Benchmark": null,
@@ -7673,15 +8531,70 @@
       "adjusted2026": 163086907
     },
     {
-      "id": "the-seventh-son-2015",
+      "id": "sanctum-2011",
+      "title": "Sanctum",
+      "year": 2011,
+      "genre": "Drama",
+      "nominal": 108600000,
+      "budget": 30000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 162702019
+    },
+    {
+      "id": "rat-race-2001",
+      "title": "Rat Race",
+      "year": 2001,
+      "genre": "Comedy",
+      "nominal": 85498534,
+      "budget": 48000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2001). BLS CPI-U multiplier: 1.90x.",
+      "adjusted2026": 162664461
+    },
+    {
+      "id": "the-seventh-son-2014",
       "title": "The Seventh Son",
-      "year": 2015,
+      "year": 2014,
       "genre": "Fantasy",
       "nominal": 114178613,
       "budget": 95000000,
       "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 162326337
+      "note": "Wikidata (CC0) box office record (2014). BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 162532074
+    },
+    {
+      "id": "hitman-2007",
+      "title": "Hitman",
+      "year": 2007,
+      "genre": "Drama",
+      "nominal": 99965792,
+      "budget": 24000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 162481785
+    },
+    {
+      "id": "shanghai-knights-2003",
+      "title": "Shanghai Knights",
+      "year": 2003,
+      "genre": "Comedy",
+      "nominal": 88323487,
+      "budget": 50000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 161737585
+    },
+    {
+      "id": "hell-s-angels-1930",
+      "title": "Hell's Angels",
+      "year": 1930,
+      "genre": "Drama",
+      "nominal": 8000000,
+      "budget": 3950000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1930). BLS CPI-U multiplier: 20.18x.",
+      "adjusted2026": 161408383
     },
     {
       "id": "where-the-crawdads-sing-2022",
@@ -7739,6 +8652,17 @@
       "adjusted2026": 160750282
     },
     {
+      "id": "out-of-sight-1998",
+      "title": "Out of Sight",
+      "year": 1998,
+      "genre": "Action",
+      "nominal": 77745568,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1998). BLS CPI-U multiplier: 2.07x.",
+      "adjusted2026": 160709151
+    },
+    {
       "id": "dora-and-the-lost-city-of-gold-2019",
       "title": "Dora and the Lost City of Gold",
       "year": 2019,
@@ -7770,6 +8694,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1987). BLS CPI-U multiplier: 2.97x.",
       "adjusted2026": 158460832
+    },
+    {
+      "id": "blow-2001",
+      "title": "Blow",
+      "year": 2001,
+      "genre": "Drama",
+      "nominal": 83282296,
+      "budget": 53000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2001). BLS CPI-U multiplier: 1.90x.",
+      "adjusted2026": 158447977
     },
     {
       "id": "28-years-later-2025",
@@ -7816,6 +8751,28 @@
       "adjusted2026": 157604375
     },
     {
+      "id": "the-purge-anarchy-2014",
+      "title": "The Purge: Anarchy",
+      "year": 2014,
+      "genre": "Action",
+      "nominal": 110602999,
+      "budget": 9000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2014). BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 157442224
+    },
+    {
+      "id": "paranorman-2012",
+      "title": "ParaNorman",
+      "year": 2012,
+      "genre": "Fantasy",
+      "nominal": 107139399,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2012). BLS CPI-U multiplier: 1.47x.",
+      "adjusted2026": 157228001
+    },
+    {
       "id": "five-easy-pieces-1970",
       "title": "Five Easy Pieces",
       "year": 1970,
@@ -7830,7 +8787,7 @@
       "id": "nope-2022",
       "title": "Nope",
       "year": 2022,
-      "genre": "Thriller",
+      "genre": "Sci-Fi",
       "nominal": 136198141,
       "budget": 68000000,
       "wiki2025Benchmark": null,
@@ -7841,7 +8798,7 @@
       "id": "the-king-s-man-2021",
       "title": "The King's Man",
       "year": 2021,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 125897478,
       "budget": 100000000,
       "wiki2025Benchmark": null,
@@ -7871,17 +8828,6 @@
       "adjusted2026": 156126059
     },
     {
-      "id": "deliverance-1983",
-      "title": "Deliverance",
-      "year": 1983,
-      "genre": "Drama",
-      "nominal": 46122355,
-      "budget": 2000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1983). BLS CPI-U multiplier: 3.38x.",
-      "adjusted2026": 156028778
-    },
-    {
       "id": "slap-shot-1977",
       "title": "Slap Shot",
       "year": 1977,
@@ -7893,15 +8839,15 @@
       "adjusted2026": 155681848
     },
     {
-      "id": "all-that-jazz-1980",
-      "title": "All That Jazz",
-      "year": 1980,
-      "genre": "Drama",
-      "nominal": 37823676,
-      "budget": 12000000,
+      "id": "halloween-h20-20-years-later-1998",
+      "title": "Halloween H20: 20 Years Later",
+      "year": 1998,
+      "genre": "Thriller",
+      "nominal": 75000000,
+      "budget": 17000000,
       "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1980). BLS CPI-U multiplier: 4.09x.",
-      "adjusted2026": 154663949
+      "note": "Wikidata (CC0) box office record (1998). BLS CPI-U multiplier: 2.07x.",
+      "adjusted2026": 155033742
     },
     {
       "id": "and-justice-for-all-1979",
@@ -7948,6 +8894,17 @@
       "adjusted2026": 153896471
     },
     {
+      "id": "cruel-intentions-1999",
+      "title": "Cruel Intentions",
+      "year": 1999,
+      "genre": "Drama",
+      "nominal": 75902208,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
+      "adjusted2026": 153508343
+    },
+    {
       "id": "lucky-lady-1975",
       "title": "Lucky Lady",
       "year": 1975,
@@ -7962,7 +8919,7 @@
       "id": "paul-blart-mall-cop-2-2015",
       "title": "Paul Blart: Mall Cop 2",
       "year": 2015,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 107588225,
       "budget": 30000000,
       "wiki2025Benchmark": null,
@@ -8003,15 +8960,48 @@
       "adjusted2026": 152123406
     },
     {
+      "id": "sphere-1998",
+      "title": "Sphere",
+      "year": 1998,
+      "genre": "Action",
+      "nominal": 73400000,
+      "budget": 80000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1998). BLS CPI-U multiplier: 2.07x.",
+      "adjusted2026": 151726356
+    },
+    {
       "id": "the-gentlemen-2019",
       "title": "The Gentlemen",
       "year": 2019,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 114996853,
       "budget": 22000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2019). BLS CPI-U multiplier: 1.32x.",
       "adjusted2026": 151533202
+    },
+    {
+      "id": "jackie-brown-1997",
+      "title": "Jackie Brown",
+      "year": 1997,
+      "genre": "Drama",
+      "nominal": 72000000,
+      "budget": 12000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1997). BLS CPI-U multiplier: 2.10x.",
+      "adjusted2026": 151150654
+    },
+    {
+      "id": "vicky-cristina-barcelona-2008",
+      "title": "Vicky Cristina Barcelona",
+      "year": 2008,
+      "genre": "Drama",
+      "nominal": 96409830,
+      "budget": 15500000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2008). BLS CPI-U multiplier: 1.56x.",
+      "adjusted2026": 150879369
     },
     {
       "id": "roman-holiday-1953",
@@ -8036,6 +9026,17 @@
       "adjusted2026": 150868657
     },
     {
+      "id": "project-x-2012",
+      "title": "Project X",
+      "year": 2012,
+      "genre": "Comedy",
+      "nominal": 102731865,
+      "budget": 12000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2012). BLS CPI-U multiplier: 1.47x.",
+      "adjusted2026": 150759907
+    },
+    {
       "id": "death-wish-1974",
       "title": "Death Wish",
       "year": 1974,
@@ -8045,6 +9046,39 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1974). BLS CPI-U multiplier: 6.83x.",
       "adjusted2026": 150358621
+    },
+    {
+      "id": "fracture-2007",
+      "title": "Fracture",
+      "year": 2007,
+      "genre": "Thriller",
+      "nominal": 92000000,
+      "budget": 10000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 149534395
+    },
+    {
+      "id": "sky-high-2005",
+      "title": "Sky High",
+      "year": 2005,
+      "genre": "Fantasy",
+      "nominal": 86400000,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2005). BLS CPI-U multiplier: 1.73x.",
+      "adjusted2026": 149061014
+    },
+    {
+      "id": "life-as-we-know-it-2010",
+      "title": "Life as We Know It",
+      "year": 2010,
+      "genre": "Drama",
+      "nominal": 96165091,
+      "budget": 38000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2010). BLS CPI-U multiplier: 1.54x.",
+      "adjusted2026": 148564263
     },
     {
       "id": "charade-1963",
@@ -8061,12 +9095,23 @@
       "id": "thunderbolt-and-lightfoot-1974",
       "title": "Thunderbolt and Lightfoot",
       "year": 1974,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 21700000,
       "budget": 4000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1974). BLS CPI-U multiplier: 6.83x.",
       "adjusted2026": 148308276
+    },
+    {
+      "id": "the-rundown-2003",
+      "title": "The Rundown",
+      "year": 2003,
+      "genre": "Action",
+      "nominal": 80916492,
+      "budget": 85000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 148173928
     },
     {
       "id": "pet-sematary-2019",
@@ -8102,6 +9147,61 @@
       "adjusted2026": 147556947
     },
     {
+      "id": "the-lovely-bones-2009",
+      "title": "The Lovely Bones",
+      "year": 2009,
+      "genre": "Drama",
+      "nominal": 93600000,
+      "budget": 65000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2009). BLS CPI-U multiplier: 1.57x.",
+      "adjusted2026": 147028364
+    },
+    {
+      "id": "the-illusionist-2006",
+      "title": "The Illusionist",
+      "year": 2006,
+      "genre": "Drama",
+      "nominal": 87892388,
+      "budget": 17000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 146897129
+    },
+    {
+      "id": "mighty-morphin-power-rangers-the-movie-1995",
+      "title": "Mighty Morphin Power Rangers: The Movie",
+      "year": 1995,
+      "genre": "Fantasy",
+      "nominal": 66433194,
+      "budget": 15000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1995). BLS CPI-U multiplier: 2.21x.",
+      "adjusted2026": 146876643
+    },
+    {
+      "id": "runaway-jury-2003",
+      "title": "Runaway Jury",
+      "year": 2003,
+      "genre": "Drama",
+      "nominal": 80154140,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 146777913
+    },
+    {
+      "id": "catwoman-2004",
+      "title": "Catwoman",
+      "year": 2004,
+      "genre": "Action",
+      "nominal": 82102379,
+      "budget": 100000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2004). BLS CPI-U multiplier: 1.78x.",
+      "adjusted2026": 146445609
+    },
+    {
       "id": "blade-runner-1982",
       "title": "Blade Runner",
       "year": 1982,
@@ -8113,6 +9213,39 @@
       "adjusted2026": 145678275
     },
     {
+      "id": "the-shaggy-dog-2006",
+      "title": "The Shaggy Dog",
+      "year": 2006,
+      "genre": "Comedy",
+      "nominal": 87134280,
+      "budget": 50000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 145630081
+    },
+    {
+      "id": "scream-4-2011",
+      "title": "Scream 4",
+      "year": 2011,
+      "genre": "Comedy",
+      "nominal": 97100000,
+      "budget": 40000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 145472984
+    },
+    {
+      "id": "windtalkers-2002",
+      "title": "Windtalkers",
+      "year": 2002,
+      "genre": "Drama",
+      "nominal": 77628265,
+      "budget": 115000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2002). BLS CPI-U multiplier: 1.87x.",
+      "adjusted2026": 145392260
+    },
+    {
       "id": "chappie-2015",
       "title": "Chappie",
       "year": 2015,
@@ -8122,6 +9255,50 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
       "adjusted2026": 145110629
+    },
+    {
+      "id": "underworld-rise-of-the-lycans-2009",
+      "title": "Underworld: Rise of the Lycans",
+      "year": 2009,
+      "genre": "Fantasy",
+      "nominal": 92158961,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2009). BLS CPI-U multiplier: 1.57x.",
+      "adjusted2026": 144764757
+    },
+    {
+      "id": "kate-leopold-2001",
+      "title": "Kate & Leopold",
+      "year": 2001,
+      "genre": "Fantasy",
+      "nominal": 76019048,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2001). BLS CPI-U multiplier: 1.90x.",
+      "adjusted2026": 144629351
+    },
+    {
+      "id": "philomena-2013",
+      "title": "Philomena",
+      "year": 2013,
+      "genre": "Drama",
+      "nominal": 100000000,
+      "budget": 12000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 144609442
+    },
+    {
+      "id": "barbershop-2002",
+      "title": "Barbershop",
+      "year": 2002,
+      "genre": "Comedy",
+      "nominal": 77063924,
+      "budget": 12000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2002). BLS CPI-U multiplier: 1.87x.",
+      "adjusted2026": 144335289
     },
     {
       "id": "joy-2015",
@@ -8146,6 +9323,17 @@
       "adjusted2026": 143522449
     },
     {
+      "id": "bend-it-like-beckham-2002",
+      "title": "Bend It Like Beckham",
+      "year": 2002,
+      "genre": "Comedy",
+      "nominal": 76600000,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2002). BLS CPI-U multiplier: 1.87x.",
+      "adjusted2026": 143466392
+    },
+    {
       "id": "blue-thunder-1983",
       "title": "Blue Thunder",
       "year": 1983,
@@ -8168,6 +9356,50 @@
       "adjusted2026": 142409129
     },
     {
+      "id": "sudden-death-1995",
+      "title": "Sudden Death",
+      "year": 1995,
+      "genre": "Action",
+      "nominal": 64350171,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1995). BLS CPI-U multiplier: 2.21x.",
+      "adjusted2026": 142271303
+    },
+    {
+      "id": "austin-powers-international-man-of-mystery-1997",
+      "title": "Austin Powers: International Man of Mystery",
+      "year": 1997,
+      "genre": "Thriller",
+      "nominal": 67711748,
+      "budget": 16500000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1997). BLS CPI-U multiplier: 2.10x.",
+      "adjusted2026": 142148264
+    },
+    {
+      "id": "it-s-a-wonderful-life-1946",
+      "title": "It's a Wonderful Life",
+      "year": 1946,
+      "genre": "Drama",
+      "nominal": 8224626,
+      "budget": 3180000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1946). BLS CPI-U multiplier: 17.28x.",
+      "adjusted2026": 142113102
+    },
+    {
+      "id": "date-movie-2006",
+      "title": "Date Movie",
+      "year": 2006,
+      "genre": "Drama",
+      "nominal": 84795656,
+      "budget": 20000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 141721470
+    },
+    {
       "id": "jigsaw-2017",
       "title": "Jigsaw",
       "year": 2017,
@@ -8179,6 +9411,39 @@
       "adjusted2026": 141529768
     },
     {
+      "id": "jackass-number-two-2006",
+      "title": "Jackass Number Two",
+      "year": 2006,
+      "genre": "Comedy",
+      "nominal": 84645164,
+      "budget": 11500000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2006). BLS CPI-U multiplier: 1.67x.",
+      "adjusted2026": 141469948
+    },
+    {
+      "id": "evil-dead-2013",
+      "title": "Evil Dead",
+      "year": 2013,
+      "genre": "Thriller",
+      "nominal": 97542952,
+      "budget": 17000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 141056319
+    },
+    {
+      "id": "blue-jasmine-2013",
+      "title": "Blue Jasmine",
+      "year": 2013,
+      "genre": "Comedy",
+      "nominal": 97505481,
+      "budget": 18000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 141002132
+    },
+    {
       "id": "the-man-who-knew-too-much-1956",
       "title": "The Man Who Knew Too Much",
       "year": 1956,
@@ -8188,6 +9453,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1956). BLS CPI-U multiplier: 12.39x.",
       "adjusted2026": 140391663
+    },
+    {
+      "id": "rules-of-engagement-2000",
+      "title": "Rules of Engagement",
+      "year": 2000,
+      "genre": "Drama",
+      "nominal": 71700000,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2000). BLS CPI-U multiplier: 1.96x.",
+      "adjusted2026": 140293833
     },
     {
       "id": "network-1976",
@@ -8212,6 +9488,17 @@
       "adjusted2026": 140093905
     },
     {
+      "id": "king-solomon-s-mines-1950",
+      "title": "King Solomon's Mines",
+      "year": 1950,
+      "genre": "Action",
+      "nominal": 9955000,
+      "budget": 2258000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1950). BLS CPI-U multiplier: 13.98x.",
+      "adjusted2026": 139179988
+    },
+    {
       "id": "the-hills-have-eyes-1977",
       "title": "The Hills Have Eyes",
       "year": 1977,
@@ -8223,6 +9510,28 @@
       "adjusted2026": 139001650
     },
     {
+      "id": "state-of-play-2009",
+      "title": "State of Play",
+      "year": 2009,
+      "genre": "Drama",
+      "nominal": 87812371,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2009). BLS CPI-U multiplier: 1.57x.",
+      "adjusted2026": 137937064
+    },
+    {
+      "id": "zodiac-2007",
+      "title": "Zodiac",
+      "year": 2007,
+      "genre": "Drama",
+      "nominal": 84785914,
+      "budget": 65000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 137808808
+    },
+    {
       "id": "longlegs-2024",
       "title": "Longlegs",
       "year": 2024,
@@ -8232,6 +9541,28 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2024). BLS CPI-U multiplier: 1.07x.",
       "adjusted2026": 137487512
+    },
+    {
+      "id": "42-2013",
+      "title": "42",
+      "year": 2013,
+      "genre": "Drama",
+      "nominal": 95000000,
+      "budget": 40000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 137378970
+    },
+    {
+      "id": "dead-end-2003",
+      "title": "Dead End",
+      "year": 2003,
+      "genre": "Thriller",
+      "nominal": 75000000,
+      "budget": 900000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 137339674
     },
     {
       "id": "the-sword-and-the-sorcerer-1982",
@@ -8254,6 +9585,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1983). BLS CPI-U multiplier: 3.38x.",
       "adjusted2026": 135993855
+    },
+    {
+      "id": "the-royal-tenenbaums-2001",
+      "title": "The Royal Tenenbaums",
+      "year": 2001,
+      "genre": "Comedy",
+      "nominal": 71444482,
+      "budget": 21000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2001). BLS CPI-U multiplier: 1.90x.",
+      "adjusted2026": 135926052
     },
     {
       "id": "the-rose-1979",
@@ -8289,6 +9631,17 @@
       "adjusted2026": 134993555
     },
     {
+      "id": "sucker-punch-2011",
+      "title": "Sucker Punch",
+      "year": 2011,
+      "genre": "Fantasy",
+      "nominal": 90000000,
+      "budget": 82000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 134835927
+    },
+    {
       "id": "torn-curtain-1966",
       "title": "Torn Curtain",
       "year": 1966,
@@ -8309,6 +9662,39 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2025). BLS CPI-U multiplier: 1.05x.",
       "adjusted2026": 133962596
+    },
+    {
+      "id": "cop-land-1997",
+      "title": "Cop Land",
+      "year": 1997,
+      "genre": "Drama",
+      "nominal": 63706632,
+      "budget": 15000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1997). BLS CPI-U multiplier: 2.10x.",
+      "adjusted2026": 133740265
+    },
+    {
+      "id": "max-payne-2008",
+      "title": "Max Payne",
+      "year": 2008,
+      "genre": "Drama",
+      "nominal": 85416905,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2008). BLS CPI-U multiplier: 1.56x.",
+      "adjusted2026": 133675671
+    },
+    {
+      "id": "hannibal-rising-2007",
+      "title": "Hannibal Rising",
+      "year": 2007,
+      "genre": "Drama",
+      "nominal": 82169884,
+      "budget": 75000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 133556781
     },
     {
       "id": "the-burbs-1989",
@@ -8342,6 +9728,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2016). BLS CPI-U multiplier: 1.40x.",
       "adjusted2026": 132054242
+    },
+    {
+      "id": "sharky-s-machine-1981",
+      "title": "Sharky's Machine",
+      "year": 1981,
+      "genre": "Drama",
+      "nominal": 35610100,
+      "budget": 17500000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1981). BLS CPI-U multiplier: 3.71x.",
+      "adjusted2026": 131996338
     },
     {
       "id": "the-great-escape-1963",
@@ -8388,6 +9785,28 @@
       "adjusted2026": 130961002
     },
     {
+      "id": "halloween-2007",
+      "title": "Halloween",
+      "year": 2007,
+      "genre": "Drama",
+      "nominal": 80253908,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 130442604
+    },
+    {
+      "id": "dressed-to-kill-1980",
+      "title": "Dressed to Kill",
+      "year": 1980,
+      "genre": "Drama",
+      "nominal": 31899000,
+      "budget": 6500000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1980). BLS CPI-U multiplier: 4.09x.",
+      "adjusted2026": 130437489
+    },
+    {
       "id": "wall-street-1987",
       "title": "Wall Street",
       "year": 1987,
@@ -8421,6 +9840,28 @@
       "adjusted2026": 129305387
     },
     {
+      "id": "chain-reaction-1996",
+      "title": "Chain Reaction",
+      "year": 1996,
+      "genre": "Drama",
+      "nominal": 60200000,
+      "budget": 50000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1996). BLS CPI-U multiplier: 2.15x.",
+      "adjusted2026": 129278445
+    },
+    {
+      "id": "the-purge-2013",
+      "title": "The Purge",
+      "year": 2013,
+      "genre": "Thriller",
+      "nominal": 89328627,
+      "budget": 3000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 129177629
+    },
+    {
       "id": "the-hustle-2019",
       "title": "The Hustle",
       "year": 2019,
@@ -8443,15 +9884,59 @@
       "adjusted2026": 128918479
     },
     {
+      "id": "around-the-world-in-80-days-2004",
+      "title": "Around the World in 80 Days",
+      "year": 2004,
+      "genre": "Action",
+      "nominal": 72178895,
+      "budget": 140000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2004). BLS CPI-U multiplier: 1.78x.",
+      "adjusted2026": 128745140
+    },
+    {
+      "id": "sinister-2012",
+      "title": "Sinister",
+      "year": 2012,
+      "genre": "Thriller",
+      "nominal": 87700000,
+      "budget": 3000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2012). BLS CPI-U multiplier: 1.47x.",
+      "adjusted2026": 128700514
+    },
+    {
       "id": "marathon-man-1976",
       "title": "Marathon Man",
       "year": 1976,
-      "genre": "Drama",
+      "genre": "Action",
       "nominal": 21709020,
       "budget": 6500000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1976). BLS CPI-U multiplier: 5.92x.",
       "adjusted2026": 128552499
+    },
+    {
+      "id": "the-strangers-2008",
+      "title": "The Strangers",
+      "year": 2008,
+      "genre": "Thriller",
+      "nominal": 82000000,
+      "budget": 9000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2008). BLS CPI-U multiplier: 1.56x.",
+      "adjusted2026": 128328286
+    },
+    {
+      "id": "friday-the-13th-part-iii-1982",
+      "title": "Friday the 13th Part III",
+      "year": 1982,
+      "genre": "Thriller",
+      "nominal": 36690067,
+      "budget": 2250000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1982). BLS CPI-U multiplier: 3.49x.",
+      "adjusted2026": 128107266
     },
     {
       "id": "scream-vi-2023",
@@ -8512,12 +9997,34 @@
       "id": "teenage-mutant-ninja-turtles-iii-1993",
       "title": "Teenage Mutant Ninja Turtles III",
       "year": 1993,
-      "genre": "Fantasy",
+      "genre": "Comedy",
       "nominal": 54400000,
       "budget": 21000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1993). BLS CPI-U multiplier: 2.33x.",
       "adjusted2026": 126848000
+    },
+    {
+      "id": "j-edgar-2011",
+      "title": "J. Edgar",
+      "year": 2011,
+      "genre": "Drama",
+      "nominal": 84600000,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 126745771
+    },
+    {
+      "id": "star-trek-nemesis-2002",
+      "title": "Star Trek: Nemesis",
+      "year": 2002,
+      "genre": "Action",
+      "nominal": 67336470,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2002). BLS CPI-U multiplier: 1.87x.",
+      "adjusted2026": 126116455
     },
     {
       "id": "hard-to-kill-1990",
@@ -8529,6 +10036,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1990). BLS CPI-U multiplier: 2.58x.",
       "adjusted2026": 126102257
+    },
+    {
+      "id": "the-number-23-2007",
+      "title": "The Number 23",
+      "year": 2007,
+      "genre": "Drama",
+      "nominal": 77566815,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2007). BLS CPI-U multiplier: 1.63x.",
+      "adjusted2026": 126075073
     },
     {
       "id": "love-and-death-1975",
@@ -8553,15 +10071,26 @@
       "adjusted2026": 125880226
     },
     {
-      "id": "barry-lyndon-1975",
-      "title": "Barry Lyndon",
-      "year": 1975,
-      "genre": "Drama",
-      "nominal": 20000000,
-      "budget": 11000000,
+      "id": "looney-tunes-back-in-action-2003",
+      "title": "Looney Tunes: Back in Action",
+      "year": 2003,
+      "genre": "Fantasy",
+      "nominal": 68514844,
+      "budget": 80000000,
       "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1975). BLS CPI-U multiplier: 6.26x.",
-      "adjusted2026": 125256506
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 125464084
+    },
+    {
+      "id": "edge-of-darkness-2010",
+      "title": "Edge of Darkness",
+      "year": 2010,
+      "genre": "Drama",
+      "nominal": 81126522,
+      "budget": 80000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2010). BLS CPI-U multiplier: 1.54x.",
+      "adjusted2026": 125331363
     },
     {
       "id": "apache-1954",
@@ -8575,6 +10104,28 @@
       "adjusted2026": 125256506
     },
     {
+      "id": "barry-lyndon-1975",
+      "title": "Barry Lyndon",
+      "year": 1975,
+      "genre": "Drama",
+      "nominal": 20000000,
+      "budget": 11000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1975). BLS CPI-U multiplier: 6.26x.",
+      "adjusted2026": 125256506
+    },
+    {
+      "id": "kiss-the-girls-1998",
+      "title": "Kiss the Girls",
+      "year": 1998,
+      "genre": "Drama",
+      "nominal": 60527873,
+      "budget": 27000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1998). BLS CPI-U multiplier: 2.07x.",
+      "adjusted2026": 125118169
+    },
+    {
       "id": "short-circuit-1986",
       "title": "Short Circuit",
       "year": 1986,
@@ -8584,6 +10135,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1986). BLS CPI-U multiplier: 3.07x.",
       "adjusted2026": 125115909
+    },
+    {
+      "id": "a-cinderella-story-2004",
+      "title": "A Cinderella Story",
+      "year": 2004,
+      "genre": "Drama",
+      "nominal": 70067909,
+      "budget": 19000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2004). BLS CPI-U multiplier: 1.78x.",
+      "adjusted2026": 124979784
     },
     {
       "id": "my-big-fat-greek-wedding-2-2016",
@@ -8633,12 +10195,23 @@
       "id": "teenage-mutant-ninja-turtles-mutant-mayhem-2023",
       "title": "Teenage Mutant Ninja Turtles: Mutant Mayhem",
       "year": 2023,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 111327215,
       "budget": 70000000,
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2023). BLS CPI-U multiplier: 1.11x.",
       "adjusted2026": 123106635
+    },
+    {
+      "id": "k-19-the-widowmaker-2002",
+      "title": "K-19: The Widowmaker",
+      "year": 2002,
+      "genre": "Drama",
+      "nominal": 65716126,
+      "budget": 100000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2002). BLS CPI-U multiplier: 1.87x.",
+      "adjusted2026": 123081665
     },
     {
       "id": "magic-1978",
@@ -8652,6 +10225,50 @@
       "adjusted2026": 122993436
     },
     {
+      "id": "taxi-2004",
+      "title": "Taxi",
+      "year": 2004,
+      "genre": "Comedy",
+      "nominal": 68895435,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2004). BLS CPI-U multiplier: 1.78x.",
+      "adjusted2026": 122888448
+    },
+    {
+      "id": "righteous-kill-2008",
+      "title": "Righteous Kill",
+      "year": 2008,
+      "genre": "Drama",
+      "nominal": 78400000,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2008). BLS CPI-U multiplier: 1.56x.",
+      "adjusted2026": 122694361
+    },
+    {
+      "id": "carrie-2013",
+      "title": "Carrie",
+      "year": 2013,
+      "genre": "Drama",
+      "nominal": 84790678,
+      "budget": 30000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 122615326
+    },
+    {
+      "id": "orphan-2009",
+      "title": "Orphan",
+      "year": 2009,
+      "genre": "Drama",
+      "nominal": 77912251,
+      "budget": 20000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2009). BLS CPI-U multiplier: 1.57x.",
+      "adjusted2026": 122385799
+    },
+    {
       "id": "the-second-best-exotic-marigold-hotel-2015",
       "title": "The Second Best Exotic Marigold Hotel",
       "year": 2015,
@@ -8661,6 +10278,50 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
       "adjusted2026": 122234249
+    },
+    {
+      "id": "snow-day-2000",
+      "title": "Snow Day",
+      "year": 2000,
+      "genre": "Comedy",
+      "nominal": 62464731,
+      "budget": 13000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2000). BLS CPI-U multiplier: 1.96x.",
+      "adjusted2026": 122223382
+    },
+    {
+      "id": "the-insider-1999",
+      "title": "The Insider",
+      "year": 1999,
+      "genre": "Drama",
+      "nominal": 60289912,
+      "budget": 90000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
+      "adjusted2026": 121933271
+    },
+    {
+      "id": "the-grey-2011",
+      "title": "The Grey",
+      "year": 2011,
+      "genre": "Drama",
+      "nominal": 81249176,
+      "budget": 25000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 121725644
+    },
+    {
+      "id": "mirrors-2008",
+      "title": "Mirrors",
+      "year": 2008,
+      "genre": "Drama",
+      "nominal": 77488607,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2008). BLS CPI-U multiplier: 1.56x.",
+      "adjusted2026": 121268050
     },
     {
       "id": "hombre-1967",
@@ -8696,6 +10357,61 @@
       "adjusted2026": 120658618
     },
     {
+      "id": "the-other-boleyn-girl-2008",
+      "title": "The Other Boleyn Girl",
+      "year": 2008,
+      "genre": "Drama",
+      "nominal": 77000000,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2008). BLS CPI-U multiplier: 1.56x.",
+      "adjusted2026": 120503391
+    },
+    {
+      "id": "the-great-dictator-1940",
+      "title": "The Great Dictator",
+      "year": 1940,
+      "genre": "Drama",
+      "nominal": 5000000,
+      "budget": 2000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1940). BLS CPI-U multiplier: 24.07x.",
+      "adjusted2026": 120335714
+    },
+    {
+      "id": "on-the-waterfront-1954",
+      "title": "On the Waterfront",
+      "year": 1954,
+      "genre": "Drama",
+      "nominal": 9600000,
+      "budget": 910000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1954). BLS CPI-U multiplier: 12.53x.",
+      "adjusted2026": 120246245
+    },
+    {
+      "id": "endless-love-1981",
+      "title": "Endless Love",
+      "year": 1981,
+      "genre": "Drama",
+      "nominal": 32400000,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1981). BLS CPI-U multiplier: 3.71x.",
+      "adjusted2026": 120097426
+    },
+    {
+      "id": "matchstick-men-2003",
+      "title": "Matchstick Men",
+      "year": 2003,
+      "genre": "Drama",
+      "nominal": 65565672,
+      "budget": 62000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 120063573
+    },
+    {
       "id": "little-shop-of-horrors-1986",
       "title": "Little Shop of Horrors",
       "year": 1986,
@@ -8707,6 +10423,17 @@
       "adjusted2026": 119997326
     },
     {
+      "id": "spellbound-1945",
+      "title": "Spellbound",
+      "year": 1945,
+      "genre": "Drama",
+      "nominal": 6400000,
+      "budget": 1500000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1945). BLS CPI-U multiplier: 18.72x.",
+      "adjusted2026": 119800889
+    },
+    {
       "id": "dirty-rotten-scoundrels-1988",
       "title": "Dirty Rotten Scoundrels",
       "year": 1988,
@@ -8716,6 +10443,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1988). BLS CPI-U multiplier: 2.85x.",
       "adjusted2026": 119623669
+    },
+    {
+      "id": "thirty-seconds-over-tokyo-1944",
+      "title": "Thirty Seconds Over Tokyo",
+      "year": 1944,
+      "genre": "Drama",
+      "nominal": 6247000,
+      "budget": 2900000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1944). BLS CPI-U multiplier: 19.14x.",
+      "adjusted2026": 119594556
     },
     {
       "id": "high-plains-drifter-1973",
@@ -8740,6 +10478,17 @@
       "adjusted2026": 119035914
     },
     {
+      "id": "stuck-on-you-2003",
+      "title": "Stuck on You",
+      "year": 2003,
+      "genre": "Comedy",
+      "nominal": 65000000,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 119027717
+    },
+    {
       "id": "happy-death-day-2u-2019",
       "title": "Happy Death Day 2U",
       "year": 2019,
@@ -8751,10 +10500,43 @@
       "adjusted2026": 118761329
     },
     {
+      "id": "all-about-eve-1950",
+      "title": "All About Eve",
+      "year": 1950,
+      "genre": "Drama",
+      "nominal": 8489279,
+      "budget": 1400000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1950). BLS CPI-U multiplier: 13.98x.",
+      "adjusted2026": 118687870
+    },
+    {
+      "id": "the-ninth-gate-1999",
+      "title": "The Ninth Gate",
+      "year": 1999,
+      "genre": "Thriller",
+      "nominal": 58400000,
+      "budget": 38000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
+      "adjusted2026": 118111020
+    },
+    {
+      "id": "drive-2011",
+      "title": "Drive",
+      "year": 2011,
+      "genre": "Drama",
+      "nominal": 78714970,
+      "budget": 16000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 117928955
+    },
+    {
       "id": "robocop-2-1990",
       "title": "RoboCop 2",
       "year": 1990,
-      "genre": "Action",
+      "genre": "Sci-Fi",
       "nominal": 45681173,
       "budget": 30000000,
       "wiki2025Benchmark": null,
@@ -8762,10 +10544,32 @@
       "adjusted2026": 117764456
     },
     {
+      "id": "another-thin-man-1939",
+      "title": "Another Thin Man",
+      "year": 1939,
+      "genre": "Comedy",
+      "nominal": 4846140,
+      "budget": 1107000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1939). BLS CPI-U multiplier: 24.24x.",
+      "adjusted2026": 117471828
+    },
+    {
+      "id": "priest-2011",
+      "title": "Priest",
+      "year": 2011,
+      "genre": "Fantasy",
+      "nominal": 78309131,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2011). BLS CPI-U multiplier: 1.50x.",
+      "adjusted2026": 117320936
+    },
+    {
       "id": "howard-the-duck-1986",
       "title": "Howard the Duck",
       "year": 1986,
-      "genre": "Action",
+      "genre": "Comedy",
       "nominal": 37962774,
       "budget": 37000000,
       "wiki2025Benchmark": null,
@@ -8773,8 +10577,8 @@
       "adjusted2026": 116707820
     },
     {
-      "id": "naked-gun-33\u2153-the-final-insult-1994",
-      "title": "Naked Gun 33\u2153: The Final Insult",
+      "id": "naked-gun-33⅓-the-final-insult-1994",
+      "title": "Naked Gun 33⅓: The Final Insult",
       "year": 1994,
       "genre": "Comedy",
       "nominal": 51132598,
@@ -8782,6 +10586,17 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1994). BLS CPI-U multiplier: 2.27x.",
       "adjusted2026": 116252480
+    },
+    {
+      "id": "the-singing-fool-1928",
+      "title": "The Singing Fool",
+      "year": 1928,
+      "genre": "Drama",
+      "nominal": 5916000,
+      "budget": 388000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1928). BLS CPI-U multiplier: 19.59x.",
+      "adjusted2026": 115891688
     },
     {
       "id": "the-rocketeer-1991",
@@ -8806,6 +10621,17 @@
       "adjusted2026": 115390411
     },
     {
+      "id": "lake-placid-1999",
+      "title": "Lake Placid",
+      "year": 1999,
+      "genre": "Comedy",
+      "nominal": 56870414,
+      "budget": 35000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1999). BLS CPI-U multiplier: 2.02x.",
+      "adjusted2026": 115017511
+    },
+    {
       "id": "game-night-2018",
       "title": "Game Night",
       "year": 2018,
@@ -8828,10 +10654,32 @@
       "adjusted2026": 114708059
     },
     {
+      "id": "crossroads-2002",
+      "title": "Crossroads",
+      "year": 2002,
+      "genre": "Drama",
+      "nominal": 61141130,
+      "budget": 12000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2002). BLS CPI-U multiplier: 1.87x.",
+      "adjusted2026": 114513020
+    },
+    {
+      "id": "muppets-most-wanted-2014",
+      "title": "Muppets Most Wanted",
+      "year": 2014,
+      "genre": "Fantasy",
+      "nominal": 80383113,
+      "budget": 50000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2014). BLS CPI-U multiplier: 1.42x.",
+      "adjusted2026": 114424529
+    },
+    {
       "id": "angels-in-the-outfield-1994",
       "title": "Angels in the Outfield",
       "year": 1994,
-      "genre": "Fantasy",
+      "genre": "Comedy",
       "nominal": 50236831,
       "budget": null,
       "wiki2025Benchmark": null,
@@ -8848,6 +10696,61 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2016). BLS CPI-U multiplier: 1.40x.",
       "adjusted2026": 113848254
+    },
+    {
+      "id": "north-by-northwest-1959",
+      "title": "North by Northwest",
+      "year": 1959,
+      "genre": "Drama",
+      "nominal": 9840000,
+      "budget": 4300000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1959). BLS CPI-U multiplier: 11.54x.",
+      "adjusted2026": 113544164
+    },
+    {
+      "id": "the-family-2013",
+      "title": "The Family",
+      "year": 2013,
+      "genre": "Comedy",
+      "nominal": 78400000,
+      "budget": 30000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2013). BLS CPI-U multiplier: 1.45x.",
+      "adjusted2026": 113373803
+    },
+    {
+      "id": "diary-of-a-wimpy-kid-dog-days-2012",
+      "title": "Diary of a Wimpy Kid: Dog Days",
+      "year": 2012,
+      "genre": "Comedy",
+      "nominal": 77229695,
+      "budget": 22000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2012). BLS CPI-U multiplier: 1.47x.",
+      "adjusted2026": 113335250
+    },
+    {
+      "id": "come-to-the-stable-1949",
+      "title": "Come to the Stable",
+      "year": 1949,
+      "genre": "Drama",
+      "nominal": 8000000,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1949). BLS CPI-U multiplier: 14.16x.",
+      "adjusted2026": 113257143
+    },
+    {
+      "id": "the-avengers-1998",
+      "title": "The Avengers",
+      "year": 1998,
+      "genre": "Action",
+      "nominal": 54700000,
+      "budget": 60000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1998). BLS CPI-U multiplier: 2.07x.",
+      "adjusted2026": 113071276
     },
     {
       "id": "the-running-man-1987",
@@ -8927,6 +10830,61 @@
       "adjusted2026": 111949844
     },
     {
+      "id": "the-conqueror-1956",
+      "title": "The Conqueror",
+      "year": 1956,
+      "genre": "Drama",
+      "nominal": 9000000,
+      "budget": 6000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1956). BLS CPI-U multiplier: 12.39x.",
+      "adjusted2026": 111487500
+    },
+    {
+      "id": "flash-gordon-1980",
+      "title": "Flash Gordon",
+      "year": 1980,
+      "genre": "Fantasy",
+      "nominal": 27107960,
+      "budget": 27000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1980). BLS CPI-U multiplier: 4.09x.",
+      "adjusted2026": 110846554
+    },
+    {
+      "id": "city-lights-1931",
+      "title": "City Lights",
+      "year": 1931,
+      "genre": "Comedy",
+      "nominal": 5000000,
+      "budget": 1500000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1931). BLS CPI-U multiplier: 22.17x.",
+      "adjusted2026": 110835526
+    },
+    {
+      "id": "a-walk-in-the-clouds-1995",
+      "title": "A Walk in the Clouds",
+      "year": 1995,
+      "genre": "Drama",
+      "nominal": 50008143,
+      "budget": null,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1995). BLS CPI-U multiplier: 2.21x.",
+      "adjusted2026": 110562623
+    },
+    {
+      "id": "sands-of-iwo-jima-1949",
+      "title": "Sands of Iwo Jima",
+      "year": 1949,
+      "genre": "Drama",
+      "nominal": 7803339,
+      "budget": 1000000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1949). BLS CPI-U multiplier: 14.16x.",
+      "adjusted2026": 110472985
+    },
+    {
       "id": "hud-1963",
       "title": "Hud",
       "year": 1963,
@@ -8938,6 +10896,17 @@
       "adjusted2026": 110111111
     },
     {
+      "id": "to-catch-a-thief-1955",
+      "title": "To Catch a Thief",
+      "year": 1955,
+      "genre": "Comedy",
+      "nominal": 8752085,
+      "budget": 2500000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1955). BLS CPI-U multiplier: 12.57x.",
+      "adjusted2026": 110034609
+    },
+    {
       "id": "bill-ted-s-excellent-adventure-1989",
       "title": "Bill & Ted's Excellent Adventure",
       "year": 1989,
@@ -8947,6 +10916,28 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (1989). BLS CPI-U multiplier: 2.72x.",
       "adjusted2026": 110008299
+    },
+    {
+      "id": "the-core-2003",
+      "title": "The Core",
+      "year": 2003,
+      "genre": "Action",
+      "nominal": 60000000,
+      "budget": 73498611,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (2003). BLS CPI-U multiplier: 1.83x.",
+      "adjusted2026": 109871739
+    },
+    {
+      "id": "ghoulies-1985",
+      "title": "Ghoulies",
+      "year": 1985,
+      "genre": "Thriller",
+      "nominal": 35000000,
+      "budget": 5500000,
+      "wiki2025Benchmark": null,
+      "note": "Wikidata (CC0) box office record (1985). BLS CPI-U multiplier: 3.13x.",
+      "adjusted2026": 109599442
     },
     {
       "id": "shin-godzilla-2016",
@@ -9013,490 +11004,6 @@
       "wiki2025Benchmark": null,
       "note": "Wikidata (CC0) box office record (2018). BLS CPI-U multiplier: 1.34x.",
       "adjusted2026": 108032306
-    },
-    {
-      "id": "the-dead-pool-1988",
-      "title": "The Dead Pool",
-      "year": 1988,
-      "genre": "Action",
-      "nominal": 37903295,
-      "budget": 31000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1988). BLS CPI-U multiplier: 2.85x.",
-      "adjusted2026": 107955505
-    },
-    {
-      "id": "the-naked-gun-2025",
-      "title": "The Naked Gun",
-      "year": 2025,
-      "genre": "Action",
-      "nominal": 102147396,
-      "budget": 42000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2025). BLS CPI-U multiplier: 1.05x.",
-      "adjusted2026": 106905706
-    },
-    {
-      "id": "kickboxer-1989",
-      "title": "Kickboxer",
-      "year": 1989,
-      "genre": "Action",
-      "nominal": 39286030,
-      "budget": 1500000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1989). BLS CPI-U multiplier: 2.72x.",
-      "adjusted2026": 106750282
-    },
-    {
-      "id": "supervixens-1975",
-      "title": "Supervixens",
-      "year": 1975,
-      "genre": "Action",
-      "nominal": 17000000,
-      "budget": 100000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1975). BLS CPI-U multiplier: 6.26x.",
-      "adjusted2026": 106468030
-    },
-    {
-      "id": "hereditary-2018",
-      "title": "Hereditary",
-      "year": 2018,
-      "genre": "Drama",
-      "nominal": 79275328,
-      "budget": null,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2018). BLS CPI-U multiplier: 1.34x.",
-      "adjusted2026": 106376061
-    },
-    {
-      "id": "crimson-peak-2015",
-      "title": "Crimson Peak",
-      "year": 2015,
-      "genre": "Drama",
-      "nominal": 74679822,
-      "budget": 55000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2015). BLS CPI-U multiplier: 1.42x.",
-      "adjusted2026": 106171389
-    },
-    {
-      "id": "passenger-57-1992",
-      "title": "Passenger 57",
-      "year": 1992,
-      "genre": "Action",
-      "nominal": 44065653,
-      "budget": 15000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1992). BLS CPI-U multiplier: 2.40x.",
-      "adjusted2026": 105826665
-    },
-    {
-      "id": "the-fly-ii-1989",
-      "title": "The Fly II",
-      "year": 1989,
-      "genre": "Sci-Fi",
-      "nominal": 38903179,
-      "budget": 12500000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1989). BLS CPI-U multiplier: 2.72x.",
-      "adjusted2026": 105709977
-    },
-    {
-      "id": "f-i-s-t-1978",
-      "title": "F.I.S.T.",
-      "year": 1978,
-      "genre": "Drama",
-      "nominal": 20400000,
-      "budget": 11000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1978). BLS CPI-U multiplier: 5.17x.",
-      "adjusted2026": 105422945
-    },
-    {
-      "id": "the-warriors-1979",
-      "title": "The Warriors",
-      "year": 1979,
-      "genre": "Drama",
-      "nominal": 22490471,
-      "budget": 4000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1979). BLS CPI-U multiplier: 4.64x.",
-      "adjusted2026": 104379329
-    },
-    {
-      "id": "vanishing-point-1971",
-      "title": "Vanishing Point",
-      "year": 1971,
-      "genre": "Drama",
-      "nominal": 12442673,
-      "budget": 1580000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1971). BLS CPI-U multiplier: 8.32x.",
-      "adjusted2026": 103516895
-    },
-    {
-      "id": "poor-things-2023",
-      "title": "Poor Things",
-      "year": 2023,
-      "genre": "Comedy",
-      "nominal": 93499622,
-      "budget": 35000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2023). BLS CPI-U multiplier: 1.11x.",
-      "adjusted2026": 103392723
-    },
-    {
-      "id": "shirley-valentine-1989",
-      "title": "Shirley Valentine",
-      "year": 1989,
-      "genre": "Comedy",
-      "nominal": 38000000,
-      "budget": null,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1989). BLS CPI-U multiplier: 2.72x.",
-      "adjusted2026": 103255806
-    },
-    {
-      "id": "the-andromeda-strain-1971",
-      "title": "The Andromeda Strain",
-      "year": 1971,
-      "genre": "Sci-Fi",
-      "nominal": 12376563,
-      "budget": 6500000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1971). BLS CPI-U multiplier: 8.32x.",
-      "adjusted2026": 102966892
-    },
-    {
-      "id": "l\u00e9on-the-professional-1994",
-      "title": "L\u00e9on: The Professional",
-      "year": 1994,
-      "genre": "Drama",
-      "nominal": 45284974,
-      "budget": 16000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1994). BLS CPI-U multiplier: 2.27x.",
-      "adjusted2026": 102957619
-    },
-    {
-      "id": "escape-from-the-planet-of-the-apes-1971",
-      "title": "Escape from the Planet of the Apes",
-      "year": 1971,
-      "genre": "Drama",
-      "nominal": 12348905,
-      "budget": 2060000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1971). BLS CPI-U multiplier: 8.32x.",
-      "adjusted2026": 102736791
-    },
-    {
-      "id": "street-fighter-2026",
-      "title": "Street Fighter",
-      "year": 2026,
-      "genre": "Action",
-      "nominal": 102586573,
-      "budget": 82000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2026). BLS CPI-U multiplier: 1.00x.",
-      "adjusted2026": 102586573
-    },
-    {
-      "id": "the-front-page-1974",
-      "title": "The Front Page",
-      "year": 1974,
-      "genre": "Comedy",
-      "nominal": 15000000,
-      "budget": 4000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1974). BLS CPI-U multiplier: 6.83x.",
-      "adjusted2026": 102517241
-    },
-    {
-      "id": "don-t-worry-darling-2022",
-      "title": "Don't Worry Darling",
-      "year": 2022,
-      "genre": "Drama",
-      "nominal": 87609403,
-      "budget": 20000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2022). BLS CPI-U multiplier: 1.15x.",
-      "adjusted2026": 100851084
-    },
-    {
-      "id": "postcards-from-the-edge-1990",
-      "title": "Postcards from the Edge",
-      "year": 1990,
-      "genre": "Drama",
-      "nominal": 39071603,
-      "budget": 22000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1990). BLS CPI-U multiplier: 2.58x.",
-      "adjusted2026": 100725217
-    },
-    {
-      "id": "cold-pursuit-2019",
-      "title": "Cold Pursuit",
-      "year": 2019,
-      "genre": "Thriller",
-      "nominal": 76419755,
-      "budget": 60000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2019). BLS CPI-U multiplier: 1.32x.",
-      "adjusted2026": 100699539
-    },
-    {
-      "id": "buck-rogers-in-the-25th-century-1979",
-      "title": "Buck Rogers in the 25th Century",
-      "year": 1979,
-      "genre": "Action",
-      "nominal": 21671241,
-      "budget": 3500000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1979). BLS CPI-U multiplier: 4.64x.",
-      "adjusted2026": 100577244
-    },
-    {
-      "id": "bananas-1971",
-      "title": "Bananas",
-      "year": 1971,
-      "genre": "Comedy",
-      "nominal": 11833696,
-      "budget": 2000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1971). BLS CPI-U multiplier: 8.32x.",
-      "adjusted2026": 98450507
-    },
-    {
-      "id": "the-heartbreak-kid-1972",
-      "title": "The Heartbreak Kid",
-      "year": 1972,
-      "genre": "Comedy",
-      "nominal": 12208000,
-      "budget": null,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1972). BLS CPI-U multiplier: 8.06x.",
-      "adjusted2026": 98405826
-    },
-    {
-      "id": "dog-2022",
-      "title": "Dog",
-      "year": 2022,
-      "genre": "Comedy",
-      "nominal": 84774243,
-      "budget": 15000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2022). BLS CPI-U multiplier: 1.15x.",
-      "adjusted2026": 97587405
-    },
-    {
-      "id": "terrifier-3-2024",
-      "title": "Terrifier 3",
-      "year": 2024,
-      "genre": "Drama",
-      "nominal": 90300000,
-      "budget": 2000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2024). BLS CPI-U multiplier: 1.07x.",
-      "adjusted2026": 96993143
-    },
-    {
-      "id": "second-act-2018",
-      "title": "Second Act",
-      "year": 2018,
-      "genre": "Comedy",
-      "nominal": 72282227,
-      "budget": 16000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2018). BLS CPI-U multiplier: 1.34x.",
-      "adjusted2026": 96992328
-    },
-    {
-      "id": "candyman-2021",
-      "title": "Candyman",
-      "year": 2021,
-      "genre": "Thriller",
-      "nominal": 77411570,
-      "budget": 25000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2021). BLS CPI-U multiplier: 1.24x.",
-      "adjusted2026": 96247433
-    },
-    {
-      "id": "the-honeymoon-killers-1970",
-      "title": "The Honeymoon Killers",
-      "year": 1970,
-      "genre": "Drama",
-      "nominal": 11000000,
-      "budget": 200000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1970). BLS CPI-U multiplier: 8.68x.",
-      "adjusted2026": 95524227
-    },
-    {
-      "id": "a-force-of-one-1979",
-      "title": "A Force of One",
-      "year": 1979,
-      "genre": "Action",
-      "nominal": 20166000,
-      "budget": 3500000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1979). BLS CPI-U multiplier: 4.64x.",
-      "adjusted2026": 93591350
-    },
-    {
-      "id": "reality-bites-1994",
-      "title": "Reality Bites",
-      "year": 1994,
-      "genre": "Drama",
-      "nominal": 41000000,
-      "budget": 11500000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1994). BLS CPI-U multiplier: 2.27x.",
-      "adjusted2026": 93215520
-    },
-    {
-      "id": "phantasm-1979",
-      "title": "Phantasm",
-      "year": 1979,
-      "genre": "Fantasy",
-      "nominal": 20000000,
-      "budget": 300000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1979). BLS CPI-U multiplier: 4.64x.",
-      "adjusted2026": 92820937
-    },
-    {
-      "id": "dungeons-dragons-honor-among-thieves-2022",
-      "title": "Dungeons & Dragons: Honor Among Thieves",
-      "year": 2022,
-      "genre": "Fantasy",
-      "nominal": 78477328,
-      "budget": 150000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2022). BLS CPI-U multiplier: 1.15x.",
-      "adjusted2026": 90338746
-    },
-    {
-      "id": "trap-2024",
-      "title": "Trap",
-      "year": 2024,
-      "genre": "Thriller",
-      "nominal": 83677281,
-      "budget": 30000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2024). BLS CPI-U multiplier: 1.07x.",
-      "adjusted2026": 89879540
-    },
-    {
-      "id": "play-misty-for-me-1971",
-      "title": "Play Misty for Me",
-      "year": 1971,
-      "genre": "Drama",
-      "nominal": 10600000,
-      "budget": 725000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1971). BLS CPI-U multiplier: 8.32x.",
-      "adjusted2026": 88186765
-    },
-    {
-      "id": "black-sunday-1977",
-      "title": "Black Sunday",
-      "year": 1977,
-      "genre": "Action",
-      "nominal": 15769322,
-      "budget": 8000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1977). BLS CPI-U multiplier: 5.56x.",
-      "adjusted2026": 87678471
-    },
-    {
-      "id": "the-naked-gun-from-the-files-of-police-squad-2024",
-      "title": "The Naked Gun: From the Files of Police Squad!",
-      "year": 2024,
-      "genre": "Comedy",
-      "nominal": 78756177,
-      "budget": 12000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2024). BLS CPI-U multiplier: 1.07x.",
-      "adjusted2026": 84593678
-    },
-    {
-      "id": "the-sugarland-express-1974",
-      "title": "The Sugarland Express",
-      "year": 1974,
-      "genre": "Drama",
-      "nominal": 12000000,
-      "budget": 3000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1974). BLS CPI-U multiplier: 6.83x.",
-      "adjusted2026": 82013793
-    },
-    {
-      "id": "family-plot-1976",
-      "title": "Family Plot",
-      "year": 1976,
-      "genre": "Drama",
-      "nominal": 13200000,
-      "budget": 4500000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1976). BLS CPI-U multiplier: 5.92x.",
-      "adjusted2026": 78165343
-    },
-    {
-      "id": "crime-101-2026",
-      "title": "Crime 101",
-      "year": 2026,
-      "genre": "Thriller",
-      "nominal": 72500000,
-      "budget": 90000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (2026). BLS CPI-U multiplier: 1.00x.",
-      "adjusted2026": 72500000
-    },
-    {
-      "id": "the-man-who-would-be-king-1975",
-      "title": "The Man Who Would Be King",
-      "year": 1975,
-      "genre": "Drama",
-      "nominal": 11000000,
-      "budget": 8500000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1975). BLS CPI-U multiplier: 6.26x.",
-      "adjusted2026": 68891078
-    },
-    {
-      "id": "sorcerer-1977",
-      "title": "Sorcerer",
-      "year": 1977,
-      "genre": "Action",
-      "nominal": 12006232,
-      "budget": 21600000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1977). BLS CPI-U multiplier: 5.56x.",
-      "adjusted2026": 66755442
-    },
-    {
-      "id": "capricorn-one-1977",
-      "title": "Capricorn One",
-      "year": 1977,
-      "genre": "Drama",
-      "nominal": 12000000,
-      "budget": 5000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1977). BLS CPI-U multiplier: 5.56x.",
-      "adjusted2026": 66720792
-    },
-    {
-      "id": "sgt-pepper-s-lonely-hearts-club-band-1978",
-      "title": "Sgt. Pepper's Lonely Hearts Club Band",
-      "year": 1978,
-      "genre": "Drama",
-      "nominal": 11000000,
-      "budget": 18000000,
-      "wiki2025Benchmark": null,
-      "note": "Wikidata (CC0) box office record (1978). BLS CPI-U multiplier: 5.17x.",
-      "adjusted2026": 56845706
     }
   ]
 }

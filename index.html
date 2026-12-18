@@ -174,7 +174,7 @@
             <i data-lucide="film" class="w-3.5 h-3.5 text-sky-400"></i> Films Tracked
           </div>
           <div id="kpiFilmCount" class="mt-1.5 text-base sm:text-lg font-bold text-white">—</div>
-          <div class="text-xs text-gray-400">1939 – 2026 Hollywood</div>
+          <div class="text-xs text-gray-400">1928 – 2026 Hollywood</div>
         </div>
         <div class="glass-card rounded-xl p-4">
           <div class="text-xs font-medium text-gray-400 flex items-center gap-1.5">
@@ -258,7 +258,7 @@
             <label for="targetYearSlider" class="text-xs font-semibold uppercase tracking-wider text-gray-400 whitespace-nowrap">
               Convert To Year: <span id="targetYearDisplay" class="text-gold-400 text-sm ml-1">2026</span>
             </label>
-            <input id="targetYearSlider" type="range" min="1939" max="2026" value="2026" class="w-full accent-amber-500 cursor-pointer" />
+            <input id="targetYearSlider" type="range" min="1928" max="2026" value="2026" class="w-full accent-amber-500 cursor-pointer" />
             <button id="resetYearBtn" type="button" class="text-xs text-gray-400 hover:text-gold-400 underline whitespace-nowrap">Reset 2026</button>
           </div>
 
@@ -352,7 +352,7 @@
         </div>
 
         <div class="glass-card rounded-2xl p-5 sm:p-6">
-          <h2 class="text-lg font-bold text-white">U.S. Historical CPI-U Curve (1939–2026)</h2>
+          <h2 class="text-lg font-bold text-white">U.S. Historical CPI-U Curve (1928–2026)</h2>
           <p class="text-xs text-gray-400 mt-1 mb-4">Official BLS Consumer Price Index (1982–84 = 100). Higher index means lower purchasing power per nominal dollar.</p>
           <div class="relative h-80 w-full">
             <canvas id="cpiTrendCanvas"></canvas>
@@ -1084,8 +1084,8 @@
         });
       }
 
-      // Historical CPI-U Curve (1939-2026)
-      const years = Object.keys(CPI_BY_YEAR).map(Number).filter(y => y >= 1939);
+      // Historical CPI-U Curve (1928-2026)
+      const years = Object.keys(CPI_BY_YEAR).map(Number).filter(y => y >= 1928);
       const ctx2 = document.getElementById('cpiTrendCanvas');
       if (ctx2) {
         if (cpiChart) cpiChart.destroy();
